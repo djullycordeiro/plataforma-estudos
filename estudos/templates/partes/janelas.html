@@ -1,6 +1,6 @@
 {% from "partes/pecas.html" import arrastavel %}
 {# As janelas da Semana e das Trilhas: um arco com o nome e, embaixo, um vidro por tarefa ou conteúdo.
-   No computador os vidros têm texto. No celular viram miniaturas, e tocar em uma janela abre a lista dela. #}
+   No computador os vidros têm texto. No celular viram miniaturas, e tocar em uma janela leva à lista dela. #}
 
 {# "dia" só vem quando dá para soltar uma tarefa nesta janela (veja static/arrastar.js). #}
 {% macro janela(nome, sub, curto, link, classe='', escolhida=false, dia=none) %}
@@ -20,4 +20,26 @@
    "tarefa" só vem quando dá para arrastar o vidro para outro dia. #}
 {% macro vidro(nome, sub, classe, minutos, link, dica='', tarefa=none) %}
 <a class="vidro {{ classe }}" href="{{ link }}" title="{{ nome }}, {{ dica or sub }}{% if tarefa %}. Arraste para mudar o dia{% endif %}"{% if tarefa %}{{ arrastavel(tarefa) }}{% endif %} style="--min: {{ [minutos, 24]|max }}; --letras: {{ nome.replace('-', ' ').split()|map('length')|max }}"><span class="dizeres"><b>{{ nome }}</b> <span>{{ sub }}</span></span></a>
+{% endmacro %}
+
+{# Um dia por extenso, para o celular e o tablet, onde o vidro é pequeno demais para ter texto.
+   "fechado" mostra só o nome, e um toque abre. "nova" é o endereço do botão +, só em dia que aceita tarefa. #}
+{% macro dia_escrito(dia, recado, fechado=false, nova='') %}
+{% set nome = datas.DIAS[dia.weekday()]|capitalize ~ ', ' ~ datas.curta(dia) %}
+{% if fechado %}
+<details class="dia-escrito" id="dia-{{ dia }}"><summary><h2>{{ nome }}</h2> <span>{{ recado }}</span></summary>
+  <ul class="linhas">{{ caller() }}</ul>
+</details>
+{% else %}
+<section class="dia-escrito" id="dia-{{ dia }}"{% if nova %} data-dia="{{ dia }}"{% endif %}>
+  <div class="nome-do-dia"><h2>{{ nome }}</h2> <span>{{ recado }}</span>{% if nova %}<a href="{{ nova }}" aria-label="Nova tarefa, {{ datas.completa(dia) }}">+</a>{% endif %}</div>
+  <ul class="linhas">{{ caller() }}</ul>
+</section>
+{% endif %}
+{% endmacro %}
+
+{# Prova, prazo ou evento, no meio das tarefas do dia. #}
+{% macro linha_compromisso(c, dia) %}
+<li class="linha marco"><a href="{{ url_for('agenda.mes', dia=dia) }}"><span class="vidrinho"></span><time>{{ c.inicio or '' }}</time>
+  <span class="o-que"><b>{{ c.titulo }}</b> <span>{{ 'sem estudo' if c.sem_estudo else 'até ' ~ c.fim if c.fim else 'dia todo' if not c.inicio else 'na agenda' }}</span></span></a></li>
 {% endmacro %}

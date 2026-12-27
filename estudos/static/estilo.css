@@ -318,8 +318,20 @@ button.texto:hover { text-decoration-color: var(--acao); }
 .escolhida-lista h2 { margin-bottom: 8px; font-size: 22px; }
 .escolhida-lista .botao { margin-top: 18px; }
 
+/* Os dias por escrito: só onde os vidros não têm texto */
+.dias-escritos { margin-top: 26px; }
+.dia-escrito { padding: 12px 0 4px; border-top: 2px solid var(--chumbo-escuro); scroll-margin-top: 14px; }
+.nome-do-dia { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.dia-escrito h2 { font-size: 21px; }
+.dia-escrito :is(.nome-do-dia, summary) span { color: var(--apagado); font-size: 17px; font-weight: 400; }
+.nome-do-dia a { display: grid; place-items: center end; width: 48px; height: 44px; margin-left: auto; color: var(--chumbo); font-size: 28px; line-height: 1; text-decoration: none; }
+.dia-escrito summary { min-height: 40px; padding: 4px 0; cursor: pointer; } .dia-escrito summary::marker { color: var(--acao); }
+.dia-escrito summary h2 { display: inline; margin: 0 8px 0 4px; }
+.arrastando .dia-escrito:not([data-dia]) { opacity: .3; }
+.dia-escrito.alvo { background: var(--vidro-0); outline: 3px solid var(--aceso); outline-offset: 2px; border-color: transparent; }
+
 /* O painel: a pergunta ou a próxima ação da tela, com o gatinho sentado em cima */
-.painel { --gato: 124px; position: relative; margin: calc(var(--gato) * .8733 + 18px) calc(var(--margem) * -1) 0; padding: 18px var(--margem) 24px; border-top: 4px solid var(--chumbo); background: var(--superficie); }
+.painel { --gato: 124px; position: relative; scroll-margin-top: calc(var(--gato) + 10px); margin: calc(var(--gato) * .8733 + 18px) calc(var(--margem) * -1) 0; padding: 18px var(--margem) 24px; border-top: 4px solid var(--chumbo); background: var(--superficie); }
 .painel > .gato { position: absolute; right: 24px; bottom: calc(100% + 3px - .1267 * var(--gato)); width: var(--gato); pointer-events: none; }
 .painel > p { color: var(--apagado); line-height: 26px; }
 
@@ -359,7 +371,7 @@ button.texto:hover { text-decoration-color: var(--acao); }
   .meio { grid-row: 2; display: flex; flex-direction: column; min-width: 0; margin: clamp(14px, .1 * var(--tela) - 50px, 40px) 20px 24px var(--margem); }
   .meio:has(.janelas) { margin-bottom: 0; }
   .meio .janelas { flex: 1; margin: clamp(12px, .04 * var(--tela) - 12px, 24px) 0 0; }
-  .escolher, .escolhida-lista, .arco .curto { display: none; }
+  .escolher, .escolhida-lista, .dias-escritos, .arco .curto { display: none; }
   .escolhida::after { display: none; }
   .arco p, .arco .inteiro { display: block; }
   .arco h2 { inset: auto 0 42px; font-size: min(36px, 74cqw / var(--em)); letter-spacing: .5px; }
@@ -396,7 +408,7 @@ button.texto:hover { text-decoration-color: var(--acao); }
   .mais { display: grid; place-items: center; flex: 1 0 34px; max-height: 60px; margin-top: auto; color: var(--chumbo-escuro); font-size: 26px; line-height: 1; text-decoration: none; }
   .mais:hover { background: var(--vidro-0); color: var(--texto); }
 
-  .painel { --gato: clamp(170px, .286 * var(--tela), 270px); grid-area: 1 / 2 / 4; display: flex; flex-direction: column; margin: calc(var(--gato) * .8733 + 10px) 0 0; padding: 18px var(--margem) 20px 24px; }
+  .painel { --gato: clamp(170px, .286 * var(--tela), 270px); scroll-margin-top: 100vh; grid-area: 1 / 2 / 4; display: flex; flex-direction: column; margin: calc(var(--gato) * .8733 + 10px) 0 0; padding: 18px var(--margem) 20px 24px; }
   .painel > .gato { right: auto; left: 31px; }
   .opcoes { grid-auto-rows: minmax(clamp(56px, .128 * var(--tela) - 21px, 94px), auto); gap: clamp(9px, 1.55dvh, 14px); margin-top: 14px; }
   .opcoes button, .opcoes a { min-height: 0; }

@@ -211,9 +211,50 @@ def test_a_semana_diz_o_que_se_arrasta_e_onde_se_solta(cheio, pessoa):
     abertas = {l["id"] for l in cheio.execute("SELECT id FROM tarefas WHERE dia BETWEEN '2027-01-11' AND '2027-01-17'"
                                               " AND situacao IN ('pendente', 'andamento')")}
     assert {int(n) for n in re.findall(r'data-tarefa="(\d+)"', html)} == abertas
-    assert re.findall(r'data-dia="([\d-]+)"', html) == [f"2027-01-{d}" for d in (13, 14, 15, 16, 17, 18)]  # o último é a semana seguinte
+    onde = re.findall(r'data-dia="([\d-]+)"', html)  # nas janelas, na lista do celular e na faixa da semana seguinte
+    assert onde == [f"2027-01-{d}" for d in (13, 14, 15, 16, 17)] * 2 + ["2027-01-18"]
     passada = pessoa.abrir("/semana?dia=2027-01-05").get_data(as_text=True)
     assert re.findall(r'data-dia="([\d-]+)"', passada) == ["2027-01-13"] and "Hoje: quarta, 13 de janeiro" in passada
+
+
+# ---------- a semana no celular ----------
+
+def dias_escritos(html):
+    """O texto de cada dia da lista do celular: {'2027-01-13': 'Quarta, 13/01 hoje, ...'}."""
+    return {dia: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corpo))
+            for dia, corpo in re.findall(r'<(?:section|details) class="dia-escrito" id="dia-([\d-]+)"[^>]*>(.*?)</(?:section|details)>', html, re.S)}
+
+
+def test_no_celular_a_semana_inteira_vem_por_escrito(cheio, pessoa):
+    html = pessoa.abrir("/semana").get_data(as_text=True)
+    dias = dias_escritos(html)
+    for t in cheio.execute("SELECT dia, titulo FROM tarefas WHERE dia BETWEEN '2027-01-11' AND '2027-01-17' AND situacao <> 'cortada'"):
+        assert t["titulo"] in dias[t["dia"]]
+    assert "Segunda, 11/01 3 feitas" in dias["2027-01-11"] and '<details class="dia-escrito" id="dia-2027-01-11">' in html
+    assert "não feita" in dias["2027-01-12"] and "hoje, 3 h 50" in dias["2027-01-13"] and "livre" in dias["2027-01-17"]
+    passada = pessoa.abrir("/semana?dia=2027-01-05").get_data(as_text=True)
+    assert "EDO" in dias_escritos(passada)["2027-01-04"] and "<details class=\"dia-escrito" not in passada  # semana antiga vem aberta
+
+
+def test_compromisso_aparece_no_dia_dele(cheio, pessoa):
+    with cheio:
+        cheio.execute("INSERT INTO compromissos (titulo, tipo, dia, dia_fim, sem_estudo) VALUES ('Viagem', 'evento', '2027-01-17', '2027-01-17', 1)")
+    domingo = dias_escritos(pessoa.abrir("/semana").get_data(as_text=True))["2027-01-17"]
+    assert "Viagem" in domingo and "sem estudo" in domingo
+
+
+def test_montar_diz_o_nome_do_que_entra_em_cada_dia(cheio, pessoa):
+    plano.guardar_disponibilidade(cheio, "ferias", [600] * 7, {}, usar=True)
+    html = pessoa.abrir("/semana/montar?semana=2027-01-11").get_data(as_text=True)
+    escritos, novas = " ".join(dias_escritos(html).values()), re.findall(r'class="vidro nova"[^>]*title="([^",]+)', html)
+    assert novas and all(nome in escritos for nome in novas)
+
+
+def test_cronometro_aberto_em_tarefa_de_ontem_nao_diz_que_faltou_nem_que_esta_em_dia(app, cheio, pessoa):
+    pessoa.enviar(f"/foco/comecar/{achar(cheio, 'Linux')['id']}")
+    lido = texto(pessoa.abrir("/semana"))
+    assert "Linux em foco" in lido and "Semana em dia" not in lido and "não feit" not in lido and "Reduzir" not in lido
+    assert "Reduzir" not in texto(pessoa.abrir(f"/tarefas/{achar(cheio, 'Linux')['id']}"))
 
 
 # ---------- foco ----------

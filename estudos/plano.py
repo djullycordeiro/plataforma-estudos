@@ -24,6 +24,7 @@ SELECT t.*,
        COALESCE(d.faculdade + d.estagio + d.mfp, r.faculdade + r.estagio + r.mfp, 0) AS objetivos,
        (SELECT COALESCE(SUM(s.segundos), 0) / 60 FROM sessoes s
          WHERE s.tarefa_id = t.id AND s.situacao <> 'aberta') AS estudados,
+       EXISTS (SELECT 1 FROM sessoes s WHERE s.tarefa_id = t.id AND s.situacao = 'aberta') AS em_foco,
        (SELECT MIN(c.dia) FROM compromissos c
          WHERE c.tipo IN ('prova', 'prazo') AND c.dia >= :hoje
            AND (c.disciplina_id = t.disciplina_id OR c.trilha_id = t.trilha_id)) AS proxima_data
@@ -50,7 +51,8 @@ def _completar(t, hoje):
     t["data"] = datas.ler_dia(t["dia"])
     aberta = t["situacao"] in ("pendente", "andamento")
     t["falta"] = max(5, t["minutos"] - t["estudados"]) if aberta else 0
-    t["atrasada"] = bool(aberta and t["data"] and t["data"] < hoje)
+    # Com o cronômetro aberto ela não está atrasada: você está nela, mesmo que o dia marcado já tenha passado
+    t["atrasada"] = bool(aberta and t["data"] and t["data"] < hoje and not t["em_foco"])
     return t
 
 
@@ -126,9 +128,8 @@ def motivo_do_corte(t, hoje):
 
 def atrasadas(con, hoje):
     """O que passou do dia sem ser feito, do mais importante para o menos."""
-    lista = buscar(con, hoje, "t.dia < :hoje AND t.situacao IN ('pendente', 'andamento') AND NOT EXISTS"
-                              " (SELECT 1 FROM sessoes s WHERE s.tarefa_id = t.id AND s.situacao = 'aberta')")
-    return ordem_de_corte(lista, hoje)[::-1]
+    antigas = buscar(con, hoje, "t.dia < :hoje AND t.situacao IN ('pendente', 'andamento')")
+    return ordem_de_corte([t for t in antigas if t["atrasada"]], hoje)[::-1]
 
 
 # ---------- onde cabe ----------

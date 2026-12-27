@@ -55,7 +55,7 @@
     {% if tarefas %}{{ gato(humor) }}{% endif %}
     <p class="fila">{% if depois %}Depois: {{ datas.juntar(depois) }}.{% elif vez %}É a última de hoje.{% elif amanha and not tarefas %}Amanhã: {{ datas.juntar(amanha) }}.{% elif not tarefas and na_semana %}{{ datas.horas(na_semana) }} de estudo nesta semana.{% elif not tarefas %}As horas que você estudar aparecem aqui, um vidro por sessão.{% endif %}</p>
     {% if atrasadas %}
-    <a class="pede" href="{{ url_for('semana.ver') }}">{% if atrasadas|length > 1 %}{{ atrasadas|length }} sessões não feitas. Decidir{% else %}{{ atrasadas[0].titulo }} não foi feito {{ datas.no_dia(atrasadas[0].data) if (hoje - atrasadas[0].data).days < 7 else 'em ' ~ datas.curta(atrasadas[0].data) }}. Decidir{% endif %}</a>
+    <a class="pede" href="{{ url_for('semana.ver', _anchor='painel') }}">{% if atrasadas|length > 1 %}{{ atrasadas|length }} sessões não feitas. Decidir{% else %}{{ atrasadas[0].titulo }} não foi feito {{ datas.no_dia(atrasadas[0].data) if (hoje - atrasadas[0].data).days < 7 else 'em ' ~ datas.curta(atrasadas[0].data) }}. Decidir{% endif %}</a>
     {% elif prova %}
     <a href="{{ url_for('agenda.mes', dia=prova.dia) }}">{{ prova.titulo }} {{ datas.distancia(datas.ler_dia(prova.dia), hoje) }}{% if not prova.confirmado %}, data prevista{% endif %}</a>
     {% endif %}

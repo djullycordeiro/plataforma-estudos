@@ -21,10 +21,12 @@ const arquivos = FileManager.local();
 const lugar = arquivos.joinPath(arquivos.documentsDirectory(), 'estudos.json');
 
 function ler() {
+  const vazio = { semana: null, lida: null, fila: {} };
+  if (!arquivos.fileExists(lugar)) return vazio;  // a primeira vez: ainda não há nada guardado
   try {
-    return JSON.parse(arquivos.readString(lugar));
+    return { ...vazio, ...JSON.parse(arquivos.readString(lugar)) };
   } catch {
-    return { semana: null, lida: null, fila: {} };
+    return vazio;  // arquivo pela metade: melhor começar de novo do que parar aqui
   }
 }
 

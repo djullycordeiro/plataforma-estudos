@@ -113,3 +113,9 @@ def test_o_codigo_do_widget_tem_o_endereco_e_nenhuma_chave(dona, widget):
     html = dona.abrir("/iphone").get_data(as_text=True)
     assert f"https://{CASA}" in html and widget.cabecalho["X-Chave"] not in html
     assert SCRIPT.read_text("utf-8").count("ENDERECO") == 1
+
+
+def test_a_primeira_vez_do_widget_nao_depende_de_arquivo():
+    """No iPhone, ler um arquivo que não existe devolve null, e não um erro como diz a documentação."""
+    codigo = SCRIPT.read_text("utf-8")
+    assert codigo.index("fileExists(lugar)") < codigo.index("readString(lugar)")

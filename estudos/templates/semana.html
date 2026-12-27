@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% from "partes/pecas.html" import titulo as titulo_grande, gato, decidir as saidas, linha, codigo, arrastavel, pontinhos %}
-{% from "partes/janelas.html" import janela, vidro %}
+{% from "partes/janelas.html" import janela, vidro, dia_escrito, linha_compromisso %}
 {% from "partes/assuntos.html" import ideias, trocar_sessao %}
 {% block nome %}{{ titulo[0] }} {{ titulo[1] }}{% endblock %}
 {% block corpo %}
-<main id="conteudo" class="com-painel{% if request.args.dia %} outro-dia{% endif %}">
+<main id="conteudo" class="com-painel">
   {{ titulo_grande(*titulo) }}
 
   <ol class="janelas" style="--max: {{ maior }}">
@@ -12,15 +12,16 @@
     {% set bloqueado = d.compromissos|selectattr('sem_estudo')|list %}
     {% set total = datas.horas(d.total) if d.total else 'sem estudo' if bloqueado else 'livre' %}
     {% if d.limite is not none and d.total > d.limite %}{% set total = datas.parte(d.total, d.limite) %}{% endif %}
-    {% call janela(d.curto, 'hoje' if d.hoje else total, d.curto, url_for('semana.ver', dia=d.dia),
+    {% call janela(d.curto, 'hoje' if d.hoje else total, d.curto, '#dia-' ~ d.dia,
                    ('atrasado' if d.atrasado else 'de-hoje' if d.hoje else '') ~ (' cheio' if d.limite is not none and d.total > d.limite else ''),
-                   d.dia == escolhido.dia, d.dia if d.dia in aceita else none) %}
+                   dia=d.dia if d.dia in aceita else none) %}
       {% for c in d.compromissos %}
       {{ vidro(c.titulo, c.inicio or ('sem estudo' if c.sem_estudo else 'dia todo'), 'marco', 30, url_for('agenda.mes', dia=d.dia)) }}
       {% endfor %}
       {% for t in d.tarefas %}
       {% if t.situacao == 'feita' %}{{ vidro(t.titulo, t.minutos ~ ' min', 'feita', t.minutos, url_for('tarefas.ver', numero=t.id), t.minutos ~ ' min, feita') }}
       {% elif t.atrasada %}{{ vidro(t.titulo, 'não feito', 'atrasada', t.minutos, url_for('semana.ver', tarefa=t.id), tarefa=t) }}
+      {% elif t.em_foco %}{{ vidro(t.titulo, 'em foco', 'agora', t.minutos, url_for('foco.ver'), tarefa=t) }}
       {% elif vez and vez.id == t.id %}{{ vidro(t.titulo, 'agora', 'agora', t.minutos, url_for('tarefas.ver', numero=t.id), tarefa=t) }}
       {% else %}{{ vidro(t.titulo, t.minutos ~ ' min', 'depois', t.minutos, url_for('tarefas.ver', numero=t.id), tarefa=t) }}{% endif %}
       {% endfor %}
@@ -29,11 +30,14 @@
     {% endfor %}
   </ol>
 
-  <section class="escolhida-lista" aria-label="{{ datas.completa(escolhido.dia) }}">
-    <h2>{{ datas.completa(escolhido.dia)|capitalize }}</h2>
-    <ul class="linhas">{% for t in escolhido.tarefas %}{{ linha(t, vez, alca=true) }}{% else %}<li class="nada">Nada planejado.</li>{% endfor %}</ul>
-    {% if escolhido.dia >= hoje %}<a class="botao vazado" href="{{ url_for('tarefas.nova', dia=escolhido.dia) }}">Nova tarefa</a>{% endif %}
-  </section>
+  <div class="dias-escritos">
+    {% for d in escritos %}
+    {% call dia_escrito(d.dia, d.recado, d.fechado, url_for('tarefas.nova', dia=d.dia) if d.dia in aceita else '') %}
+      {% for c in d.compromissos %}{{ linha_compromisso(c, d.dia) }}{% endfor %}
+      {% for t in d.tarefas %}{{ linha(t, vez, alca=true) }}{% endfor %}
+    {% endcall %}
+    {% endfor %}
+  </div>
 
   <aside class="painel" id="painel">
     {{ gato('pausa' if decidir or trocas or corte or sugestoes else 'ciclo') }}
@@ -55,7 +59,7 @@
       <li><a href="{{ url_for('tarefas.ver', numero=t.id) }}">{{ t.titulo }}</a> <span>{{ datas.DIAS[t.data.weekday()] }}, {{ motivo }}</span></li>
       {% endfor %}
     </ol>
-    {% if corte|length > 3 and request.args.painel != 'corte' %}<a href="{{ url_for('semana.ver', dia=escolhido.dia, painel='corte') }}">Ver a ordem inteira, com {{ corte|length }}</a>{% endif %}
+    {% if corte|length > 3 and request.args.painel != 'corte' %}<a href="{{ url_for('semana.ver', dia=escolhido.dia, painel='corte', _anchor='painel') }}">Ver a ordem inteira, com {{ corte|length }}</a>{% endif %}
     {% elif estudado %}
     <h2>O que você estudou</h2>
     <p>Tempo contado nesta semana:</p>
@@ -70,8 +74,8 @@
     {% if feito %}<p>{{ datas.horas(feito) }} {{ 'feitas' if feito >= 60 else 'feitos' }} de {{ datas.horas(planejado) }}.</p>
     {% elif planejado %}<p>{{ datas.horas(planejado) }} no plano.</p>{% endif %}
 
-    {% if (decidir or trocas or sugestoes) and corte|length > 1 %}<a href="{{ url_for('semana.ver', dia=none if nesta else escolhido.dia, painel='corte') }}">Ordem de corte</a>
-    {% elif atrasadas and not decidir %}<a href="{{ url_for('semana.ver') }}">Sessões não feitas</a>{% endif %}
+    {% if (decidir or trocas or sugestoes) and corte|length > 1 %}<a href="{{ url_for('semana.ver', dia=none if nesta else escolhido.dia, painel='corte', _anchor='painel') }}">Ordem de corte</a>
+    {% elif atrasadas and not decidir %}<a href="{{ url_for('semana.ver', _anchor='painel') }}">Sessões não feitas</a>{% endif %}
 
 
     {% if proxima > hoje and not sugestoes %}<a href="{{ url_for('montar.ver', semana=none if nesta else dias[0].dia) }}">Montar a semana</a>{% endif %}

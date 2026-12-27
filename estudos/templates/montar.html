@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "partes/pecas.html" import codigo, gato, titulo as titulo_grande %}
-{% from "partes/janelas.html" import janela, vidro %}
+{% from "partes/janelas.html" import janela, vidro, dia_escrito %}
 {% from "partes/assuntos.html" import assunto %}
 {% from "partes/horas.html" import horas %}
 {% block nome %}Montar a semana{% endblock %}
@@ -45,6 +45,19 @@
       {% endcall %}
       {% endfor %}
     </ol>
+    <div class="dias-escritos">
+      {% for d in dias %}
+      {% set novas = d.tarefas|selectattr('lote', 'equalto', lote)|list %}
+      {% if novas %}
+      {% call dia_escrito(d.dia, datas.horas(novas|sum(attribute='minutos'))) %}
+        {% for t in novas %}
+        <li class="linha agora"><a href="{{ url_for('trilhas.conteudo', numero=t.conteudo_id) }}"><span class="vidrinho"></span><time>{{ t.hora or '' }}</time>
+          <span class="o-que"><b>{{ t.titulo }}</b> <span>{{ t.minutos }} min, {{ t.origem }}</span></span></a></li>
+        {% endfor %}
+      {% endcall %}
+      {% endif %}
+      {% endfor %}
+    </div>
     {% endif %}
   </div>
 

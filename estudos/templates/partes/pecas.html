@@ -76,8 +76,8 @@
 {# Uma tarefa em uma linha: hora, nome, duração e estado. Com "alca", ganha os pontinhos de arrastar. #}
 {% macro linha(t, vez=None, alca=false) %}
 {% set estado = 'feita' if t.situacao == 'feita' else 'cortada' if t.situacao == 'cortada' else 'atrasada' if t.atrasada
-                else 'agora' if vez and vez.id == t.id else 'depois' %}
-{% set nome = {'feita': 'feita', 'cortada': 'cortada', 'atrasada': 'não feita', 'agora': 'agora'}.get(estado, 'em andamento' if t.situacao == 'andamento' else '') %}
+                else 'agora' if t.em_foco or vez and vez.id == t.id else 'depois' %}
+{% set nome = 'em foco' if t.em_foco else {'feita': 'feita', 'cortada': 'cortada', 'atrasada': 'não feita', 'agora': 'agora'}.get(estado, 'em andamento' if t.situacao == 'andamento' else '') %}
 <li class="linha {{ estado }}{% if alca and t.falta %} com-alca{% endif %}"><a href="{{ url_for('tarefas.ver', numero=t.id) }}">
   <span class="vidrinho"></span>
   <time>{{ t.hora or '' }}</time>

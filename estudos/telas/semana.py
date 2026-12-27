@@ -30,13 +30,15 @@ def ver():
     trocas = [x for x in trocas if segunda <= x["dia"] <= dias[-1]["dia"]]
 
     todas = [t for d in dias for t in d["tarefas"]]
-    pendentes = [t for t in todas if t["falta"] and not t["atrasada"]]
+    pendentes = [t for t in todas if t["falta"] and t["data"] >= hoje]
     vez = next((t for d in dias if d["hoje"] for t in d["tarefas"] if t["falta"]), None)
     sugerir = (not decidir and not trocas and len(pendentes) < POUCAS and request.args.get("painel") != "corte"
                and dias[-1]["dia"] >= hoje)  # em semana que já passou não há o que planejar
+    aceita = {d["dia"] for d in dias if plano.aceita(con, hoje, d["dia"])}
     return render_template(
         "semana.html", dias=dias, hoje=hoje, vez=vez, decidir=decidir, atrasadas=atrasadas,
         titulo=_titulo(decidir or (atrasadas[0] if atrasadas else None), todas, segunda, hoje),
+        escritos=[_escrito(d, hoje) for d in dias if d["tarefas"] or d["compromissos"] or d["dia"] in aceita],
         opcoes=plano.opcoes(con, agora, decidir) if decidir else [],
         corte=[(t, plano.motivo_do_corte(t, hoje)) for t in plano.ordem_de_corte(pendentes, hoje)],
         estudado=plano.estudado_entre(con, segunda, segunda + timedelta(days=6)),
@@ -46,7 +48,7 @@ def ver():
         feito=sum(t["minutos"] for t in todas if t["situacao"] == "feita"),
         planejado=sum(t["minutos"] for t in todas),
         anterior=segunda - timedelta(days=7), proxima=segunda + timedelta(days=7),
-        aceita={d["dia"] for d in dias if plano.aceita(con, hoje, d["dia"])}, seguinte=_seguinte(con, hoje, segunda),
+        aceita=aceita, seguinte=_seguinte(con, hoje, segunda),
         nesta=segunda == datas.segunda_de(hoje), modo=plano.MODOS[plano.modo_atual(con)],
     )
 
@@ -57,6 +59,18 @@ def _seguinte(con, hoje, segunda):
     return next((d for d in dias if plano.aceita(con, hoje, d)), None)
 
 
+def _escrito(d, hoje):
+    """Um dia da lista do celular: o recado ao lado do nome, e se ele vem fechado (já passou, nesta semana, e está todo feito)."""
+    feitas = sum(t["situacao"] == "feita" for t in d["tarefas"])
+    fechado = bool(datas.segunda_de(hoje) <= d["dia"] < hoje and d["tarefas"] and feitas == len(d["tarefas"]))
+    if fechado:
+        recado = f"{feitas} {'feita' if feitas == 1 else 'feitas'}"
+    else:
+        sem_estudo = any(c["sem_estudo"] for c in d["compromissos"])
+        recado = datas.horas(d["total"]) if d["total"] else "sem estudo" if sem_estudo else "livre"
+    return {**d, "recado": f"hoje, {recado}" if d["hoje"] else recado, "fechado": fechado}
+
+
 def _titulo(atrasada, tarefas, segunda, hoje):
     """O título em duas partes e a cor da segunda: 'pede' é rosa choque, 'luz' é rosa-claro."""
     if segunda != datas.segunda_de(hoje):
@@ -65,6 +79,9 @@ def _titulo(atrasada, tarefas, segunda, hoje):
         recente = (hoje - atrasada["data"]).days < 7
         quando = datas.no_dia(atrasada["data"]) if recente else f"em {datas.curta(atrasada['data'])}"
         return f"Faltou {plano.nome_curto(atrasada)}", quando, "pede"
+    aberta = next((t for t in tarefas if t["em_foco"] and t["data"] < hoje), None)
+    if aberta:  # o cronômetro ficou aberto em uma tarefa de outro dia
+        return plano.nome_curto(aberta), "em foco", "luz"
     return ("Semana", "em dia", "luz") if tarefas else ("Semana", "livre", "luz")
 
 
