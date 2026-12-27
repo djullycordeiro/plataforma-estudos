@@ -107,12 +107,17 @@ def _depois_de_salvar(con, numero, verbo):
         flash({"texto": f"{t['titulo']} {verbo}, ainda sem dia."})
         return redirect(url_for("tarefas.lista"))
     texto = f"{t['titulo']} {verbo}: {datas.completa(t['data'])}" + (f", às {t['hora']}." if t["hora"] else ".")
-    limite = plano.capacidade(con, t["data"])
-    total = sum(x["minutos"] for x in plano.do_dia(con, relogio.hoje(), t["data"]))
-    if limite is not None and total > limite:
-        texto += f" O dia ficou com {datas.horas(total)}, e você informou {datas.horas(limite)}."
-    flash({"texto": texto})
+    flash({"texto": texto + dia_cheio(con, t["data"])})
     return redirect(url_for("semana.ver", dia=t["dia"]))
+
+
+def dia_cheio(con, dia):
+    """O aviso de que o dia passou do tempo que você informou, ou nada."""
+    limite = plano.capacidade(con, dia)
+    total = sum(t["minutos"] for t in plano.do_dia(con, relogio.hoje(), dia))
+    if limite is None or total <= limite:
+        return ""
+    return f" O dia ficou com {datas.horas(total)}, e você informou {datas.horas(limite)}."
 
 
 @tela.get("/<int:numero>")

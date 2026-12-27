@@ -49,7 +49,7 @@
   <div class="aviso">
     <p>{{ aviso.texto }}</p>
     {% if aviso.desfazer %}
-    <form method="post" action="{{ url_for('semana.desfazer', numero=aviso.desfazer) }}">{{ codigo() }}<button class="texto">Desfazer</button></form>
+    <form method="post" action="{{ url_for('semana.desfazer', numero=aviso.desfazer) }}">{{ codigo() }}<input type="hidden" name="volta" value="{{ request.args.get('dia', '') }}"><button class="texto">Desfazer</button></form>
     {% elif aviso.lote %}
     <form method="post" action="{{ url_for('montar.desfazer', lote=aviso.lote) }}">{{ codigo() }}<button class="texto">Desfazer</button></form>
     {% endif %}

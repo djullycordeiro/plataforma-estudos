@@ -163,6 +163,40 @@ def test_decidir_nao_aceita_acao_inventada(cheio):
     assert plano.decidir(cheio, QUARTA, linux, "apagar tudo") is None
 
 
+# ---------- mudar de dia ----------
+
+def mudar(con, t, dia):
+    """Muda e devolve (dia, hora, minutos) de depois, ou None se não deu."""
+    if plano.mudar_de_dia(con, QUARTA, t, dia) is None:
+        return None
+    depois = plano.uma(con, HOJE, t["id"])
+    return depois["dia"], depois["hora"], depois["minutos"]
+
+
+def test_mudar_de_dia_guarda_a_hora_quando_ela_cabe(con):
+    t = criar(con, "de ontem", date(2027, 1, 12), hora="15:00", minutos=30)
+    assert mudar(con, t, date(2027, 1, 15)) == ("2027-01-15", "15:00", 30)
+
+
+def test_mudar_para_dia_cheio_respeita_a_escolha_e_tira_a_hora(con):
+    plano.guardar_disponibilidade(con, "ferias", [60] * 7, {}, usar=True)
+    criar(con, "já estava", date(2027, 1, 14), hora="15:00", minutos=60)
+    t = criar(con, "de ontem", date(2027, 1, 12), hora="15:00", minutos=30)
+    assert plano.encaixar(con, QUARTA, date(2027, 1, 14), 30) is None
+    assert mudar(con, t, date(2027, 1, 14)) == ("2027-01-14", None, 30)
+
+
+def test_mudar_de_dia_so_aceita_dia_que_serve(cheio):
+    linux = plano.atrasadas(cheio, HOJE)[0]
+    with cheio:
+        cheio.execute("INSERT INTO compromissos (titulo, tipo, dia, dia_fim, sem_estudo) VALUES ('Evento', 'evento', '2027-01-16', '2027-01-16', 1)")
+    for dia in (date(2027, 1, 11), date(2027, 1, 12), date(2027, 1, 16), None):  # passado, o mesmo dia, sem estudo e nenhum
+        assert mudar(cheio, linux, dia) is None, dia
+    feita = plano.buscar(cheio, HOJE, "t.situacao = 'feita'")[0]
+    assert mudar(cheio, feita, date(2027, 1, 15)) is None
+    assert cheio.execute("SELECT COUNT(*) FROM historico").fetchone()[0] == 0
+
+
 def test_o_que_foi_estudado_conta_na_reducao(con):
     """Estudou 20 de 60: faltam 40, a metade é 20, e o total planejado vira 40."""
     t = criar(con, "meio feita", date(2027, 1, 12), hora="09:00", minutos=60, situacao="andamento")

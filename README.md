@@ -18,7 +18,7 @@ Você precisa do Python 3.13 instalado. Na primeira vez, o `abrir.bat` cria um a
 |---|---|
 | Hoje | Mostra quanto falta, a próxima tarefa e o botão Começar. |
 | Foco | Conta o tempo da tarefa em ciclos, com pausas entre eles. No Chrome e no Edge, Minimizar abre uma janelinha que fica por cima dos outros programas. |
-| Semana | Mostra o plano em sete janelas. Quando algo não é feito, oferece reduzir, manter, adiar ou cortar. Quando os seus erros mudam a ordem, sugere trocar uma sessão. |
+| Semana | Mostra o plano em sete janelas. Arraste uma tarefa para passar para outro dia. Quando algo não é feito, oferece reduzir, manter, adiar ou cortar. Quando os seus erros mudam a ordem, sugere trocar uma sessão. |
 | Biblioteca | As aulas de cada matéria e trilha, por unidade, com busca no texto. Cada aula termina nos exercícios do mesmo assunto. |
 | Montar a semana | Sugere os assuntos, diz o motivo de cada um e divide nos dias em que você tem tempo. |
 | Exercícios | SQL e Python rodam e são corrigidos na página. As questões de prova são feitas no papel e anotadas aqui. Há também questões da Maratona Feminina de Programação (MFP), do Codeforces e do LeetCode, para resolver aqui e enviar lá. |
@@ -191,7 +191,7 @@ Quem conta o tempo é o servidor. O JavaScript de `foco.js` só atualiza os núm
 ## Por que foi feito assim
 
 - **Flask, e não um framework maior.** Cada endereço do site é uma função que dá para ler inteira.
-- **Páginas prontas no servidor, quase sem JavaScript.** Menos peças para entender e manter. Os scripts são curtos, um por assunto: o relógio e a janelinha, a tecla Tab no editor, os botões de copiar e a busca dos envios.
+- **Páginas prontas no servidor, quase sem JavaScript.** Menos peças para entender e manter. Os scripts são curtos, um por assunto: o relógio e a janelinha, a tecla Tab no editor, os botões de copiar, a busca dos envios e o arrastar da Semana.
 - **SQLite.** O banco é um arquivo: não precisa instalar servidor, e copiar o arquivo já é o backup.
 - **SQL escrito à mão, sem ORM.** ORM é uma camada que escreve o SQL por você. Aqui ele ficou de fora porque as consultas também servem de treino.
 - **As regras não sabem o que é uma página.** `plano.py` recebe o banco e a hora e devolve dados. Assim cada regra pode ser testada sozinha.

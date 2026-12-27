@@ -404,6 +404,25 @@ button.texto:hover { text-decoration-color: var(--acao); }
   .com-painel .parapeito nav { margin-left: auto; }
 }
 
+/* ---------- Arrastar uma tarefa para outro dia (veja arrastar.js) ---------- */
+
+[data-tarefa] { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pontinhos { color: var(--chumbo); }
+.solta .pontinhos { display: inline-block; margin-right: 12px; vertical-align: -3px; }
+.com-alca { display: flex; } .com-alca a { flex: 1; min-width: 0; }
+.alca { display: grid; place-items: center end; width: 48px; border-top: 1px solid var(--linha); }
+.linhas .linha:first-child .alca { border-top: 0; }
+.levando { position: fixed; top: 0; left: 0; z-index: 8; max-width: 240px; padding: 9px 18px; border: 3px solid var(--aceso); border-radius: 2px; background: var(--vidro-2); font-weight: 700; line-height: 1.25; pointer-events: none; }
+.saindo { opacity: .4; }
+.solte { display: none; }
+.arrastando, .arrastando * { cursor: grabbing; }
+.arrastando .janela:not([data-dia]) { opacity: .3; }
+.arrastando .solte { position: fixed; inset: auto 0 0; z-index: 7; display: grid; place-items: center; min-height: calc(var(--menu) + env(safe-area-inset-bottom)); padding: 8px var(--margem); border-top: 3px dashed var(--chumbo); background: var(--vidro-0); font-weight: 600; text-align: center; }
+.janela.alvo { --moldura: var(--aceso); }
+.alvo .arco path { fill: var(--vidro-2); }
+.arrastando .solte.alvo { border-top-style: solid; border-color: var(--aceso); background: var(--vidro-2); }
+@media (max-width: 1179.98px) { .arrastando .janelas { position: sticky; top: 0; z-index: 6; margin: 22px 0 -14px; padding: 8px 0 14px; background: var(--noite); } }
+
 /* ---------- Listas ---------- */
 
 .linha a { display: grid; grid-template-columns: 14px 50px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 62px; padding: 8px 0; border-top: 1px solid var(--linha); text-decoration: none; }

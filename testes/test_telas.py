@@ -1,11 +1,12 @@
 """O caminho de quem usa: abrir as telas, planejar, estudar, decidir o que atrasou e acompanhar."""
+import re
 from datetime import timedelta
 from html.parser import HTMLParser
 
 import pytest
 
 from conftest import QUARTA, paginas, texto
-from estudos import cronometro
+from estudos import cronometro, plano
 
 
 def quantas(con, onde="1 = 1"):
@@ -169,6 +170,50 @@ def test_decidir_duas_vezes_avisa(cheio, pessoa):
     numero = achar(cheio, "Linux")["id"]
     pessoa.enviar(f"/semana/decidir/{numero}", acao="cortar")
     assert pessoa.enviar(f"/semana/decidir/{numero}", acao="cortar").status_code == 400
+
+
+# ---------- arrastar para outro dia ----------
+
+def test_arrastar_de_ontem_para_amanha_e_desfazer(cheio, pessoa):
+    antes = dict(achar(cheio, "Linux"))
+    lido = texto(pessoa.enviar("/semana/mudar", tarefa=antes["id"], dia="2027-01-14"))
+    assert "Linux ficou para quinta, 14 de janeiro, às 18:00." in lido and "Desfazer" in lido
+    assert achar(cheio, "Linux")["dia"] == "2027-01-14"
+    mudanca = cheio.execute("SELECT MAX(id) FROM historico").fetchone()[0]
+    assert "voltou para onde estava" in texto(pessoa.enviar(f"/semana/desfazer/{mudanca}"))
+    assert dict(achar(cheio, "Linux")) == antes
+
+
+def test_arrastar_avisa_quando_o_dia_passa_do_tempo(cheio, pessoa):
+    plano.guardar_disponibilidade(cheio, "ferias", [30] * 7, {}, usar=True)
+    lido = texto(pessoa.enviar("/semana/mudar", tarefa=achar(cheio, "Linux")["id"], dia="2027-01-17"))
+    assert "Linux ficou para domingo, 17 de janeiro. O dia ficou com" in lido and "você informou 30 min." in lido
+
+
+def test_arrastar_volta_para_a_mesma_semana(cheio, pessoa):
+    numero = achar(cheio, "Linux")["id"]
+    ida = pessoa.enviar("/semana/mudar", seguir=False, tarefa=numero, dia="2027-01-20", volta="2027-01-18")
+    assert ida.location.endswith("/semana?dia=2027-01-18")
+    assert pessoa.enviar("/semana/desfazer/1", seguir=False, volta="").location.endswith("/semana")
+
+
+@pytest.mark.parametrize("dados", [{}, {"dia": "2027-01-14"}, {"tarefa": "abc", "dia": "2027-01-14"}, {"tarefa": 9999, "dia": "2027-01-14"},
+                                   {"tarefa": 1, "dia": "ontem"}, {"tarefa": 1, "dia": "2027-01-11"}])
+def test_arrastar_recusa_o_que_nao_vale(cheio, pessoa, dados):
+    antes = [tuple(l) for l in cheio.execute("SELECT * FROM tarefas")]
+    assert pessoa.enviar("/semana/mudar", **dados).status_code == 400
+    assert [tuple(l) for l in cheio.execute("SELECT * FROM tarefas")] == antes
+
+
+def test_a_semana_diz_o_que_se_arrasta_e_onde_se_solta(cheio, pessoa):
+    """Tarefa feita não sai do lugar, e só dá para soltar de hoje em diante."""
+    html = pessoa.abrir("/semana").get_data(as_text=True)
+    abertas = {l["id"] for l in cheio.execute("SELECT id FROM tarefas WHERE dia BETWEEN '2027-01-11' AND '2027-01-17'"
+                                              " AND situacao IN ('pendente', 'andamento')")}
+    assert {int(n) for n in re.findall(r'data-tarefa="(\d+)"', html)} == abertas
+    assert re.findall(r'data-dia="([\d-]+)"', html) == [f"2027-01-{d}" for d in (13, 14, 15, 16, 17, 18)]  # o último é a semana seguinte
+    passada = pessoa.abrir("/semana?dia=2027-01-05").get_data(as_text=True)
+    assert re.findall(r'data-dia="([\d-]+)"', passada) == ["2027-01-13"] and "Hoje: quarta, 13 de janeiro" in passada
 
 
 # ---------- foco ----------

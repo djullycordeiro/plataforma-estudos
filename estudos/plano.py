@@ -304,15 +304,38 @@ def decidir(con, agora, t, acao):
     escolha = next((o for o in opcoes(con, agora, t) if o["acao"] == acao), None)
     if escolha is None:
         return None
-    antes = {c: t[c] for c in ("dia", "hora", "minutos", "situacao")}
     with con:
         if acao == "cortar":
             con.execute("UPDATE tarefas SET situacao = 'cortada' WHERE id = ?", (t["id"],))
         else:
             con.execute("UPDATE tarefas SET dia = ?, hora = ?, minutos = ? WHERE id = ?",
                         (escolha["dia"].isoformat(), escolha["hora"] or None, escolha["minutos"], t["id"]))
-        return con.execute("INSERT INTO historico (quando, tarefa_id, acao, antes) VALUES (?, ?, ?, ?)",
-                           (agora.isoformat(), t["id"], acao, json.dumps(antes))).lastrowid
+        return _anotar(con, agora, t, acao)
+
+
+def aceita(con, hoje, dia):
+    """Dá para passar uma tarefa para esse dia? Só de hoje em diante, e fora dos dias marcados como sem estudo."""
+    return dia >= hoje and not sem_estudo(con, dia)
+
+
+def mudar_de_dia(con, agora, t, dia):
+    """Passa a tarefa para o dia que você escolheu. Devolve o número para desfazer, ou None se não dá.
+
+    A escolha é sua: se o dia já está cheio, a tarefa entra assim mesmo, só que sem hora marcada.
+    """
+    if not t["falta"] or dia is None or dia == t["data"] or not aceita(con, agora.date(), dia):
+        return None
+    hora = encaixar(con, agora, dia, t["falta"], t["hora"]) or None
+    with con:
+        con.execute("UPDATE tarefas SET dia = ?, hora = ? WHERE id = ?", (dia.isoformat(), hora, t["id"]))
+        return _anotar(con, agora, t, "manter")  # continua no plano, só que em outro dia
+
+
+def _anotar(con, agora, t, acao):
+    """Guarda como a tarefa era antes da mudança e devolve o número para desfazer."""
+    antes = {c: t[c] for c in ("dia", "hora", "minutos", "situacao")}
+    return con.execute("INSERT INTO historico (quando, tarefa_id, acao, antes) VALUES (?, ?, ?, ?)",
+                       (agora.isoformat(), t["id"], acao, json.dumps(antes))).lastrowid
 
 
 def desfazer(con, numero):

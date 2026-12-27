@@ -67,15 +67,21 @@
 {% if link %}<a href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ titulo }}</a>{% else %}{{ titulo }}{% endif %}
 {% endmacro %}
 
-{# Uma tarefa em uma linha: hora, nome, duração e estado. #}
-{% macro linha(t, vez=None) %}
+{# O que arrastar.js precisa saber de uma tarefa: qual é, como se chama e de que dia ela sai. #}
+{% macro arrastavel(t) %} data-tarefa="{{ t.id }}" data-nome="{{ t.titulo }}" data-de="{{ t.dia }}" draggable="false"{% endmacro %}
+
+{# O desenho que quer dizer "segure aqui e arraste". #}
+{% macro pontinhos() %}<svg class="pontinhos" viewBox="0 0 14 24" width="14" height="24" fill="currentColor" aria-hidden="true"><path d="M1 3h4v4H1zM9 3h4v4H9zM1 10h4v4H1zM9 10h4v4H9zM1 17h4v4H1zM9 17h4v4H9z"/></svg>{% endmacro %}
+
+{# Uma tarefa em uma linha: hora, nome, duração e estado. Com "alca", ganha os pontinhos de arrastar. #}
+{% macro linha(t, vez=None, alca=false) %}
 {% set estado = 'feita' if t.situacao == 'feita' else 'cortada' if t.situacao == 'cortada' else 'atrasada' if t.atrasada
                 else 'agora' if vez and vez.id == t.id else 'depois' %}
 {% set nome = {'feita': 'feita', 'cortada': 'cortada', 'atrasada': 'não feita', 'agora': 'agora'}.get(estado, 'em andamento' if t.situacao == 'andamento' else '') %}
-<li class="linha {{ estado }}"><a href="{{ url_for('tarefas.ver', numero=t.id) }}">
+<li class="linha {{ estado }}{% if alca and t.falta %} com-alca{% endif %}"><a href="{{ url_for('tarefas.ver', numero=t.id) }}">
   <span class="vidrinho"></span>
   <time>{{ t.hora or '' }}</time>
   <span class="o-que"><b>{{ t.titulo }}</b> <span>{{ t.minutos }} min{% if t.origem and t.origem != t.titulo %}, {{ t.origem }}{% endif %}</span></span>
   <span class="estado">{{ nome }}</span>
-</a></li>
+</a>{% if alca and t.falta %}<span class="alca"{{ arrastavel(t) }} title="Arraste para mudar o dia">{{ pontinhos() }}</span>{% endif %}</li>
 {% endmacro %}

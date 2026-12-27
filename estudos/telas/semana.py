@@ -5,6 +5,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 
 from .. import datas, plano, relogio, sugestoes
 from ..banco import banco
+from .tarefas import dia_cheio
 
 tela = Blueprint("semana", __name__, url_prefix="/semana")
 
@@ -45,8 +46,15 @@ def ver():
         feito=sum(t["minutos"] for t in todas if t["situacao"] == "feita"),
         planejado=sum(t["minutos"] for t in todas),
         anterior=segunda - timedelta(days=7), proxima=segunda + timedelta(days=7),
+        aceita={d["dia"] for d in dias if plano.aceita(con, hoje, d["dia"])}, seguinte=_seguinte(con, hoje, segunda),
         nesta=segunda == datas.segunda_de(hoje), modo=plano.MODOS[plano.modo_atual(con)],
     )
+
+
+def _seguinte(con, hoje, segunda):
+    """O dia em que cai a tarefa solta em "Próxima semana": o primeiro que a aceita. Em semana antiga, é hoje."""
+    dias = [max(segunda + timedelta(days=7), hoje) + timedelta(days=i) for i in range(7)]
+    return next((d for d in dias if plano.aceita(con, hoje, d)), None)
 
 
 def _titulo(atrasada, tarefas, segunda, hoje):
@@ -77,8 +85,28 @@ def decidir(numero):
     return redirect(url_for("semana.ver"))
 
 
+@tela.post("/mudar")
+def mudar():
+    """Recebe a tarefa que foi arrastada para outro dia (veja static/arrastar.js)."""
+    con, agora = banco(), relogio.agora()
+    numero = request.form.get("tarefa", type=int)
+    t, dia = plano.uma(con, agora.date(), numero), datas.ler_dia(request.form.get("dia"))
+    mudanca = plano.mudar_de_dia(con, agora, t, dia) if t else None
+    if mudanca is None:
+        abort(400, "Não dá para passar esta tarefa para esse dia. Volte para a semana e escolha outro.")
+    hora = plano.uma(con, agora.date(), numero)["hora"]
+    frase = f"{t['titulo']} ficou para {datas.completa(dia)}" + (f", às {hora}." if hora else ".")
+    flash({"texto": frase + dia_cheio(con, dia), "desfazer": mudanca})
+    return _de_volta()
+
+
+def _de_volta():
+    """A mesma semana de onde o formulário saiu."""
+    return redirect(url_for("semana.ver", dia=datas.ler_dia(request.form.get("volta"))))
+
+
 @tela.post("/desfazer/<int:numero>")
 def desfazer(numero):
     if plano.desfazer(banco(), numero):
         flash({"texto": "Pronto, a tarefa voltou para onde estava."})
-    return redirect(url_for("semana.ver"))
+    return _de_volta()

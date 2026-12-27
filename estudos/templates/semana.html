@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partes/pecas.html" import titulo as titulo_grande, gato, decidir as saidas, linha %}
+{% from "partes/pecas.html" import titulo as titulo_grande, gato, decidir as saidas, linha, codigo, arrastavel, pontinhos %}
 {% from "partes/janelas.html" import janela, vidro %}
 {% from "partes/assuntos.html" import ideias, trocar_sessao %}
 {% block nome %}{{ titulo[0] }} {{ titulo[1] }}{% endblock %}
@@ -14,33 +14,32 @@
     {% if d.limite is not none and d.total > d.limite %}{% set total = datas.parte(d.total, d.limite) %}{% endif %}
     {% call janela(d.curto, 'hoje' if d.hoje else total, d.curto, url_for('semana.ver', dia=d.dia),
                    ('atrasado' if d.atrasado else 'de-hoje' if d.hoje else '') ~ (' cheio' if d.limite is not none and d.total > d.limite else ''),
-                   d.dia == escolhido.dia) %}
+                   d.dia == escolhido.dia, d.dia if d.dia in aceita else none) %}
       {% for c in d.compromissos %}
       {{ vidro(c.titulo, c.inicio or ('sem estudo' if c.sem_estudo else 'dia todo'), 'marco', 30, url_for('agenda.mes', dia=d.dia)) }}
       {% endfor %}
       {% for t in d.tarefas %}
       {% if t.situacao == 'feita' %}{{ vidro(t.titulo, t.minutos ~ ' min', 'feita', t.minutos, url_for('tarefas.ver', numero=t.id), t.minutos ~ ' min, feita') }}
-      {% elif t.atrasada %}{{ vidro(t.titulo, 'não feito', 'atrasada', t.minutos, url_for('semana.ver', tarefa=t.id)) }}
-      {% elif vez and vez.id == t.id %}{{ vidro(t.titulo, 'agora', 'agora', t.minutos, url_for('tarefas.ver', numero=t.id)) }}
-      {% else %}{{ vidro(t.titulo, t.minutos ~ ' min', 'depois', t.minutos, url_for('tarefas.ver', numero=t.id)) }}{% endif %}
+      {% elif t.atrasada %}{{ vidro(t.titulo, 'não feito', 'atrasada', t.minutos, url_for('semana.ver', tarefa=t.id), tarefa=t) }}
+      {% elif vez and vez.id == t.id %}{{ vidro(t.titulo, 'agora', 'agora', t.minutos, url_for('tarefas.ver', numero=t.id), tarefa=t) }}
+      {% else %}{{ vidro(t.titulo, t.minutos ~ ' min', 'depois', t.minutos, url_for('tarefas.ver', numero=t.id), tarefa=t) }}{% endif %}
       {% endfor %}
-      {% if d.dia >= hoje and not bloqueado %}<a class="mais" href="{{ url_for('tarefas.nova', dia=d.dia) }}" aria-label="Nova tarefa, {{ datas.completa(d.dia) }}">+</a>{% endif %}
+      {% if d.dia in aceita %}<a class="mais" href="{{ url_for('tarefas.nova', dia=d.dia) }}" aria-label="Nova tarefa, {{ datas.completa(d.dia) }}">+</a>{% endif %}
     {% endcall %}
     {% endfor %}
   </ol>
 
   <section class="escolhida-lista" aria-label="{{ datas.completa(escolhido.dia) }}">
     <h2>{{ datas.completa(escolhido.dia)|capitalize }}</h2>
-    <ul class="linhas">{% for t in escolhido.tarefas %}{{ linha(t, vez) }}{% else %}<li class="nada">Nada planejado.</li>{% endfor %}</ul>
+    <ul class="linhas">{% for t in escolhido.tarefas %}{{ linha(t, vez, alca=true) }}{% else %}<li class="nada">Nada planejado.</li>{% endfor %}</ul>
     {% if escolhido.dia >= hoje %}<a class="botao vazado" href="{{ url_for('tarefas.nova', dia=escolhido.dia) }}">Nova tarefa</a>{% endif %}
   </section>
 
   <aside class="painel" id="painel">
     {{ gato('pausa' if decidir or trocas or corte or sugestoes else 'ciclo') }}
     {% if decidir %}
-    <h2>{{ decidir.titulo }}, {{ decidir.falta }} min</h2>
-    {% if atrasadas|length > 1 %}<p>O que fazer? <a href="{{ url_for('tarefas.lista') }}">Há mais {{ atrasadas|length - 1 }}</a>.</p>
-    {% else %}<p>O que fazer com a sessão?</p>{% endif %}
+    <h2 class="solta"{{ arrastavel(decidir) }}>{{ pontinhos() }}{{ decidir.titulo }}, {{ decidir.falta }} min</h2>
+    <p>Arraste para outro dia ou escolha:{% if atrasadas|length > 1 %} <a href="{{ url_for('tarefas.lista') }}">Há mais {{ atrasadas|length - 1 }}</a>{% endif %}</p>
     {{ saidas(decidir, opcoes) }}
     {% elif trocas %}
     {{ trocar_sessao(trocas) }}
@@ -85,5 +84,13 @@
       <a href="{{ url_for('semana.ver', dia=proxima) }}">Próxima</a>
     </nav>
   </footer>
+
+  {# Só aparece enquanto você arrasta: o lugar de soltar para passar à semana seguinte. #}
+  {% if seguinte %}<p class="solte" data-dia="{{ seguinte }}">{{ 'Hoje' if seguinte == hoje else 'Próxima semana' }}: {{ datas.completa(seguinte) }}</p>{% endif %}
+  {# Soltar envia este formulário: arrastar.js preenche a tarefa e o dia. #}
+  <form id="mudar-de-dia" method="post" action="{{ url_for('semana.mudar') }}" hidden>
+    {{ codigo() }}<input type="hidden" name="tarefa"><input type="hidden" name="dia"><input type="hidden" name="volta" value="{{ request.args.get('dia', '') }}">
+  </form>
 </main>
+<script src="{{ url_for('static', filename='arrastar.js') }}" defer></script>
 {% endblock %}
