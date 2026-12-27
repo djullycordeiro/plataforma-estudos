@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import titulo as titulo_grande, gato, linha %}
+{% from "partes/assuntos.html" import ideias as lista_de_ideias %}
+{% block nome %}Tarefas{% endblock %}
+{% block corpo %}
+{% set nomes = {'pendentes': 'pendente', 'feitas': 'feita', 'cortadas': 'cortada', 'todas': 'no total'} %}
+{% set n = tarefas|length %}
+<main id="conteudo" class="com-painel">
+  {{ titulo_grande((n or 'Nenhuma') ~ ' tarefa' ~ ('s' if n > 1 else ''), nomes[aba] ~ ('s' if n > 1 and aba != 'todas' else '')) }}
+  <div class="meio">
+  <nav class="abas" aria-label="Situação">
+    {% for a in abas %}<a href="{{ url_for('tarefas.lista', ver=a, de=de or None) }}"{% if a == aba %} aria-current="page"{% endif %}>{{ a|capitalize }}</a>{% endfor %}
+
+  </nav>
+  <form class="filtro" method="get">
+    <input type="hidden" name="ver" value="{{ aba }}">
+    <label for="de">Matéria ou trilha</label>
+    <select id="de" name="de"><option value="">Todas</option>{% for valor, nome in origens %}<option value="{{ valor }}"{% if valor == de %} selected{% endif %}>{{ nome }}</option>{% endfor %}</select>
+    <button class="botao vazado menor">Filtrar</button>
+  </form>
+
+  {% for dia, grupo in grupos %}
+  <section class="grupo">
+    {% if aba != 'feitas' %}<h2>{% if dia %}{{ datas.completa(dia)|capitalize }}{% if dia == hoje %}, hoje{% endif %}{% else %}Sem dia{% endif %}</h2>{% endif %}
+
+    <ul class="linhas">{% for t in grupo %}{{ linha(t) }}{% endfor %}</ul>
+  </section>
+  {% else %}
+  <p class="nada">Quando houver alguma, ela aparece aqui.</p>
+  {% endfor %}
+  </div>
+
+  <aside class="painel">
+    {{ gato('pausa') }}
+    <h2>O que estudar agora</h2>
+    {% if ideias %}
+    {{ lista_de_ideias(ideias) }}
+    {% else %}
+    <p>Tudo {{ 'desta matéria ou trilha' if de else 'o que está cadastrado' }} já foi dominado ou está no plano.</p>
+    {% endif %}
+  </aside>
+</main>
+{% endblock %}

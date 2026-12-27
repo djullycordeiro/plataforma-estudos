@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, gato, titulo as titulo_grande %}
+{% from "partes/questoes.html" import linha_questao %}
+{% block nome %}Exercícios de {{ dono.nome }}{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="com-painel">
+  {{ titulo_grande('Exercícios', 'de ' ~ dono.nome) }}
+
+  <div class="meio">
+    <nav class="abas" aria-label="Trilha ou matéria">
+      {% for d in donos %}<a href="{{ url_for('exercicios.lista', de=d.chave) }}"{% if d.chave == dono.chave %} aria-current="page"{% endif %}>{{ d.nome }} <span>{{ d.certas }} de {{ d.total }}</span></a>{% endfor %}
+
+    </nav>
+    <nav class="escolha" aria-label="O que mostrar">
+      {% for a, nome in abas.items() %}<a href="{{ url_for('exercicios.lista', de=dono.chave, ver=a) }}"{% if a == aba %} aria-current="page"{% endif %}>{{ nome }}</a>{% endfor %}
+
+    </nav>
+
+    {% if aba == 'assuntos' %}
+    {% for g in grupos %}
+    <section class="grupo">
+      <h2>{{ g.nome }}{% if g.provas %}<span>, {{ g.provas|length }} {{ 'prova antiga' if g.provas|length == 1 else 'provas antigas' }}</span>{% endif %}</h2>
+      <ul class="materias">
+        {% for c in g.conteudos %}
+        <li><a class="materia" href="{{ url_for('trilhas.conteudo', numero=c.id) }}#exercicios">
+          <span class="o-que"><b>{{ c.titulo }}</b> {% if c.sinal %}<span>{{ c.sinal }} {{ c.chance }}</span>{% elif c.situacao != 'novo' or c.outras %}<span>{{ [c.situacao if c.situacao != 'novo', 'mais %d de outras fontes'|format(c.outras) if c.outras]|select|join(', ') }}</span>{% endif %}</span>
+          <span class="contato" aria-hidden="true">
+            {%- if g.provas %}{% for id, nome in g.provas %}<i{% if id in c.em %} class="aceso"{% endif %} title="{{ nome }}: {{ 'caiu' if id in c.em else 'não caiu' }}"></i>{% endfor %}
+            {%- else %}{% for i in range(c.total) %}<i{% if i < c.certas %} class="aceso"{% endif %}></i>{% endfor %}{% endif -%}
+          </span>
+          <span class="tempo">{% if g.provas %}<b>{{ c.caiu }} de {{ c.provas }}</b> {% endif %}<span>{% if c.total %}{{ c.certas }} de {{ c.total }} {{ 'certa' if c.total == 1 else 'certas' }}{% else %}sem questões{% endif %}</span></span>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% elif aba in fontes %}
+    {% if aba == 'codeforces' %}
+    <form method="post" action="{{ url_for('exercicios.codeforces') }}" class="filtro" data-conferir>
+      {{ codigo() }}<input type="hidden" name="pedido" value="1">
+      {% if usuario %}<p class="dica" role="status">Seus envios, {% if conferida %}vistos {{ datas.distancia(conferida.date(), hoje) }} às {{ conferida.strftime('%H:%M') }}{% else %}ainda não vistos{% endif %}.</p> <button class="texto">Buscar agora</button>
+      {% else %}<p class="dica">Diga o seu usuário e o site marca sozinho o que passou lá.</p> <a href="{{ url_for('ajustes.ver') }}#codeforces">Pôr o usuário</a>{% endif %}
+
+    </form>
+    {% endif %}
+    {% for nome, questoes in lista %}
+    <section class="grupo">
+      <h2>{{ nome }}<span>, {{ questoes|selectattr('estado', 'equalto', 'certa')|list|length }} de {{ questoes|length }}</span></h2>
+      <ul class="linhas">
+        {% for q in questoes %}
+        {% set detalhe = 'problema %s, %s, %d %s'|format(q.numero, NIVEIS[q.nivel], q.resolveram, 'pessoa resolveu' if q.resolveram == 1 else 'pessoas resolveram') if aba == 'mfp'
+                         else '%s, nota %d'|format(q.assunto, q.nota) if aba == 'codeforces' else '%s, %s'|format(q.assunto, NIVEIS[q.nivel]) %}
+        {{ linha_questao(q, detalhe=detalhe) }}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% if tiradas %}
+    <details class="dobra"><summary>{{ tiradas|length }} {{ 'questão que você tirou' if tiradas|length == 1 else 'questões que você tirou' }}</summary>
+      <ul class="itens">{% for q in tiradas %}<li>{{ q.titulo }} <form method="post" action="{{ url_for('exercicios.trazer', numero=q.id) }}">{{ codigo() }}<button class="texto">Trazer de volta</button></form></li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+    {% elif aba == 'provas' %}
+    {% for p in provas %}
+    {% if loop.changed(p.avaliacao) %}{% if not loop.first %}</ul></section>{% endif %}<section class="grupo"><h2>{{ p.avaliacao }}ª prova</h2><ul class="linhas">{% endif %}
+      <li class="linha sem-hora {{ 'feita' if p.certas == p.total else 'depois' }}"><a href="{{ url_for('exercicios.prova', numero=p.id) }}">
+        <span class="vidrinho"></span><span class="o-que"><b>{{ p.nome }}</b> <span>{{ p.total }} {{ 'questão' if p.total == 1 else 'questões' }}, {{ p.feitas or 0 }} {{ 'feita' if p.feitas == 1 else 'feitas' }}{% if not p.conta %}, não entra na conta do que mais cai{% endif %}</span></span>
+        <span class="estado">{% if p.a_conferir %}a conferir{% endif %}</span></a></li>
+    {% if loop.last %}</ul></section>{% endif %}
+    {% else %}<p class="nada">Nenhuma prova antiga cadastrada.</p>
+    {% endfor %}
+    {% elif aba == 'refazer' %}
+    {% if agora %}<section class="grupo"><h2>Hoje é o dia</h2><ul class="linhas">{% for q in agora %}{{ linha_questao(q) }}{% endfor %}</ul></section>{% endif %}
+
+    {% if depois %}<section class="grupo"><h2>Voltam depois</h2><ul class="linhas">{% for q in depois %}{{ linha_questao(q) }}{% endfor %}</ul></section>{% endif %}
+
+    {% if not (agora or depois) %}<p class="nada">Nada para refazer. As que você errar aparecem aqui.</p>{% endif %}
+
+    {% else %}
+    <ul class="linhas">
+      {% for q in novas %}{{ linha_questao(q) }}{% else %}<li class="nada">Você já viu todas.</li>{% endfor %}
+
+    </ul>
+    {% endif %}
+  </div>
+
+  <aside class="painel">
+    {{ gato('pausa' if vez else 'ciclo') }}
+    {% if vez %}
+    <h2>{{ vez.questao.titulo }}</h2>
+    <p>{{ vez.motivo[0]|upper }}{{ vez.motivo[1:] }}.</p>
+    {% else %}
+    <h2>Tudo certo por aqui.</h2>
+    <p>{% if depois %}As que você errou voltam a partir de {{ datas.curta(depois[0].volta) }}.{% else %}{{ 'Você já fez todas as questões daqui.' if aba in fontes else 'Você já fez todas as questões que não estão em conteúdos dominados.' }}{% endif %}</p>
+    {% endif %}
+    <div class="opcoes">
+      {% if vez %}<a href="{{ url_for('exercicios.ver', numero=vez.questao.id) }}"><b>{{ 'Refazer agora' if vez.questao.ultimo else 'Resolver agora' }}</b> <span>{{ vez.questao.de if vez.questao.tipo == 'papel' or vez.questao.fonte else 'roda aqui no site' }}</span></a>{% endif %}
+
+      <a href="{{ url_for('erros.ver') }}"><b>Seus erros</b> <span>onde mais erra e o que refazer</span></a>
+      <a href="{{ url_for('exercicios.novo', de=dono.chave) }}"><b>Nova questão</b> <span>dá para salvar pela metade</span></a>
+    </div>
+  </aside>
+
+  <footer class="parapeito">
+    <p>
+      {%- if aba in fontes %}{{ certas }} de {{ total }} certas. “Aceita” é a que passou também no {{ 'LeetCode' if aba == 'leetcode' else 'Codeforces' }}. Os enunciados são resumos, e o original está em cada questão.
+      {%- elif aba == 'provas' %}“A conferir”: você ainda não comparou com a prova original. Dá para resolver mesmo assim.
+      {%- elif aba == 'refazer' %}A questão errada volta em {{ volta.errou }} dias. Depois de acertar, ela ainda aparece {{ confirmar|length }} vezes, cada vez mais longe.
+      {%- elif aba != 'assuntos' %}{{ novas|length }} que você nunca abriu ou ainda não terminou.
+      {%- elif dono.disciplina %}Cada vidro é uma prova antiga. Aceso, o assunto caiu nela. É uma contagem do passado, não uma previsão.
+      {%- else %}Cada vidro é um exercício criado para este site. Aceso, você acertou.{% endif -%}
+    </p>
+  </footer>
+</main>
+{% if aba == 'codeforces' and usuario %}<script src="{{ url_for('static', filename='codeforces.js') }}" defer></script>{% endif %}
+{% endblock %}

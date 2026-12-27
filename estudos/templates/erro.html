@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import titulo as titulo_grande %}
+{% block nome %}{{ titulo }}{% endblock %}
+{% block topo %}{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="folha estreita">
+  {{ titulo_grande(titulo) }}
+  <p>{{ frase }}</p>
+  {% if numero != 403 %}<p><a class="botao" href="{{ url_for('hoje.inicio') }}">Ir para Hoje</a></p>{% endif %}
+</main>
+{% endblock %}

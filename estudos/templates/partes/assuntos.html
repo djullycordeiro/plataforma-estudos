@@ -1,0 +1,40 @@
+{% from "partes/pecas.html" import codigo %}
+
+{# A primeira das trocas que os seus erros sugerem, para o painel do gatinho em Erros e na Semana.
+   Nada muda sem o botão, e quem deixa como está não ouve falar dela de novo. #}
+{% macro trocar_sessao(trocas) %}
+{% set t = trocas[0] %}
+<h2>Trocar {{ t.tarefa.titulo }} por {{ t.entra.titulo }}?</h2>
+<p>{{ datas.completa(t.dia)|capitalize }}{% if t.tarefa.hora %}, às {{ t.tarefa.hora }}{% endif %}. {{ t.motivo }}{% if trocas|length > 1 %} Depois desta, há mais {{ trocas|length - 1 }}.{% endif %}</p>
+<form class="opcoes" method="post" action="{{ url_for('erros.trocar', numero=t.tarefa.id) }}">
+  {{ codigo() }}
+  <button name="entra" value="{{ t.entra.id }}"><b>Trocar</b> <span>mesmo dia, hora e duração</span></button>
+  <button formaction="{{ url_for('erros.deixar', numero=t.tarefa.id) }}"><b>Deixar assim</b> <span>não sugere de novo esta troca</span></button>
+</form>
+{% endmacro %}
+
+{# O que estudar, para o painel do gatinho: aparece em Tarefas, em Nova tarefa e na Semana com pouca coisa no plano. #}
+{% macro ideias(lista, semana=none, dia=none) %}
+<ol class="corte">
+  {% for i in lista %}
+  <li><a href="{{ url_for('tarefas.nova', conteudo=i.id, dia=dia) }}">{{ i.titulo }}</a> <span>{{ i.origem.nome }}, {{ i.motivo }}</span></li>
+  {% endfor %}
+</ol>
+<div class="opcoes"><a href="{{ url_for('montar.ver', semana=semana) }}"><b>Montar a semana</b> <span>os assuntos divididos nos dias</span></a></div>
+{% endmacro %}
+
+{# Um assunto com todos os motivos. Em "Montar a semana" ele vem com uma caixinha para marcar.
+   Enquanto falta o tempo de cada dia, é um link que abre a tarefa já preenchida. #}
+{% macro assunto(i, marcar=false, marcado=false, quando='') %}
+{% set tipo = {'estudo': 'estudar', 'exercicios': 'exercícios', 'revisao': 'revisão curta'}[i.tipo] %}
+<li class="assunto{% if marcar %} com-caixa{% endif %}">
+  <{{ 'label' if marcar else 'a href="%s"'|format(url_for('tarefas.nova', conteudo=i.id))|safe }}>
+    {% if marcar %}<input type="checkbox" name="assunto" value="{{ i.id }}"{% if marcado %} checked{% endif %}>{% endif %}
+
+    <span class="o-que"><b>{{ i.titulo }}</b> <span>{{ i.origem.nome }}, {{ tipo }}, {{ i.minutos }} min{% if i.questoes %}, {{ i.questoes }} {{ 'questão' if i.questoes == 1 else 'questões' }}{% endif %}</span></span>
+    <span class="motivo">{% if i.sinal %}<b>{{ i.sinal }} {{ i.chance }}</b> {% endif %}<span>{{ (i.motivos + i.origem.motivos)|join('; ') }}</span></span>
+    {% if quando %}<span class="estado">{{ quando }}</span>{% endif %}
+
+  </{{ 'label' if marcar else 'a' }}>
+</li>
+{% endmacro %}

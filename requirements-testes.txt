@@ -1,0 +1,3 @@
+# O que so os testes precisam
+-r requirements.txt
+pytest

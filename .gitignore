@@ -1,0 +1,7 @@
+# Os seus dados, as cópias e a chave secreta nunca vão para o GitHub
+dados/
+
+# Restos do Python
+__pycache__/
+.pytest_cache/
+.venv/

@@ -1,0 +1,216 @@
+{
+  "nome": "Algoritmos",
+  "apelido": "Algoritmos",
+  "prioridade": 1,
+  "serve_para": ["faculdade", "estagio", "mfp"],
+  "objetivo": "Resolver problemas dentro do tempo.",
+  "motivo": "Serve para a faculdade, para os testes técnicos e para a maratona.",
+  "requisitos": "Saber programar em pelo menos uma linguagem.",
+  "criterio": "Você resolve um problema novo do assunto dentro do tempo e sem ajuda.",
+  "etapas": [
+    {
+      "nome": "Base",
+      "conteudos": [
+        {
+          "titulo": "Entrada e saída",
+          "no_fim": "No fim, você lê números e textos do enunciado e imprime no formato pedido.",
+          "material": ["Competitive Programmer's Handbook, cap. 1 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Weird Algorithm | https://cses.fi/problemset/task/1068/"]
+        },
+        {
+          "titulo": "Laços",
+          "no_fim": "No fim, você percorre a lista uma vez só e atualiza a resposta no caminho.",
+          "material": [],
+          "exercicios": ["CSES: Missing Number | https://cses.fi/problemset/task/1083/", "CSES: Increasing Array | https://cses.fi/problemset/task/1094/"]
+        },
+        {
+          "titulo": "Strings",
+          "no_fim": "No fim, você conta letras e encontra a maior repetição em um texto.",
+          "material": [],
+          "exercicios": ["CSES: Repetitions | https://cses.fi/problemset/task/1069/", "CSES: Palindrome Reorder | https://cses.fi/problemset/task/1755/"]
+        },
+        {
+          "titulo": "Matemática",
+          "no_fim": "No fim, você troca um laço longo por uma fórmula e mostra por que ela vale.",
+          "material": ["Competitive Programmer's Handbook, cap. 1 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Number Spiral | https://cses.fi/problemset/task/1071/", "CSES: Trailing Zeros | https://cses.fi/problemset/task/1618/", "CSES: Coin Piles | https://cses.fi/problemset/task/1754/"]
+        },
+        {
+          "titulo": "Complexidade",
+          "no_fim": "No fim, você olha o tamanho da entrada e diz se a solução cabe no tempo.",
+          "material": ["Competitive Programmer's Handbook, cap. 2 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Maximum Subarray Sum | https://cses.fi/problemset/task/1643/"]
+        }
+      ]
+    },
+    {
+      "nome": "Buscar",
+      "conteudos": [
+        {
+          "titulo": "Ordenação",
+          "no_fim": "No fim, você ordena por um critério seu e reconhece quando ordenar resolve o problema.",
+          "material": ["Competitive Programmer's Handbook, cap. 3 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Distinct Numbers | https://cses.fi/problemset/task/1621/", "CSES: Stick Lengths | https://cses.fi/problemset/task/1074/"]
+        },
+        {
+          "titulo": "Busca binária",
+          "no_fim": "No fim, você escreve o código de memória e explica por que ele é O(log n).",
+          "minutos": 60,
+          "material": ["Competitive Programmer's Handbook, cap. 3 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Factory Machines | https://cses.fi/problemset/task/1620/"]
+        },
+        {
+          "titulo": "Dois ponteiros",
+          "no_fim": "No fim, você anda com dois índices na mesma lista e explica por que é O(n).",
+          "material": ["Competitive Programmer's Handbook, cap. 8 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Apartments | https://cses.fi/problemset/task/1084/", "CSES: Ferris Wheel | https://cses.fi/problemset/task/1090/", "CSES: Subarray Sums I | https://cses.fi/problemset/task/1660/"]
+        },
+        {
+          "titulo": "Soma de prefixos",
+          "no_fim": "No fim, você responde a soma de qualquer trecho em uma conta só.",
+          "material": ["Competitive Programmer's Handbook, cap. 9 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Static Range Sum Queries | https://cses.fi/problemset/task/1646/", "CSES: Forest Queries | https://cses.fi/problemset/task/1652/"]
+        }
+      ]
+    },
+    {
+      "nome": "Guardar",
+      "conteudos": [
+        {
+          "titulo": "Pilha e fila",
+          "no_fim": "No fim, você escolhe entre pilha e fila e diz quem sai primeiro em cada uma.",
+          "material": ["Competitive Programmer's Handbook, cap. 4 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Nearest Smaller Values | https://cses.fi/problemset/task/1645/", "CSES: Josephus Problem I | https://cses.fi/problemset/task/2162/"]
+        },
+        {
+          "titulo": "Conjunto",
+          "no_fim": "No fim, você descobre se um valor já apareceu sem percorrer tudo de novo.",
+          "material": ["Competitive Programmer's Handbook, cap. 4 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Playlist | https://cses.fi/problemset/task/1141/"]
+        },
+        {
+          "titulo": "Dicionário",
+          "no_fim": "No fim, você conta ocorrências e acha pares sem usar dois laços.",
+          "material": ["Competitive Programmer's Handbook, cap. 4 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Sum of Two Values | https://cses.fi/problemset/task/1640/", "CSES: Subarray Sums II | https://cses.fi/problemset/task/1661/"]
+        },
+        {
+          "titulo": "Heap",
+          "no_fim": "No fim, você tira sempre o menor de um grupo que muda e explica o custo.",
+          "material": ["Competitive Programmer's Handbook, cap. 4 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Room Allocation | https://cses.fi/problemset/task/1164/"]
+        }
+      ]
+    },
+    {
+      "nome": "Tentar",
+      "conteudos": [
+        {
+          "titulo": "Força bruta",
+          "no_fim": "No fim, você testa todas as combinações e diz até que tamanho isso funciona.",
+          "material": ["Competitive Programmer's Handbook, cap. 5 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Apple Division | https://cses.fi/problemset/task/1623/"]
+        },
+        {
+          "titulo": "Recursão",
+          "no_fim": "No fim, você escreve o caso que para e o caso que chama de novo, sem se perder.",
+          "material": ["Competitive Programmer's Handbook, cap. 5 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Tower of Hanoi | https://cses.fi/problemset/task/2165/", "CSES: Creating Strings | https://cses.fi/problemset/task/1622/", "CSES: Chessboard and Queens | https://cses.fi/problemset/task/1624/"]
+        },
+        {
+          "titulo": "Gulosos",
+          "no_fim": "No fim, você escolhe a melhor opção de cada passo e mostra um caso em que isso falha.",
+          "material": ["Competitive Programmer's Handbook, cap. 6 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Movie Festival | https://cses.fi/problemset/task/1629/", "CSES: Tasks and Deadlines | https://cses.fi/problemset/task/1630/"]
+        }
+      ]
+    },
+    {
+      "nome": "Grafos",
+      "conteudos": [
+        {
+          "titulo": "Representar",
+          "no_fim": "No fim, você transforma um enunciado em lista de vizinhos.",
+          "material": ["Competitive Programmer's Handbook, cap. 11 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["Criado: desenhe o grafo do exemplo de Building Roads e escreva a lista de vizinhos"]
+        },
+        {
+          "titulo": "BFS",
+          "no_fim": "No fim, você acha o menor caminho em passos e recupera por onde passou.",
+          "material": ["Competitive Programmer's Handbook, cap. 12 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Labyrinth | https://cses.fi/problemset/task/1193/", "CSES: Message Route | https://cses.fi/problemset/task/1667/"]
+        },
+        {
+          "titulo": "DFS",
+          "no_fim": "No fim, você visita tudo o que dá para alcançar sem repetir ninguém.",
+          "material": ["Competitive Programmer's Handbook, cap. 12 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Counting Rooms | https://cses.fi/problemset/task/1192/", "CSES: Building Teams | https://cses.fi/problemset/task/1668/"]
+        },
+        {
+          "titulo": "Componentes",
+          "no_fim": "No fim, você conta os pedaços separados de um grafo e diz como ligá-los.",
+          "material": ["Competitive Programmer's Handbook, cap. 12 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Building Roads | https://cses.fi/problemset/task/1666/"]
+        }
+      ]
+    },
+    {
+      "nome": "Dinâmica",
+      "conteudos": [
+        {
+          "titulo": "Primeira DP",
+          "no_fim": "No fim, você escreve a relação entre um caso e os casos menores.",
+          "material": ["Competitive Programmer's Handbook, cap. 7 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Dice Combinations | https://cses.fi/problemset/task/1633/"]
+        },
+        {
+          "titulo": "Moedas",
+          "no_fim": "No fim, você diz quando a escolha gulosa falha e a dinâmica acerta.",
+          "material": ["Competitive Programmer's Handbook, cap. 7 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Minimizing Coins | https://cses.fi/problemset/task/1634/", "CSES: Coin Combinations I | https://cses.fi/problemset/task/1635/"]
+        },
+        {
+          "titulo": "Grade",
+          "no_fim": "No fim, você conta caminhos em um tabuleiro com obstáculos.",
+          "material": ["Competitive Programmer's Handbook, cap. 7 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Grid Paths I | https://cses.fi/problemset/task/1638/"]
+        },
+        {
+          "titulo": "Mochila",
+          "no_fim": "No fim, você escolhe o que cabe no limite e explica o tamanho da tabela.",
+          "material": ["Competitive Programmer's Handbook, cap. 7 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Book Shop | https://cses.fi/problemset/task/1158/"]
+        }
+      ]
+    },
+    {
+      "nome": "Números",
+      "conteudos": [
+        {
+          "titulo": "MDC",
+          "no_fim": "No fim, você escreve o algoritmo de Euclides de memória e explica por que ele para.",
+          "material": ["Competitive Programmer's Handbook, cap. 21 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Common Divisors | https://cses.fi/problemset/task/1081/"]
+        },
+        {
+          "titulo": "Primos",
+          "no_fim": "No fim, você marca todos os primos até n e conta divisores rápido.",
+          "material": ["Competitive Programmer's Handbook, cap. 21 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Counting Divisors | https://cses.fi/problemset/task/1713/"]
+        },
+        {
+          "titulo": "Módulo",
+          "no_fim": "No fim, você calcula uma potência enorme em módulo com poucas contas.",
+          "material": ["Competitive Programmer's Handbook, cap. 21 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Exponentiation | https://cses.fi/problemset/task/1095/"]
+        },
+        {
+          "titulo": "Combinatória",
+          "no_fim": "No fim, você conta escolhas com e sem ordem e calcula em módulo.",
+          "material": ["Competitive Programmer's Handbook, cap. 22 | https://cses.fi/book/book.pdf"],
+          "exercicios": ["CSES: Binomial Coefficients | https://cses.fi/problemset/task/1079/"]
+        }
+      ]
+    }
+  ]
+}

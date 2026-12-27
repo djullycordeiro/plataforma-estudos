@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo %}
+{% block nome %}{{ titulo }}{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="folha">
+  <h1 class="nome">{{ titulo }}</h1>
+  <p>{{ frase }}</p>
+  <form method="post" class="acoes">{{ codigo() }}<button class="botao">{{ botao }}</button> <a class="botao vazado" href="{{ voltar }}">Não remover</a></form>
+</main>
+{% endblock %}

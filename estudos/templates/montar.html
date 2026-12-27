@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, gato, titulo as titulo_grande %}
+{% from "partes/janelas.html" import janela, vidro %}
+{% from "partes/assuntos.html" import assunto %}
+{% from "partes/horas.html" import horas %}
+{% block nome %}Montar a semana{% endblock %}
+{% block corpo %}
+{% macro quando(i) %}{{ datas.DIAS[i.dia.weekday()] }}{% if i.hora %}, {{ i.hora }}{% endif %}{% endmacro %}
+<main id="conteudo">
+<div class="com-painel">
+  {{ titulo_grande('Montar', 'a semana') }}
+
+  <div class="meio">
+    <nav class="abas" aria-label="Qual semana">
+      <a href="{{ url_for('montar.ver', semana=nesta) }}"{% if segunda == nesta %} aria-current="page"{% endif %}>Esta semana</a>
+      <a href="{{ url_for('montar.ver', semana=proxima) }}"{% if segunda == proxima %} aria-current="page"{% endif %}>Próxima <span>a partir de {{ datas.curta(proxima) }}</span></a>
+      {% if segunda > proxima %}<a href="{{ url_for('montar.ver', semana=segunda) }}" aria-current="page">{{ datas.curta(segunda) }}</a>{% endif %}
+
+    </nav>
+    {% if falta_tempo or erros %}
+    <section class="pedir-tempo">
+      <h2>Quanto tempo você tem em cada dia?</h2>
+      <p>Vale para o modo {{ modo }}. Dá para mudar depois em “Horas por dia”.</p>
+      {% if erros %}<p class="erro" role="alert">{{ erros.values()|first }}</p>{% endif %}
+      <form method="post" action="{{ url_for('montar.horas') }}" class="formulario sete">
+        {{ codigo() }}
+        <input type="hidden" name="semana" value="{{ segunda }}">
+        {{ horas(campos, erros) }}
+        <div class="acoes inteiro"><button class="botao">Dividir nos dias</button></div>
+      </form>
+    </section>
+    {% else %}
+    <ol class="janelas" style="--max: {{ maior }}">
+      {% for d in dias %}
+      {% set bloqueado = d.compromissos|selectattr('sem_estudo')|list %}
+      {% set tempo = datas.parte(d.total, d.limite) if d.total and d.limite else datas.horas(d.total) if d.total else 'sem estudo' if bloqueado or d.limite == 0 else 'livre' %}
+      {% call janela(d.curto, tempo, d.curto, '#assuntos', 'de-hoje' if d.hoje else '') %}
+        {% for c in d.compromissos %}
+        {{ vidro(c.titulo, c.inicio or ('sem estudo' if c.sem_estudo else 'dia todo'), 'marco', 30, url_for('agenda.mes', dia=d.dia)) }}
+        {% endfor %}
+        {% for t in d.tarefas %}
+        {% if t.lote == lote %}{{ vidro(t.titulo, t.hora or t.minutos ~ ' min', 'nova', t.minutos, url_for('trilhas.conteudo', numero=t.conteudo_id), t.origem ~ ', ' ~ t.minutos ~ ' min') }}
+        {% else %}{{ vidro(t.titulo, t.minutos ~ ' min', 'feita' if t.situacao == 'feita' else 'depois', t.minutos, url_for('tarefas.ver', numero=t.id), 'já está no plano') }}{% endif %}
+        {% endfor %}
+      {% endcall %}
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </div>
+
+  <aside class="painel">
+    {{ gato('pausa' if entraram else 'descanso' if not falta_tempo else 'pausa') }}
+    {% if falta_tempo %}
+    <h2>Falta o seu tempo</h2>
+    <p><a href="#assuntos">Os assuntos já estão em ordem</a>, com a chance de cada um cair.</p>
+    <p>Para dividir nos dias, falta saber quanto tempo você tem. O site não inventa esse número.</p>
+    {% elif entraram %}
+    <h2>{{ entraram|length }} {{ 'sessão' if entraram|length == 1 else 'sessões' }}, {{ datas.horas(total) }}</h2>
+    <p>{% for nome, n in divisao %}{{ nome }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}. De cada hora sua, 10 minutos ficam livres para pausa e atraso.</p>
+    <div class="opcoes">
+      <button form="montar" name="acao" value="por"><b>Pôr na semana</b> <span>dá para desfazer depois</span></button>
+      <a href="#assuntos"><b>Trocar assuntos</b> <span>marque outros e veja a prévia</span></a>
+    </div>
+    {% else %}
+    <h2>Nada coube</h2>
+    <p>Os dias que sobram nesta semana já estão cheios ou sem tempo informado.</p>
+    <div class="opcoes">
+      {% if segunda == nesta %}<a href="{{ url_for('montar.ver', semana=proxima) }}"><b>Montar a próxima</b> <span>a partir de {{ datas.curta(proxima) }}</span></a>{% endif %}
+
+      <a href="{{ url_for('agenda.disponibilidade') }}"><b>Mudar as horas</b> <span>quanto cabe em cada dia</span></a>
+    </div>
+    {% endif %}
+  </aside>
+
+  <footer class="parapeito">
+    {% if nao_informados and not falta_tempo %}<p>Sem tempo informado, por isso {{ 'ficou vazio' if nao_informados|length == 1 else 'ficaram vazios' }}: {% for d in nao_informados %}{{ datas.DIAS[d.weekday()] }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+
+    <a href="{{ url_for('agenda.disponibilidade') }}">Horas por dia</a>
+    <a href="#como">Como a ordem é feita</a>
+  </footer>
+</div>
+
+<form method="post" id="montar" action="{{ url_for('montar.ver') }}" class="sobre escolher-assuntos">
+  {{ codigo() }}
+  <input type="hidden" name="semana" value="{{ segunda }}">
+  <h2 id="assuntos">Os assuntos e o motivo</h2>
+  {% if nao_couberam %}
+  <h3 class="pede">Não {{ 'coube' if nao_couberam|length == 1 else 'couberam' }}</h3>
+  <ul>{% for i in nao_couberam %}{{ assunto(i, true, true) }}{% endfor %}</ul>
+  {% endif %}
+  {% if entraram %}
+  <h3>Nesta prévia</h3>
+  <ul>{% for i in entraram %}{{ assunto(i, true, true, quando(i)) }}{% endfor %}</ul>
+  {% endif %}
+  {% if reserva %}
+  <h3>{{ 'Também dá para pôr' if not falta_tempo else 'O que vale mais agora' }}</h3>
+  <ul>{% for i in reserva %}{{ assunto(i, not falta_tempo) }}{% endfor %}</ul>
+  {% endif %}
+  {% for nome, itens in por_origem.items() %}
+  <details class="dobra"><summary>{{ nome }}: mais {{ itens|length }} {{ 'assunto' if itens|length == 1 else 'assuntos' }}</summary>
+    <ul>{% for i in itens %}{{ assunto(i, not falta_tempo) }}{% endfor %}</ul>
+  </details>
+  {% endfor %}
+  {% if sem_conteudo %}<p class="nada">{{ datas.juntar(sem_conteudo) }} ainda não {{ 'tem' if sem_conteudo|length == 1 else 'têm' }} conteúdos cadastrados, então não {{ 'entra' if sem_conteudo|length == 1 else 'entram' }} na sugestão.</p>{% endif %}
+  {% if not falta_tempo %}
+  <div class="acoes">
+    <button class="botao vazado" name="acao" value="ver">Atualizar a prévia</button>
+    <button class="botao" name="acao" value="por">Pôr na semana</button>
+  </div>
+  {% endif %}
+</form>
+
+<section class="sobre" aria-labelledby="como">
+  <h2 id="como">Como a ordem é feita</h2>
+  <dl>
+    <div><dt>Quem ganha mais sessões</dt><dd>A matéria ou trilha com prova mais perto, mais tempo parada, mais objetivos e questões para refazer.</dd></div>
+    <div><dt>Qual assunto entra antes</dt><dd>Nas matérias, a chance de cair vezes o que falta para você acertar tudo, com a base antes. Nas trilhas, o próximo da ordem que ainda não está pronto. <a href="{{ url_for('erros.ver') }}#como">Ver a conta</a></dd></div>
+    <div><dt>Quando a sessão tem 30 minutos</dt><dd>Nos dias curtos e depois das 19h, quando só entra tarefa leve.</dd></div>
+    <div><dt>O que os sinais contam</dt><dd>Em quantas provas antigas o assunto caiu: 🔴 80% ou mais, 🟠 metade ou mais, 🟡 um quarto ou mais, ⚪ menos que isso. Não prevê a próxima prova, e com duas ou três antigas diz pouco.</dd></div>
+  </dl>
+</section>
+</main>
+{% endblock %}

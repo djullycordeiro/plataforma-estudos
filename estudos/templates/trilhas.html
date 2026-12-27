@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, gato, titulo as titulo_grande %}
+{% from "partes/janelas.html" import janela, vidro %}
+{% block nome %}Trilha de {{ trilha.nome }}{% endblock %}
+{% block corpo %}
+{% macro estado(c) %}{{ 'feita' if c.situacao == 'dominado' else 'agora' if vez and c.id == vez.id else 'depois' }}{% endmacro %}
+<main id="conteudo">
+<div class="com-painel{% if request.args.etapa %} outro-dia{% endif %}">
+  {% if vez %}{{ titulo_grande('Agora é', vez.titulo) }}{% else %}{{ titulo_grande('Trilha', 'completa') }}{% endif %}
+
+  <div class="meio">
+    <nav class="abas" aria-label="Trilhas">
+      {% for t in todas %}<a href="{{ url_for('trilhas.ver', numero=t.id) }}"{% if t.id == trilha.id %} aria-current="page"{% endif %}>{{ t.nome }} <span>{{ t.dominados }} de {{ t.total }}</span></a>{% endfor %}
+
+    </nav>
+    <ol class="janelas trilha" style="--max: {{ maior }}; --colunas: {{ [etapas|length, 4]|max }}">
+      {% for e in etapas %}
+      {% call janela(e.nome, e.dominados ~ ' de ' ~ e.conteudos|length, e.numero, url_for('trilhas.ver', numero=trilha.id, etapa=e.numero),
+                     'de-hoje' if vez and vez.etapa == e.numero else '', escolhida and e.numero == escolhida.numero) %}
+        {% for c in e.conteudos %}
+        {{ vidro(c.titulo, 'dominado' if c.situacao == 'dominado' else 'agora' if vez and c.id == vez.id else 'estudando' if c.situacao == 'estudando' else c.minutos ~ ' min',
+                 estado(c), c.minutos, url_for('trilhas.conteudo', numero=c.id)) }}
+        {% endfor %}
+      {% endcall %}
+      {% endfor %}
+    </ol>
+  </div>
+
+  {% if escolhida %}
+  <section class="escolhida-lista" aria-label="Etapa {{ escolhida.nome }}">
+    <h2>{{ escolhida.numero }}. {{ escolhida.nome }}</h2>
+    <ul class="linhas">
+      {% for c in escolhida.conteudos %}
+      <li class="linha sem-hora {{ estado(c) }}"><a href="{{ url_for('trilhas.conteudo', numero=c.id) }}">
+        <span class="vidrinho"></span><span class="o-que"><b>{{ c.titulo }}</b> <span>{{ c.minutos }} min</span></span>
+        <span class="estado">{{ 'agora' if vez and c.id == vez.id else situacoes[c.situacao] if c.situacao != 'novo' }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <aside class="painel">
+    {{ gato('pausa' if vez else 'ciclo') }}
+    {% if vez %}
+    <h2>{{ vez.titulo }}, {{ vez.minutos }} min</h2>
+    <p class="no-fim">{{ vez.no_fim }}</p>
+    <div class="opcoes">
+      {% if planejada %}
+      <a href="{{ url_for('tarefas.ver', numero=planejada.id) }}"><b>Está no plano</b> <span>{% if planejada.data %}{{ datas.DIAS[planejada.data.weekday()] }}, {{ datas.curta(planejada.data) }}{% if planejada.hora %}, às {{ planejada.hora }}{% endif %}{% else %}ainda sem dia{% endif %}</span></a>
+      {% else %}
+      <a href="{{ url_for('tarefas.nova', conteudo=vez.id) }}"><b>Planejar</b> <span>escolher dia e hora</span></a>
+      {% endif %}
+      <a href="{{ url_for('trilhas.conteudo', numero=vez.id) }}"><b>{{ 'Ler a aula' if vez.aula else 'Ver material' }}</b> <span>{{ 'e depois os exercícios' if vez.aula else 'leitura e exercícios' }}</span></a>
+      <form method="post" action="{{ url_for('trilhas.situacao', numero=vez.id) }}">{{ codigo() }}<button name="situacao" value="dominado"><b>Já domino</b> <span>acende este vidro</span></button></form>
+    </div>
+    {% else %}
+    <h2>Todos os vidros acesos.</h2>
+    <p>Você marcou os {{ trilha.total }} conteúdos como dominados.</p>
+    {% endif %}
+  </aside>
+
+  <footer class="parapeito">
+    <p>Dominado é quando {{ trilha.criterio[0]|lower }}{{ trilha.criterio[1:] }}</p>
+    <a href="#sobre">Sobre a trilha</a>
+  </footer>
+</div>
+
+  <section class="sobre" aria-labelledby="sobre">
+    <h2 id="sobre">Sobre esta trilha</h2>
+    <dl>
+      <div><dt>Objetivo</dt><dd>{{ trilha.objetivo }}</dd></div>
+      <div><dt>Por que estudar</dt><dd>{{ trilha.motivo }}</dd></div>
+      <div><dt>Antes de começar</dt><dd>{{ trilha.requisitos }}</dd></div>
+      <div><dt>Até agora</dt><dd>{% if estudado %}{{ datas.horas(estudado.minutos) }} de estudo.{% else %}Nenhuma hora contada ainda.{% endif %} Prioridade {{ PRIORIDADES[trilha.prioridade] }}.</dd></div>
+    </dl>
+  </section>
+</main>
+{% endblock %}

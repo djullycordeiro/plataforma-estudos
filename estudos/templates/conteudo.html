@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, referencia, linha %}
+{% from "partes/questoes.html" import linha_questao %}
+{% block nome %}{{ c.titulo }}{% endblock %}
+{% block corpo %}
+{% set material = referencias|selectattr('tipo', 'equalto', 'material')|list %}
+{% set exercicios = referencias|selectattr('tipo', 'equalto', 'exercicio')|list %}
+
+{# Os subtópicos da aula. No computador ficam ao lado do texto; no celular, em uma dobra antes dele. #}
+{% macro indice() %}
+<ol class="itens">
+  {% for p in aula.partes %}<li><a href="#{{ p.id }}">{{ p.titulo }}</a></li>{% endfor %}
+
+  <li><a href="#exercicios">Exercícios{% if questoes %}, {{ questoes|length }}{% endif %}</a></li>
+</ol>
+{% if aula.formulas %}
+<h3>{{ {'formula': 'Fórmulas', 'comando': 'Comandos', 'conceito': 'Conceitos'}[aula.formulas[0].tipo] }}</h3>
+<ul class="itens">{% for f in aula.formulas %}<li><a href="#{{ f.id }}">{{ f.nome }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% endmacro %}
+
+{% macro mexer() %}<p class="menores"><a href="{{ url_for('trilhas.editar', numero=c.id) }}">Editar</a> <a href="{{ url_for('trilhas.remover', numero=c.id) }}">Remover</a></p>{% endmacro %}
+
+<main id="conteudo" class="ficha">
+  <div class="principal">
+    <h1 class="nome">{{ c.titulo }}</h1>
+    <p class="quando">
+      <a href="{{ casa }}">{{ c.dono }}</a>, {{ unidade }}, {% if aula %}uns {{ aula.minutos }} min de leitura{% else %}{{ c.minutos }} min{% endif %}
+      {%- if c.lida_em %}, <span class="luz">lida em {{ datas.curta(datas.ler_dia(c.lida_em)) }}</span>{% endif -%}
+    </p>
+    {% if c.no_fim or aula %}<p class="no-fim">{{ c.no_fim or aula.resumo }}</p>{% endif %}
+
+    {% for avaliacao, f in caiu %}<p class="chance">{{ f.sinal }} <b>{{ f.chance|capitalize }}</b> na {{ avaliacao }}ª prova: caiu em {{ f.caiu }} de {{ f.provas }} antigas.</p>{% endfor %}
+
+    {% if antes and antes.situacao != 'dominado' %}<p class="dica">Antes deste, veja <a href="{{ url_for('trilhas.conteudo', numero=antes.id) }}">{{ antes.titulo }}</a>.</p>{% endif %}
+
+    <div class="acoes">
+      {% if planejada %}<a class="botao{% if aula %} vazado{% endif %}" href="{{ url_for('tarefas.ver', numero=planejada.id) }}">Ver no plano</a>
+      {% else %}<a class="botao{% if aula %} vazado{% endif %}" href="{{ url_for('tarefas.nova', conteudo=c.id) }}">Planejar</a>{% endif %}
+
+      <form method="post" action="{{ url_for('trilhas.situacao', numero=c.id) }}" class="escolha" aria-label="Situação do conteúdo">
+        {{ codigo() }}
+        {% for valor, nome in situacoes.items() %}<button name="situacao" value="{{ valor }}"{% if valor == c.situacao %} aria-pressed="true"{% endif %}>{{ nome|capitalize }}</button>{% endfor %}
+
+      </form>
+    </div>
+    {% if c.criterio %}<p class="dica">Dominado é quando {{ c.criterio[0]|lower }}{{ c.criterio[1:] }}</p>{% endif %}
+
+    {% if aula %}
+    <details class="dobra indice-curto"><summary>Nesta aula</summary>{{ indice() }}</details>
+    <article class="aula">{{ texto }}</article>
+    <p class="dica">Links abertos e conferidos em {{ datas.longa(aula.conferida) }}. {% if aula.so_sumario %}Dos livros pagos, só o sumário foi lido. {% endif %}O texto e os exemplos foram escritos para este site.</p>
+    <form method="post" action="{{ url_for('trilhas.lida', numero=c.id) }}" class="acoes">
+      {{ codigo() }}
+      {% if c.lida_em %}<span class="luz">Lida em {{ datas.curta(datas.ler_dia(c.lida_em)) }}.</span> <button class="texto" name="desmarcar" value="1">Desmarcar</button>
+      {% else %}<button class="botao">Terminei de ler</button>{% endif %}
+
+    </form>
+    {% else %}
+    <p class="falta">{% if c.titulo in so_pratica %}Aqui não há teoria nova. É hora de praticar o que você já viu.{% else %}A aula deste assunto ainda não foi escrita.{% if material %} Por enquanto, use o material de fora, no fim da página.{% endif %}{% endif %}</p>
+    {% endif %}
+
+    <section id="exercicios">
+      <h2>Exercícios</h2>
+      {% if questoes %}
+      {% set daqui, outras = questoes|rejectattr('fonte')|list, questoes|selectattr('fonte')|list %}
+      <p class="dica">
+        {%- if daqui %}Você acertou {{ daqui|selectattr('estado', 'equalto', 'certa')|list|length }} de {{ daqui|length }}.{% endif %}
+        {%- if agora %} {{ agora|length }} {{ 'volta' if agora|length == 1 else 'voltam' }} hoje.{% endif %}
+        {%- if depois %} {{ depois|length }} {{ 'volta' if depois|length == 1 else 'voltam' }} nos próximos dias.{% endif -%}
+      </p>
+      {% if proxima %}<p class="acoes"><a class="botao{% if aula and not c.lida_em %} vazado{% endif %}" href="{{ url_for('exercicios.ver', numero=proxima.id) }}">{{ 'Refazer' if proxima.ultimo else 'Resolver' }}: {{ proxima.titulo }}</a></p>{% endif %}
+
+      <ul class="linhas">{% for q in daqui %}{{ linha_questao(q) }}{% endfor %}</ul>
+      {% if outras %}<h3>Da MFP, do Codeforces e do LeetCode, {{ outras|selectattr('estado', 'equalto', 'certa')|list|length }} de {{ outras|length }}</h3>
+      <ul class="linhas">{% for q in outras %}{{ linha_questao(q) }}{% endfor %}</ul>{% endif %}
+
+      {% else %}<p class="nada">Nenhum ainda.</p>{% endif %}
+      {% if c.disciplina_id %}<p class="menores"><a href="{{ url_for('exercicios.novo', de='d%d'|format(c.disciplina_id)) }}">Nova questão</a></p>{% endif %}
+
+    </section>
+    {% if seguinte %}<section><h2>Depois deste</h2><p><a href="{{ url_for('trilhas.conteudo', numero=seguinte.id) }}">{{ seguinte.titulo }}</a>{% if not seguinte.aula and seguinte.titulo not in so_pratica %}<span class="dica">, ainda sem aula</span>{% endif %}</p></section>{% endif %}
+    {% if material %}<section id="material"><h2>{{ 'Mais material, fora daqui' if aula else 'Material' }}</h2><ul class="itens">{% for r in material %}<li>{{ referencia(r.titulo, r.link) }}</li>{% endfor %}</ul></section>{% endif %}
+    {% if exercicios %}<section><h2>Mais exercícios, fora daqui</h2><ul class="itens">{% for r in exercicios %}<li>{{ referencia(r.titulo, r.link) }}</li>{% endfor %}</ul></section>{% endif %}
+    {% if tarefas %}<section><h2>O que você já fez</h2><ul class="linhas">{% for t in tarefas %}<li class="linha feita sem-hora"><a href="{{ url_for('tarefas.ver', numero=t.id) }}"><span class="vidrinho"></span><span class="o-que"><b>{{ t.titulo }}</b> <span>{{ datas.completa(t.data) if t.data else '' }}</span></span><span class="estado">{{ t.estudados }} min</span></a></li>{% endfor %}</ul></section>{% endif %}
+
+    {% if aula %}{{ mexer() }}{% endif %}
+
+  </div>
+  <aside class="dados">
+    {% if aula %}<nav class="indice" aria-label="Nesta aula"><h2>Nesta aula</h2>{{ indice() }}</nav>{% else %}{{ mexer() }}{% endif %}
+
+  </aside>
+</main>
+{% endblock %}

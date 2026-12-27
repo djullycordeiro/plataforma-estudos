@@ -1,0 +1,3031 @@
+# Questões das provas passadas da MFP, a Maratona Feminina de Programação. Elas estão, abertas, em
+# https://codeforces.com/group/9CNwiex6Ir/contests, e "contest" e "letra" dizem qual é cada uma.
+#
+# Os enunciados aqui são resumos com outras palavras, e os testes e as soluções foram feitos para este
+# site. O original, com os exemplos oficiais, está no link que a página da questão mostra.
+#
+# Os campos são os mesmos de 02_algoritmos.toml, com estes a mais:
+# resolveram   quantas pessoas resolveram a questão no Codeforces, para ordenar da mais fácil para a mais difícil
+# folga        o quanto um número da resposta pode diferir do certo
+# juiz         código que decide se a resposta está certa, quando há mais de uma possível
+
+trilha = "Algoritmos"
+tipo = "python"
+fonte = "mfp"
+
+[provas]  # o número da prova no Codeforces e o nome dela
+708414 = "2026, final"
+693848 = "2026, 1ª fase"
+620475 = "2025, final"
+606592 = "2025, 1ª fase"
+530284 = "2024, final"
+530454 = "2024, 1ª fase"
+450037 = "2023"
+
+[[exercicio]]
+codigo = "mfp-2026-1-a"
+conteudo = "Entrada e saída"
+nivel = 1
+titulo = "Ada no País das Maravilhas"
+contest = 693848
+letra = "A"
+resolveram = 778
+enunciado = '''
+Cada moeda do seu país vale Y moedas do país para onde você vai. Você leva X moedas. Com quantas fica depois da troca?
+
+**Entrada:** X na primeira linha e Y na segunda, os dois de 1 a 1000.
+
+**Saída:** um número inteiro.'''
+modo = "programa"
+solucao = '''
+x = int(input())
+y = int(input())
+print(x * y)
+'''
+dicas = [
+  "Cada linha da entrada pede um input().",
+  "O input() devolve texto. Sem o int(), o Python não sabe multiplicar um pelo outro.",
+]
+testes = [
+  {entra = "4\n25", sai = "100"},
+  {entra = "1\n1", sai = "1"},
+  {entra = "1000\n1000", sai = "1000000"},
+  {entra = "7\n13", sai = "91"},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-1-b"
+conteudo = "Dicionário"
+nivel = 3
+titulo = "Batalha Lexicográfica"
+contest = 693848
+letra = "B"
+resolveram = 69
+enunciado = '''
+Ada e Py têm uma palavra cada. Depois vêm Q operações, uma por linha:
+
+`1 k s` junta k cópias de s no fim da palavra de Ada.
+`2 k s` junta k cópias de s no fim da palavra de Py.
+`3` é uma rodada: cada uma mostra a sua palavra com as letras na ordem que quiser, e ganha a que vem primeiro no dicionário. Se uma palavra é o começo da outra, a mais curta vem primeiro.
+
+As duas jogam do melhor jeito possível. Quem ganha cada rodada?
+
+**Entrada:** a palavra de Ada, a de Py, o número Q (até 100 mil) e as Q operações. k vai até 100 mil. As palavras da entrada têm só letras minúsculas e somam até 200 mil letras.
+
+**Saída:** para cada rodada, uma linha com `ADA`, `PY` ou `EMPATE`.'''
+modo = "programa"
+solucao = '''
+import sys
+
+
+def rodada(ada, py):
+    for i in range(26):
+        if ada[i] != py[i]:
+            # Quem tem mais desta letra ganha, a não ser que a outra palavra acabe aqui
+            if ada[i] > py[i]:
+                return "ADA" if any(py[i + 1:]) else "PY"
+            return "PY" if any(ada[i + 1:]) else "ADA"
+    return "EMPATE"
+
+
+def contar(palavra, conta, copias):
+    for letra in palavra:
+        conta[ord(letra) - 97] += copias
+
+
+entrada = sys.stdin.read().split("\n")
+ada, py = [0] * 26, [0] * 26
+contar(entrada[0].strip(), ada, 1)
+contar(entrada[1].strip(), py, 1)
+for linha in entrada[3:3 + int(entrada[2])]:
+    partes = linha.split()
+    if partes[0] == "3":
+        print(rodada(ada, py))
+    else:
+        contar(partes[2], ada if partes[0] == "1" else py, int(partes[1]))
+'''
+dicas = [
+  "A melhor ordem é sempre a alfabética. Então a palavra em si não importa: basta saber quantas vezes cada letra aparece.",
+  "Guarde 26 contadores para cada uma. Juntar k cópias de s é somar k em cada letra de s.",
+  "Na rodada, procure a primeira letra em que as contas diferem. Quem tem mais dela ganha, porque a outra já passa para uma letra maior. Só cuide do caso em que a outra não tem mais letra nenhuma.",
+]
+testes = [
+  {entra = "casa\nsaca\n5\n3\n1 1 a\n3\n2 3 a\n3", sai = "EMPATE\nADA\nPY"},
+  {entra = "a\naa\n1\n3", sai = "ADA"},
+  {entra = "aa\na\n1\n3", sai = "PY"},
+  {entra = "b\nab\n1\n3", sai = "PY"},
+  {entra = "zz\nzzz\n3\n3\n1 1 z\n3", sai = "ADA\nEMPATE"},
+  {gera = 'entra = "a\nb\n30000\n" + "1 99999 abc\n2 99999 abd\n3\n" * 10000'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-1-c"
+conteudo = "Matemática"
+nivel = 1
+titulo = "Cortando Marca-Páginas"
+contest = 693848
+letra = "C"
+resolveram = 497
+enunciado = '''
+Uma folha tem X centímetros de largura e Y de comprimento. Dela saem marca-páginas de 1 por 7 centímetros, e todos precisam ficar na mesma direção: ou todos em pé, ou todos deitados.
+
+Quantos marca-páginas inteiros dá para cortar, no máximo?
+
+**Entrada:** X e Y na mesma linha, de 1 a 1000.
+
+**Saída:** um número inteiro.'''
+modo = "programa"
+solucao = '''
+x, y = map(int, input().split())
+em_pe = x * (y // 7)
+deitados = y * (x // 7)
+print(max(em_pe, deitados))
+'''
+dicas = [
+  "Em pé, cada marca-página ocupa 1 da largura e 7 do comprimento. Quantos cabem em cada direção?",
+  "A sobra não vale: use a divisão inteira, //. Depois faça a conta com a folha deitada e fique com a maior.",
+]
+testes = [
+  {entra = "7 3", sai = "3"},
+  {entra = "6 6", sai = "0"},
+  {entra = "14 15", sai = "30"},
+  {entra = "1000 999", sai = "142000"},
+  {entra = "20 30", sai = "80"},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-1-d"
+conteudo = "MDC"
+nivel = 1
+titulo = "Dividindo Figurinhas"
+contest = 693848
+letra = "D"
+resolveram = 262
+enunciado = '''
+Você tem N pilhas de figurinhas, e a pilha i tem A figurinhas de um só país. Vai dar todas para amigos, com três regras: cada amigo recebe figurinhas de um país só, todos recebem a mesma quantidade e não sobra nenhuma.
+
+Qual é o menor número de amigos que dá certo?
+
+**Entrada:** N (até 100 mil) na primeira linha. Na segunda, os N tamanhos das pilhas, de 1 a 1 bilhão.
+
+**Saída:** o menor número de amigos.'''
+modo = "programa"
+solucao = '''
+from math import gcd
+
+n = int(input())
+pilhas = list(map(int, input().split()))
+cada = 0
+for p in pilhas:
+    cada = gcd(cada, p)
+print(sum(pilhas) // cada)
+'''
+dicas = [
+  "Menos amigos quer dizer mais figurinhas para cada um. Que quantidade divide todas as pilhas sem sobrar?",
+  "É o MDC de todas as pilhas. gcd(0, x) é x, então dá para começar de 0 e ir juntando uma pilha por vez.",
+]
+testes = [
+  {entra = "2\n6 9", sai = "5"},
+  {entra = "1\n7", sai = "1"},
+  {entra = "3\n5 5 5", sai = "3"},
+  {entra = "4\n8 12 20 4", sai = "11"},
+  {entra = "3\n1000000000 999999999 5", sai = "2000000004"},
+  {gera = 'entra = "50000\n" + " ".join(str(12 * (i * 7919 % 100003 + 1)) for i in range(50000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-1-e"
+conteudo = "Força bruta"
+nivel = 3
+titulo = "Estratégia de Pneus"
+contest = 693848
+letra = "E"
+resolveram = 53
+enunciado = '''
+Uma corrida tem N voltas. Há três tipos de pneu, e cada um tem um tempo por volta e um número máximo de voltas que aguenta. O mais rápido é também o que dura menos.
+
+Você larga com o tipo que quiser. No fim de qualquer volta dá para parar e pôr um jogo novo, de qualquer tipo. Cada parada soma P segundos, e são permitidas no máximo S paradas.
+
+Qual é o menor tempo para completar as N voltas?
+
+**Entrada:** N, P e S na primeira linha (N até 1000, P até 100, S até 5). Na segunda, os tempos por volta dos três tipos, do mais rápido para o mais lento. Na terceira, quantas voltas cada tipo aguenta.
+
+**Saída:** o menor tempo total. Sempre existe um jeito de terminar.'''
+modo = "programa"
+solucao = '''
+n, p, s = map(int, input().split())
+tempo = list(map(int, input().split()))
+dura = list(map(int, input().split()))
+melhor = None
+for macios in range(s + 2):
+    for medios in range(s + 2 - macios):
+        for duros in range(s + 2 - macios - medios):
+            jogos = [macios, medios, duros]
+            if sum(jogos) == 0:
+                continue
+            faltam, total = n, p * (sum(jogos) - 1)
+            for tipo in range(3):  # gasta primeiro os pneus mais rápidos
+                voltas = min(faltam, jogos[tipo] * dura[tipo])
+                total += voltas * tempo[tipo]
+                faltam -= voltas
+            if faltam == 0 and (melhor is None or total < melhor):
+                melhor = total
+print(melhor)
+'''
+dicas = [
+  "Com S paradas, você usa no máximo S + 1 jogos de pneu, ou seja, 6. A ordem deles não muda o tempo.",
+  "Então teste todas as quantidades de macios, médios e duros que somam até S + 1. São poucas dezenas.",
+  "Escolhidos os jogos, as voltas vão primeiro para os pneus mais rápidos, até cada um acabar.",
+]
+testes = [
+  {entra = "12 10 1\n70 75 80\n5 8 12", sai = "885"},
+  {entra = "20 5 3\n60 61 90\n6 7 20", sai = "1215"},
+  {entra = "3 100 0\n1 2 3\n1 2 3", sai = "9"},
+  {entra = "1000 100 5\n100 200 300\n10 100 1000", sai = "250500"},
+  {entra = "30 1 5\n10 20 30\n5 6 7", sai = "305"},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-1-f"
+conteudo = "Combinatória"
+nivel = 2
+titulo = "Fuga da Masmorra"
+contest = 693848
+letra = "F"
+resolveram = 165
+enunciado = '''
+Você rola N dados ao mesmo tempo. O dado i tem d faces, numeradas de 1 a d, todas com a mesma chance. Você escapa se o maior valor que sair for pelo menos K.
+
+Qual é a probabilidade de escapar?
+
+**Entrada:** N e K na primeira linha (até 100). Na segunda, o número de faces de cada dado, de 2 a 100.
+
+**Saída:** a probabilidade, um número de 0 a 1. Diferença de até 0.000001 é aceita.'''
+modo = "programa"
+folga = 1e-6
+solucao = '''
+n, k = map(int, input().split())
+falhar = 1
+for faces in map(int, input().split()):
+    falhar *= min(k - 1, faces) / faces
+print(f"{1 - falhar:.10f}")
+'''
+dicas = [
+  "Contar os jeitos de escapar é difícil. E os jeitos de não escapar?",
+  "Você só fica preso se todos os dados derem menos que K. Os dados não dependem um do outro, então multiplique as chances.",
+  "Um dado com d faces dá menos que K em min(K - 1, d) dos d casos. A resposta é 1 menos o produto.",
+]
+testes = [
+  {entra = "2 5\n6 4", sai = "0.3333333333"},
+  {entra = "1 3\n3", sai = "0.3333333333"},
+  {entra = "3 2\n2 2 2", sai = "0.8750000000"},
+  {entra = "4 6\n6 8 10 20", sai = "0.9348958333"},
+  {entra = "2 100\n100 100", sai = "0.0199000000"},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-1-g"
+conteudo = "Matemática"
+nivel = 2
+titulo = "Ganho ou Perco?"
+contest = 693848
+letra = "G"
+resolveram = 172
+enunciado = '''
+Há um número N na lousa. Duas pessoas jogam em turnos, e você começa. Em cada turno, quem joga subtrai uma potência de 2 (1, 2, 4, 8…) que não passe do número da lousa. Ganha quem deixar a lousa em 0.
+
+Se as duas jogarem do melhor jeito possível, você ganha?
+
+**Entrada:** N, de 1 até 10 elevado a 18.
+
+**Saída:** `GANHA` ou `PERDE`.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+print("PERDE" if n % 3 == 0 else "GANHA")
+'''
+dicas = [
+  "N é grande demais para testar jogada por jogada. Descubra à mão quem ganha de N = 1 até N = 9 e procure um padrão.",
+  "Com 3 na lousa, você só pode deixar 2 ou 1, e a outra pessoa termina. O que 3, 6 e 9 têm em comum?",
+  "Nenhuma potência de 2 é múltipla de 3. De um múltiplo de 3 você nunca chega a outro, e de qualquer outro número dá para chegar tirando 1 ou 2.",
+]
+testes = [
+  {entra = "7", sai = "GANHA"},
+  {entra = "6", sai = "PERDE"},
+  {entra = "1", sai = "GANHA"},
+  {entra = "3", sai = "PERDE"},
+  {entra = "999999999999999999", sai = "PERDE"},
+  {entra = "1000000000000000000", sai = "GANHA"},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-1-h"
+conteudo = "DFS"
+nivel = 3
+titulo = "Hora de Caminhar"
+contest = 693848
+letra = "H"
+resolveram = 28
+enunciado = '''
+O campus tem N pontos ligados por N - 1 caminhos. Existe um só jeito de ir de um ponto a outro, e cada caminho tem um tempo.
+
+Vêm Q mudanças: cada uma troca o tempo de um caminho. Depois de cada mudança, mostre a soma dos tempos de viagem entre todos os pares de pontos.
+
+**Entrada:** N e Q (até 200 mil cada). Depois, N - 1 linhas com u, v e o tempo do caminho entre eles. Por fim, Q linhas com j e x: o caminho j, na ordem da entrada e contando de 1, passa a demorar x. Os tempos vão até 1 bilhão.
+
+**Saída:** Q linhas com a soma depois de cada mudança. Ela pode ser enorme, então mostre o resto da divisão por 1000000007.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, q = dados[0], dados[1]
+vizinhos = [[] for _ in range(n + 1)]
+tempo = []
+pos = 2
+for i in range(n - 1):
+    u, v, w = dados[pos:pos + 3]
+    pos += 3
+    vizinhos[u].append((v, i))
+    vizinhos[v].append((u, i))
+    tempo.append(w)
+
+# Percorre a árvore a partir do ponto 1, anotando por qual caminho se chega a cada ponto
+ordem, pai, veio_por = [1], [0] * (n + 1), [-1] * (n + 1)
+for u in ordem:
+    for v, i in vizinhos[u]:
+        if v != pai[u]:
+            pai[v], veio_por[v] = u, i
+            ordem.append(v)
+
+# De trás para a frente, conta quantos pontos ficam do lado de baixo de cada caminho
+tamanho = [1] * (n + 1)
+usos = [0] * (n - 1)
+for v in reversed(ordem[1:]):
+    tamanho[pai[v]] += tamanho[v]
+    usos[veio_por[v]] = tamanho[v] * (n - tamanho[v])
+
+total = sum(t * u for t, u in zip(tempo, usos))
+saida = []
+for _ in range(q):
+    j, x = dados[pos] - 1, dados[pos + 1]
+    pos += 2
+    total += (x - tempo[j]) * usos[j]
+    tempo[j] = x
+    saida.append(total % 1000000007)
+print("\n".join(map(str, saida)))
+'''
+dicas = [
+  "Não some par por par. Pergunte por caminho: em quantas viagens ele é usado?",
+  "Tirando um caminho, a árvore se parte em um lado com s pontos e outro com N - s. Ele é usado em s × (N - s) viagens, e esse número nunca muda.",
+  "Calcule os tamanhos uma vez só, com uma busca. Cada mudança vira uma conta: (tempo novo - tempo velho) × usos.",
+]
+testes = [
+  {entra = "3 2\n1 2 5\n2 3 1\n1 2\n2 10", sai = "6\n24"},
+  {entra = "2 1\n1 2 1\n1 1000000000", sai = "1000000000"},
+  {entra = "4 3\n1 2 1\n1 3 1\n1 4 1\n1 5\n2 5\n3 5", sai = "21\n33\n45"},
+  {entra = "5 2\n5 4 3\n4 3 2\n3 2 1\n2 1 9\n4 1\n1 1000000000", sai = "34\n1000000001"},
+  {gera = '''n = 20000
+entra = f"{n} {n}\n" + "".join(f"{i} {i + 1} {i}\n" for i in range(1, n)) + "".join(f"{i % (n - 1) + 1} {10**9 - i}\n" for i in range(n))'''},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-a"
+conteudo = "Laços"
+nivel = 1
+titulo = "Assistente Virtual"
+contest = 708414
+letra = "A"
+resolveram = 136
+enunciado = '''
+A conta começa o dia em 0 e tem N movimentações. `+ X` é dinheiro que entra, e `- X` é dinheiro que sai.
+
+Qual é o saldo no fim do dia?
+
+**Entrada:** N, até 100. Depois, N linhas com o sinal e o valor, separados por um espaço. Os valores vão de 1 a 1000.
+
+**Saída:** o saldo, que pode ser negativo.'''
+modo = "programa"
+solucao = '''
+saldo = 0
+for _ in range(int(input())):
+    sinal, valor = input().split()
+    if sinal == "+":
+        saldo += int(valor)
+    else:
+        saldo -= int(valor)
+print(saldo)
+'''
+dicas = [
+  "split() separa a linha em duas partes: o sinal e o valor.",
+  "O sinal é um texto. Compare com \"+\" para saber se soma ou subtrai.",
+]
+testes = [
+  {entra = "3\n+ 100\n- 30\n- 90", sai = "-20"},
+  {entra = "1\n- 1000", sai = "-1000"},
+  {entra = "2\n+ 5\n- 5", sai = "0"},
+  {entra = "4\n+ 1\n+ 2\n+ 3\n+ 4", sai = "10"},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-b"
+conteudo = "Laços"
+nivel = 2
+titulo = "Bricks & MEGOs"
+contest = 708414
+letra = "B"
+resolveram = 105
+enunciado = '''
+Uma prateleira tem N brinquedos em fila, e você quer o que está na posição K. Alguém faz Q mudanças: em cada uma, pega o bloco que está agora nas posições de L a R e leva para o fim da fila, sem mudar a ordem dentro do bloco.
+
+Com 5 brinquedos, mover de 2 a 4 transforma 1 2 3 4 5 em 1 5 2 3 4.
+
+Em que posição o seu brinquedo termina?
+
+**Entrada:** N, Q e K (N e Q até 1 milhão). Depois, Q linhas com L e R.
+
+**Saída:** a posição final.'''
+modo = "programa"
+solucao = '''
+import sys
+
+entrada = sys.stdin.buffer.readline
+n, q, k = map(int, entrada().split())
+for _ in range(q):
+    l, r = map(int, entrada().split())
+    if l <= k <= r:
+        k = n - (r - k)      # foi junto com o bloco para o fim
+    elif k > r:
+        k -= r - l + 1       # o bloco saiu da frente dele
+print(k)
+'''
+dicas = [
+  "Mover a lista inteira a cada vez é caro demais. Você só precisa saber de um brinquedo.",
+  "São três casos: ele está antes do bloco, dentro do bloco ou depois dele. Em qual deles a posição não muda?",
+  "Dentro do bloco, a distância dele até o fim do bloco continua a mesma, só que agora o bloco termina em N.",
+]
+testes = [
+  {entra = "6 2 5\n1 3\n2 4", sai = "4"},
+  {entra = "2 1 1\n1 1", sai = "2"},
+  {entra = "5 3 1\n2 5\n1 1\n1 5", sai = "5"},
+  {entra = "10 4 7\n7 7\n1 9\n3 8\n2 2", sai = "1"},
+  {gera = 'entra = "1000000 60000 500000\n" + "".join(f"{i * 37 % 400000 + 1} {i * 91 % 500000 + 500001}\n" for i in range(60000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-c"
+conteudo = "Combinatória"
+nivel = 3
+titulo = "Completando o Álbum"
+contest = 708414
+letra = "C"
+resolveram = 18
+enunciado = '''
+Um álbum tem K figurinhas diferentes. Cada pacotinho traz uma só, e todas têm a mesma chance de vir. Você compra N pacotinhos.
+
+Qual é a probabilidade de completar o álbum?
+
+A resposta é uma fração p/q. Mostre-a módulo M = 998244353: o número x, de 0 a M - 1, em que x × q deixa o mesmo resto que p na divisão por M.
+
+**Entrada:** N e K na mesma linha, com K até N e N até 200 mil.
+
+**Saída:** a probabilidade módulo 998244353.'''
+modo = "programa"
+solucao = '''
+M = 998244353
+n, k = map(int, input().split())
+fatorial = [1] * (k + 1)
+for i in range(1, k + 1):
+    fatorial[i] = fatorial[i - 1] * i % M
+inverso = [pow(f, -1, M) for f in fatorial]
+
+completos = 0
+for faltam in range(k + 1):  # "pelo menos estas faltaram": soma, subtrai, soma...
+    escolhas = fatorial[k] * inverso[faltam] % M * inverso[k - faltam] % M
+    termo = escolhas * pow(k - faltam, n, M)
+    completos += -termo if faltam % 2 else termo
+print(completos * pow(pow(k, n, M), -1, M) % M)
+'''
+dicas = [
+  "São K elevado a N sequências possíveis de pacotinhos. Em quantas delas aparecem todas as figurinhas?",
+  "Conte todas, tire as que não têm a figurinha 1, as que não têm a 2… Quem não tem as duas foi tirada duas vezes, então soma de volta. Isso é a inclusão e exclusão.",
+  "Escolher i figurinhas para faltar: C(K, i) jeitos, e sobram (K - i) elevado a N sequências. Dividir módulo M é multiplicar por pow(x, -1, M).",
+]
+testes = [
+  {entra = "4 2", sai = "124780545"},
+  {entra = "2 2", sai = "499122177"},
+  {entra = "5 1", sai = "1"},
+  {entra = "6 3", sai = "628524223"},
+  {entra = "1000 10", sai = "904824890"},
+  {gera = 'entra = "200000 20000"'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-d"
+conteudo = "Força bruta"
+nivel = 3
+titulo = "Divisão de Pizza"
+contest = 708414
+letra = "D"
+resolveram = 28
+enunciado = '''
+Há N fatias de pizza na mesa, cada uma com a sua massa. O Caçula quer comer o máximo que puder. O Mais Velho quer que o total do Caçula fique o mais perto possível da metade da massa de todas as fatias. Se dois totais ficam à mesma distância da metade, ele prefere o maior.
+
+A cada turno, o Mais Velho decide: ou fica com tudo o que sobrou e acaba, ou deixa o Caçula comer uma fatia, à escolha do Caçula. Os dois jogam do melhor jeito.
+
+Quanto cada um come?
+
+**Entrada:** N, até 20, e as N massas, até 1 bilhão. Aqui os testes vão até N = 12.
+
+**Saída:** o total do Caçula e o total do Mais Velho, na mesma linha.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+fatias = list(map(int, input().split()))
+inteira = sum(fatias)
+
+# comidas é um número em que o bit i diz se o Caçula já comeu a fatia i
+cheio = (1 << n) - 1
+soma = [0] * (cheio + 1)
+for comidas in range(1, cheio + 1):
+    i = comidas.bit_length() - 1
+    soma[comidas] = soma[comidas ^ (1 << i)] + fatias[i]
+
+final = soma[:]  # com quanto o Caçula termina, a partir de cada situação
+for comidas in range(cheio - 1, -1, -1):
+    continuar = max(final[comidas | (1 << i)] for i in range(n) if not comidas >> i & 1)
+    parar = soma[comidas]
+    final[comidas] = min(parar, continuar, key=lambda c: (abs(2 * c - inteira), -c))
+print(final[0], inteira - final[0])
+'''
+dicas = [
+  "Pegar sempre a maior fatia pode ser ruim: o Mais Velho para logo depois. É preciso olhar as opções até o fim.",
+  "O que importa é só o conjunto de fatias que o Caçula já comeu. Com 20 fatias, são cerca de 1 milhão de conjuntos.",
+  "Resolva de trás para a frente: com tudo comido, a resposta é a soma. Antes disso, o Caçula escolhe a fatia que leva ao maior final, e o Mais Velho compara esse final com parar agora.",
+]
+testes = [
+  {entra = "3\n10 20 30", sai = "40 20"},
+  {entra = "1\n5", sai = "5 0"},
+  {entra = "2\n1 1", sai = "1 1"},
+  {entra = "5\n8 8 8 8 8", sai = "24 16"},
+  {entra = "6\n100 1 1 1 1 50", sai = "104 50"},
+  {gera = 'entra = "12\n" + " ".join(str(i * i * 7919 % 1000003 + 1) for i in range(12))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-e"
+conteudo = "MDC"
+nivel = 3
+titulo = "Espelhos Mágicos da Ada"
+contest = 708414
+letra = "E"
+resolveram = 11
+enunciado = '''
+Três espelhos estão em pontos inteiros e diferentes de uma reta. Uma magia escolhe um espelho i e o leva para o lado oposto de outro espelho j, à mesma distância: quem está em X pula para 2Y - X, em que Y é o lugar de j. Dois espelhos nunca podem ficar no mesmo ponto.
+
+Qual é a menor distância que dá para conseguir entre dois espelhos, e com quais magias?
+
+**Entrada:** as três posições, na mesma linha, de 0 a 1 milhão.
+
+**Saída:** na primeira linha, a menor distância D e o número K de magias. Nas K linhas seguintes, i e j de cada magia. Não precisa usar o mínimo de magias, mas K não pode passar de 1 milhão. Qualquer sequência que funcione é aceita.'''
+modo = "programa"
+solucao = '''
+from math import gcd
+
+lugar = dict(zip("123", map(int, input().split())))
+a, b, c = sorted(lugar.values())
+alvo = gcd(b - a, c - b)
+magias = []
+while True:
+    esquerda, meio, direita = sorted(lugar, key=lugar.get)
+    antes, depois = lugar[meio] - lugar[esquerda], lugar[direita] - lugar[meio]
+    if min(antes, depois) == alvo:
+        break
+    quem = esquerda if antes < depois else direita  # a ponta mais perto do meio pula por cima dele
+    lugar[quem] = 2 * lugar[meio] - lugar[quem]
+    magias.append(f"{quem} {meio}")
+print(alvo, len(magias))
+if magias:
+    print("\n".join(magias))
+'''
+juiz = '''
+def aceita(entrada, saida, certa):
+    lugar = dict(zip("123", map(int, entrada.split())))
+    linhas = saida.strip().split("\n")
+    distancia, quantas = map(int, linhas[0].split())
+    if distancia != int(certa.split()[0]) or quantas != len(linhas) - 1 or quantas > 10**6:
+        return False
+    for linha in linhas[1:]:
+        i, j = linha.split()
+        lugar[i] = 2 * lugar[j] - lugar[i]
+        if i == j or len(set(lugar.values())) < 3:
+            return False
+    a, b, c = sorted(lugar.values())
+    return min(b - a, c - b) == distancia
+'''
+dicas = [
+  "Olhe só para as distâncias entre vizinhos: x à esquerda do meio e y à direita. O que acontece com elas quando a ponta mais próxima pula por cima do meio?",
+  "As distâncias x e y viram x e y - x. É o algoritmo de Euclides feito com subtração, e ele termina no MDC.",
+  "Menos que o MDC não dá: todo pulo muda a posição por um múltiplo dele. Pare quando uma das distâncias chegar lá.",
+]
+testes = [
+  {entra = "0 3 10", sai = "1 2\n1 2\n2 1"},
+  {entra = "5 6 7", sai = "1 0"},
+  {entra = "0 4 6", sai = "2 0"},
+  {entra = "100 0 30", sai = "10 2\n2 3\n3 2"},
+  {entra = "12 7 1", sai = "1 1\n1 2"},
+  {gera = 'entra = "0 3 20000"'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-f"
+conteudo = "Ordenação"
+nivel = 2
+titulo = "Filtro de Androides"
+contest = 708414
+letra = "F"
+resolveram = 43
+enunciado = '''
+Uma senha tem N bits, cada um 0 ou 1. Para cada bit, você sabe a chance, em porcentagem, de ele ser 1. Dá para testar uma senha por vez, na ordem que quiser, até acertar.
+
+Na melhor ordem, quantas tentativas você faz em média?
+
+**Entrada:** N, até 20, e as N porcentagens, de 1 a 99. Aqui os testes vão até N = 15.
+
+**Saída:** a média de tentativas. Diferença de até 0.000001 é aceita.'''
+modo = "programa"
+folga = 1e-6
+solucao = '''
+n = int(input())
+chances = [1.0]  # a chance de cada senha possível, montada um bit por vez
+for p in map(int, input().split()):
+    chances = [c * p / 100 for c in chances] + [c * (100 - p) / 100 for c in chances]
+chances.sort(reverse=True)
+print(f"{sum(vez * c for vez, c in enumerate(chances, 1)):.10f}")
+'''
+dicas = [
+  "A melhor ordem é tentar primeiro a senha mais provável, depois a segunda mais provável, e assim por diante.",
+  "A chance de uma senha é o produto das chances dos bits dela. Monte a lista com as 2 elevado a N chances.",
+  "A média é a soma de (vez em que a senha é testada) × (chance dela).",
+]
+testes = [
+  {entra = "2\n50 50", sai = "2.5000000000"},
+  {entra = "1\n90", sai = "1.1000000000"},
+  {entra = "3\n10 50 80", sai = "2.3000000000"},
+  {entra = "4\n1 99 1 99", sai = "1.1014900000"},
+  {gera = 'entra = "15\n" + " ".join(str(i * 13 % 99 + 1) for i in range(15))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-g"
+conteudo = "Gulosos"
+nivel = 1
+titulo = "Garantindo a Segurança"
+contest = 708414
+letra = "G"
+resolveram = 107
+enunciado = '''
+N cidades ficam em linha, numeradas de 1 a N, e há M rios entre cidades vizinhas. Uma torre protege a própria cidade e as que estão a até K cidades de distância, para os dois lados, mas a proteção não atravessa rio.
+
+Quantas torres são necessárias, no mínimo, para proteger todas as cidades?
+
+**Entrada:** N, M e K na primeira linha (N até 200 mil, M de 1 a N - 1, K de 0 a N). Na segunda, os M rios em ordem crescente: o número r quer dizer que há um rio entre as cidades r e r + 1.
+
+**Saída:** o menor número de torres.'''
+modo = "programa"
+solucao = '''
+n, m, k = map(int, input().split())
+fins = list(map(int, input().split())) + [n]
+torres, comeco = 0, 0
+for fim in fins:
+    cidades = fim - comeco
+    torres += (cidades + 2 * k) // (2 * k + 1)  # divisão arredondada para cima
+    comeco = fim
+print(torres)
+'''
+dicas = [
+  "Os rios cortam a estrada em trechos, e um trecho não ajuda o outro. Resolva cada um sozinho e some.",
+  "Uma torre no meio cobre até 2K + 1 cidades. Em um trecho com c cidades, quantos grupos desse tamanho são necessários?",
+  "É c dividido por 2K + 1, arredondado para cima. Com inteiros: (c + 2K) // (2K + 1).",
+]
+testes = [
+  {entra = "10 1 1\n4", sai = "4"},
+  {entra = "5 4 0\n1 2 3 4", sai = "5"},
+  {entra = "8 2 3\n1 7", sai = "3"},
+  {entra = "2 1 2\n1", sai = "2"},
+  {entra = "20 3 2\n5 6 16", sai = "5"},
+  {gera = 'entra = "200000 60000 2\n" + " ".join(str(3 * i + 1) for i in range(60000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-h"
+conteudo = "Busca binária"
+nivel = 2
+titulo = "Hipercubo"
+contest = 708414
+letra = "H"
+resolveram = 88
+enunciado = '''
+Há N cubos em uma reta, em posições diferentes e já em ordem. Juntar três cubos custa a distância entre o primeiro e o último deles.
+
+Vêm Q perguntas. Em cada uma, imagine mais um cubo na posição p: qual é o menor custo para juntar esse cubo com dois dos N cubos? As perguntas não mudam a lista.
+
+**Entrada:** N e Q (até 150 mil cada), as N posições em ordem crescente e as Q posições perguntadas. As posições vão até 1 bilhão, e nenhum p coincide com um cubo.
+
+**Saída:** Q linhas com a resposta de cada pergunta.'''
+modo = "programa"
+solucao = '''
+from bisect import bisect_left
+
+n, q = map(int, input().split())
+x = list(map(int, input().split()))
+saida = []
+for p in map(int, input().split()):
+    i = bisect_left(x, p)  # x[i - 1] é o vizinho da esquerda, e x[i], o da direita
+    custos = []
+    if i >= 2:
+        custos.append(p - x[i - 2])
+    if 1 <= i < n:
+        custos.append(x[i] - x[i - 1])
+    if i + 1 < n:
+        custos.append(x[i + 1] - p)
+    saida.append(min(custos))
+print("\n".join(map(str, saida)))
+'''
+dicas = [
+  "Só os cubos mais próximos de p interessam. Quantos de cada lado?",
+  "São três opções: os dois da esquerda, um de cada lado ou os dois da direita. A menor delas é a resposta.",
+  "A lista está em ordem, então a busca binária acha o lugar de p. bisect_left faz isso. Cuidado com as pontas.",
+]
+testes = [
+  {entra = "4 3\n1 4 6 20\n5 10 100", sai = "2\n6\n94"},
+  {entra = "2 2\n5 10\n1 7", sai = "9\n5"},
+  {entra = "5 4\n10 20 30 40 50\n9 51 25 31", sai = "11\n11\n10\n10"},
+  {entra = "2 1\n1 1000000000\n2", sai = "999999999"},
+  {gera = 'entra = "50000 50000\n" + " ".join(str(4 * i + 1) for i in range(50000)) + "\n" + " ".join(str(i * 7919 % 100000 * 2 + 2) for i in range(50000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-i"
+conteudo = "BFS"
+nivel = 3
+titulo = "Itinerário da ANDarilha"
+contest = 708414
+letra = "I"
+resolveram = 24
+enunciado = '''
+Há N cidades e M rotas de ônibus de mão única, cada uma com uma nota A. A nota de uma viagem é o AND, bit a bit, das notas de todas as rotas usadas: um bit só fica ligado se estiver ligado em todas elas.
+
+Qual é a maior nota de uma viagem da cidade 1 até a cidade N?
+
+**Entrada:** N e M (até 100 mil cada). Depois, M linhas com U, V e A: uma rota que sai de U, chega a V e tem nota A, até 1 bilhão.
+
+**Saída:** a maior nota, ou -1 se não der para chegar.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, m = dados[0], dados[1]
+saidas = [[] for _ in range(n + 1)]
+for i in range(2, 2 + 3 * m, 3):
+    saidas[dados[i]].append((dados[i + 1], dados[i + 2]))
+
+
+def chega(bits):
+    """Dá para ir de 1 a N só por rotas que têm todos estes bits ligados?"""
+    visto = [False] * (n + 1)
+    visto[1] = True
+    fila = [1]
+    for u in fila:
+        for v, nota in saidas[u]:
+            if not visto[v] and nota & bits == bits:
+                visto[v] = True
+                fila.append(v)
+    return visto[n]
+
+
+if not chega(0):
+    print(-1)
+else:
+    melhor = 0
+    for bit in range(29, -1, -1):  # do bit que mais vale para o que menos vale
+        if chega(melhor | 1 << bit):
+            melhor |= 1 << bit
+    print(melhor)
+'''
+dicas = [
+  "Um bit alto vale mais do que todos os menores juntos. Então vale decidir do maior bit para o menor.",
+  "Para testar um conjunto de bits, use só as rotas que têm todos eles ligados e veja se ainda dá para ir de 1 até N com uma BFS.",
+  "Comece de 0. Para cada bit, do 29 ao 0: se ainda dá para chegar exigindo esse bit também, fique com ele. São 30 buscas.",
+]
+testes = [
+  {entra = "3 3\n1 2 6\n2 3 5\n1 3 4", sai = "4"},
+  {entra = "2 1\n2 1 7", sai = "-1"},
+  {entra = "4 4\n1 2 12\n2 4 12\n1 3 15\n3 4 3", sai = "12"},
+  {entra = "2 2\n1 2 1\n1 2 1000000000", sai = "1000000000"},
+  {entra = "5 6\n1 2 7\n2 3 7\n3 1 7\n3 4 6\n4 5 14\n1 5 1", sai = "6"},
+  {gera = '''n = 4000
+entra = f"{n} {2 * n}\n" + "".join(f"{i} {i + 1} {1023 - i % 7}\n{i * 7919 % n + 1} {i * 31 % n + 1} {10**9 - i}\n" if i * 7919 % n != i * 31 % n else f"{i} {i + 1} 1023\n{i} {i + 1} 8\n" for i in range(1, n)) + "1 2 3\n1 2 5\n"'''},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-j"
+conteudo = "DFS"
+nivel = 3
+titulo = "Jornada no Campus"
+contest = 708414
+letra = "J"
+resolveram = 4
+enunciado = '''
+O campus tem N lugares ligados por N - 1 vias, cada uma com um tempo, e há um só jeito de ir de um lugar a outro. O diâmetro é a viagem mais demorada entre dois lugares.
+
+Uma obra apaga uma via e cria outra, de tempo K, entre dois lugares quaisquer. Depois de cada obra, o mapa precisa continuar ligado e sem voltas. Dá para fazer quantas obras quiser, inclusive nenhuma.
+
+Qual é o menor diâmetro possível?
+
+**Entrada:** N e K (N até 1000, K até 1 bilhão). Depois, N - 1 linhas com U, V e T: uma via entre U e V com tempo T. Aqui os testes vão até N = 150.
+
+**Saída:** o menor diâmetro.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.read().split()))
+n, k = dados[0], dados[1]
+vias = [tuple(dados[i:i + 3]) for i in range(2, len(dados), 3)]
+vizinhos = [[] for _ in range(n + 1)]
+for u, v, t in vias:
+    vizinhos[u].append((v, t))
+    vizinhos[v].append((u, t))
+
+
+def distancias(inicio, proibido):
+    """A distância até cada lugar, sem passar pelo lugar proibido."""
+    longe = {inicio: 0}
+    fila = [inicio]
+    for u in fila:
+        for v, t in vizinhos[u]:
+            if v not in longe and v != proibido:
+                longe[v] = longe[u] + t
+                fila.append(v)
+    return longe
+
+
+def medir(inicio, proibido=0):
+    """O diâmetro desta parte e o raio: a maior distância a partir do melhor centro."""
+    d = distancias(inicio, proibido)
+    d_ponta = distancias(max(d, key=d.get), proibido)
+    outra = max(d_ponta, key=d_ponta.get)
+    d_outra = distancias(outra, proibido)
+    return d_ponta[outra], min(max(d_ponta[v], d_outra[v]) for v in d)
+
+
+melhor = min(medir(1)[0], 2 * k if n > 2 else k)  # nenhuma obra, ou trocar todas as vias
+for u, v, t in vias:                               # uma obra só: tira esta via e liga os dois centros
+    (d1, r1), (d2, r2) = medir(u, v), medir(v, u)
+    melhor = min(melhor, max(d1, d2, r1 + k + r2))
+print(melhor)
+'''
+dicas = [
+  "Trocando todas as vias, dá para ligar tudo a um lugar central. O diâmetro fica 2K. Por isso, com duas obras ou mais, nunca vale parar no meio: já existe uma viagem com duas vias novas.",
+  "Sobram três casos: nenhuma obra, exatamente uma ou todas.",
+  "Com uma obra só, teste apagar cada via. Sobram duas partes, e o melhor é ligar o centro de uma ao centro da outra. O centro fica no meio da viagem mais demorada da parte.",
+]
+testes = [
+  {entra = "4 3\n1 2 10\n2 3 10\n3 4 10", sai = "6"},
+  {entra = "2 5\n1 2 9", sai = "5"},
+  {entra = "2 9\n1 2 5", sai = "5"},
+  {entra = "5 100\n1 2 1\n2 3 50\n3 4 1\n4 5 1", sai = "53"},
+  {entra = "6 4\n1 2 3\n2 3 3\n3 4 20\n4 5 3\n5 6 3", sai = "8"},
+  {gera = '''n = 150
+entra = f"{n} 40\n" + "".join(f"{max(1, i - 1 - i % 3)} {i} {i * 37 % 50 + 1}\n" for i in range(2, n + 1))'''},
+]
+
+[[exercicio]]
+codigo = "mfp-2026-2-k"
+conteudo = "Pilha e fila"
+nivel = 1
+titulo = "Keylogger de Ada"
+contest = 708414
+letra = "K"
+resolveram = 123
+enunciado = '''
+Um editor recebe teclas em ordem. Uma letra entra no fim do texto. A tecla `#` apaga a última letra e, se o texto estiver vazio, não faz nada.
+
+Que letra fica na posição K do texto final? A primeira posição é a 1.
+
+**Entrada:** na primeira linha, as teclas, até 100 mil. Na segunda, K, até 100 mil.
+
+**Saída:** a letra, ou -1 se o texto for mais curto que K.'''
+modo = "programa"
+solucao = '''
+texto = []
+for tecla in input():
+    if tecla != "#":
+        texto.append(tecla)
+    elif texto:
+        texto.pop()
+k = int(input())
+print(texto[k - 1] if k <= len(texto) else -1)
+'''
+dicas = [
+  "Quem entra por último é quem sai primeiro. Que estrutura funciona assim?",
+  "Use uma lista como pilha: append() para a letra e pop() para o #. Antes do pop(), confira se a lista não está vazia.",
+]
+testes = [
+  {entra = "mar#pa\n4", sai = "a"},
+  {entra = "##a#b\n1", sai = "b"},
+  {entra = "a###\n1", sai = "-1"},
+  {entra = "abcde\n5", sai = "e"},
+  {entra = "ab#c#d\n3", sai = "-1"},
+  {gera = 'entra = "abc#" * 25000 + "\n49999"'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-1-a"
+conteudo = "Soma de prefixos"
+nivel = 1
+titulo = "Ainda Estou Comemorando!"
+contest = 606592
+letra = "A"
+resolveram = 360
+enunciado = '''
+Um aparelho anotou N números, um por minuto, todos de 1 a M. Para cada k, de 1 até M, quantos minutos tiveram um número maior ou igual a k?
+
+**Entrada:** N e M na primeira linha, até 100 mil cada. Na segunda, os N números.
+
+**Saída:** M números na mesma linha: a resposta para k = 1, para k = 2 e assim por diante.'''
+modo = "programa"
+solucao = '''
+n, m = map(int, input().split())
+quantos = [0] * (m + 2)
+for a in map(int, input().split()):
+    quantos[a] += 1
+for k in range(m - 1, 0, -1):  # quem é maior que k também conta para k
+    quantos[k] += quantos[k + 1]
+print(*quantos[1:m + 1])
+'''
+dicas = [
+  "Contar de novo para cada k dá até 10 bilhões de contas. Comece contando quantas vezes cada número aparece.",
+  "Os que são maiores ou iguais a k são os iguais a k mais os maiores ou iguais a k + 1. Some de trás para a frente.",
+]
+testes = [
+  {entra = "4 5\n3 1 5 3", sai = "4 3 3 1 1"},
+  {entra = "1 1\n1", sai = "1"},
+  {entra = "3 4\n1 1 1", sai = "3 0 0 0"},
+  {entra = "6 3\n3 3 3 2 2 1", sai = "6 5 3"},
+  {gera = 'entra = "100000 100000\n" + " ".join(str(i * 7919 % 100000 + 1) for i in range(100000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-1-b"
+conteudo = "Componentes"
+nivel = 2
+titulo = "Mapa da Cidade"
+contest = 606592
+letra = "B"
+resolveram = 191
+enunciado = '''
+Uma cidade tem N pontos turísticos e M ruas de mão dupla. O mapa é bom quando dá para ir de qualquer ponto a qualquer outro e existe um só jeito de fazer cada viagem, sem repetir rua.
+
+Se o mapa não for bom, quantas ruas é preciso destruir e quantas construir, no mínimo, para ele ficar bom?
+
+**Entrada:** N e M na primeira linha (N até 100 mil, M até 200 mil). Depois, M linhas com os dois pontos que cada rua liga. Nunca há duas ruas entre os mesmos pontos.
+
+**Saída:** `BOM`, ou `RUIM` seguido do número de ruas a destruir e do número de ruas a construir, na mesma linha.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, m = dados[0], dados[1]
+chefe = list(range(n + 1))
+
+
+def grupo(x):
+    while chefe[x] != x:
+        chefe[x] = chefe[chefe[x]]
+        x = chefe[x]
+    return x
+
+
+destruir, grupos = 0, n
+for i in range(2, 2 + 2 * m, 2):
+    a, b = grupo(dados[i]), grupo(dados[i + 1])
+    if a == b:
+        destruir += 1  # os dois já estavam ligados: esta rua fecha uma volta
+    else:
+        chefe[a] = b
+        grupos -= 1
+if destruir == 0 and grupos == 1:
+    print("BOM")
+else:
+    print("RUIM", destruir, grupos - 1)
+'''
+dicas = [
+  "Um mapa bom é uma árvore: tudo ligado e nenhuma volta.",
+  "Junte os pontos em grupos, uma rua por vez. Se a rua liga dois pontos que já estavam no mesmo grupo, ela sobra.",
+  "No fim, com G grupos separados, faltam G - 1 ruas.",
+]
+testes = [
+  {entra = "4 3\n1 2\n2 3\n3 4", sai = "BOM"},
+  {entra = "6 5\n1 2\n2 3\n3 1\n4 5\n5 6", sai = "RUIM 1 1"},
+  {entra = "1 0", sai = "BOM"},
+  {entra = "3 0", sai = "RUIM 0 2"},
+  {entra = "4 5\n1 2\n1 3\n1 4\n2 3\n2 4", sai = "RUIM 2 0"},
+  {gera = 'entra = "60000 60000\n" + "".join(f"{i} {i % 30000 + 1}\n{i} {i + 30000}\n" for i in range(1, 30001))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-1-c"
+conteudo = "Laços"
+nivel = 1
+titulo = "O sensor diferente"
+contest = 606592
+letra = "C"
+resolveram = 589
+enunciado = '''
+Três sensores medem a mesma coisa. Em cada teste, dois deles mostram o mesmo valor e um mostra outro. Qual é o valor diferente?
+
+**Entrada:** T, até 10 mil. Depois, T linhas com três inteiros, de -1 bilhão a 1 bilhão.
+
+**Saída:** T linhas com o valor diferente de cada teste.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    a, b, c = map(int, input().split())
+    if a == b:
+        print(c)
+    elif a == c:
+        print(b)
+    else:
+        print(a)
+'''
+dicas = [
+  "Se dois são iguais, o diferente é o terceiro. São só três casos.",
+  "Repita a leitura T vezes com um for. A resposta de um teste não interfere na do outro.",
+]
+testes = [
+  {entra = "3\n5 5 2\n-1 7 7\n4 9 4", sai = "2\n-1\n9"},
+  {entra = "1\n0 0 -1000000000", sai = "-1000000000"},
+  {entra = "2\n1 2 2\n2 2 1", sai = "1\n1"},
+  {gera = 'entra = "10000\n" + "".join(f"{i} {i} {-i - 1}\n" if i % 2 else f"{-i - 1} {i} {i}\n" for i in range(10000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-1-d"
+conteudo = "Matemática"
+nivel = 3
+titulo = "Círculos da UNICAMP"
+contest = 606592
+letra = "D"
+resolveram = 64
+enunciado = '''
+As ruas são três círculos com o mesmo centro, de raios R1, R2 e R3, cortados por N retas igualmente espaçadas. As retas ligam um círculo ao outro, mas não passam pelo centro.
+
+Vêm Q perguntas: qual é o menor caminho pelas ruas entre o cruzamento do círculo C1 com a reta L1 e o do círculo C2 com a reta L2?
+
+**Entrada:** os três raios, em ordem crescente, até 10 mil. Depois, N e Q, até 50 mil cada. Por fim, Q linhas com C1, L1, C2 e L2. As retas são numeradas de 1 a N, em volta do círculo.
+
+**Saída:** Q linhas com o tamanho do menor caminho. Diferença de até 0.000001 é aceita.'''
+modo = "programa"
+folga = 1e-6
+solucao = '''
+import sys
+from math import pi
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+raios, n, q = dados[:3], dados[3], dados[4]
+saida = []
+for i in range(5, 5 + 4 * q, 4):
+    c1, l1, c2, l2 = dados[i:i + 4]
+    r1, r2 = raios[c1 - 1], raios[c2 - 1]
+    passos = abs(l1 - l2)
+    passos = min(passos, n - passos)  # dá para girar para os dois lados
+    menor = min(abs(r - r1) + passos * 2 * pi * r / n + abs(r - r2) for r in raios)
+    saida.append(f"{menor:.10f}")
+print("\n".join(saida))
+'''
+dicas = [
+  "O caminho tem duas partes: mudar de círculo pelas retas e girar em volta do centro. Girar para que lado?",
+  "O arco entre duas retas vizinhas mede 2 × π × r / N. Quanto menor o círculo, mais curto o arco.",
+  "Teste os três círculos para fazer o giro: ir até ele, girar, ir até o destino. O menor total é a resposta.",
+]
+testes = [
+  {entra = "1 2 3\n4 3\n3 1 3 3\n2 2 2 2\n1 1 3 2", sai = "7.1415926536\n0.0000000000\n3.5707963268"},
+  {entra = "5 6 100\n1 1\n1 1 3 1", sai = "95.0000000000"},
+  {entra = "10 20 30\n12 2\n3 1 3 12\n3 1 3 7", sai = "15.7079632679\n71.4159265359"},
+  {gera = 'entra = "100 5000 10000\n50000 30000\n" + "".join(f"{i % 3 + 1} {i * 7919 % 50000 + 1} {i % 2 + 2} {i + 1}\n" for i in range(30000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-1-e"
+conteudo = "Gulosos"
+nivel = 3
+titulo = "Engenharia Reversa"
+contest = 606592
+letra = "E"
+resolveram = 65
+enunciado = '''
+Uma floresta tem N linhas e M colunas de árvores. No começo, duas árvores vizinhas (ao lado, acima ou abaixo) nunca tinham o mesmo número de maçãs. Depois, alguém escolheu algumas árvores e comeu exatamente uma maçã de cada uma.
+
+Você vê a floresta como ela está agora. Mostre um jeito possível de como ela era antes.
+
+**Entrada:** N e M, até 100. Depois, N linhas com M números: as maçãs de agora.
+
+**Saída:** N linhas com M números. Se houver mais de um jeito, qualquer um é aceito.'''
+modo = "programa"
+solucao = '''
+n, m = map(int, input().split())
+for i in range(n):
+    linha = list(map(int, input().split()))
+    for j in range(m):
+        if (linha[j] + i + j) % 2:  # como em um tabuleiro de xadrez: uma casa fica par, a vizinha fica ímpar
+            linha[j] += 1
+    print(*linha)
+'''
+juiz = '''
+def aceita(entrada, saida, certa):
+    numeros = lambda texto: [list(map(int, linha.split())) for linha in texto.strip().split("\n")]
+    (n, m), *agora = numeros(entrada)
+    antes = numeros(saida)
+    if len(antes) != n or any(len(linha) != m for linha in antes):
+        return False
+    return all(antes[i][j] - agora[i][j] in (0, 1)
+               and (i == 0 or antes[i][j] != antes[i - 1][j]) and (j == 0 or antes[i][j] != antes[i][j - 1])
+               for i in range(n) for j in range(m))
+'''
+dicas = [
+  "Cada árvore tem só duas opções: ficar como está ou ganhar uma maçã. O que as duas opções têm sempre de diferente uma da outra?",
+  "Uma é par e a outra é ímpar. Então você escolhe se cada árvore fica par ou ímpar.",
+  "Pinte como um tabuleiro de xadrez: nas casas em que i + j é par, deixe o número par. Nas outras, ímpar. Vizinhas nunca serão iguais.",
+]
+testes = [
+  {entra = "2 2\n3 3\n3 3", sai = "4 3\n3 4"},
+  {entra = "1 1\n0", sai = "0"},
+  {entra = "1 4\n5 5 6 7", sai = "6 5 6 7"},
+  {entra = "3 3\n1 2 3\n2 3 4\n3 4 5", sai = "2 3 4\n3 4 5\n4 5 6"},
+  {gera = 'entra = "100 100\n" + "\n".join(" ".join(str(i * j % 5) for j in range(100)) for i in range(100))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-1-f"
+conteudo = "Módulo"
+nivel = 1
+titulo = "Pato ganso"
+contest = 606592
+letra = "F"
+resolveram = 330
+enunciado = '''
+N crianças, numeradas de 1 a N, sentam em roda. A criança P se levanta e anda em volta, começando pela que vinha depois dela. Para cada criança por que passa, ela diz “pato”. Depois de K patos, diz “ganso” para a próxima.
+
+Quem ouve “ganso”? O lugar de P fica vazio, então ela só passa pelas outras N - 1. Depois da criança N vem a 1.
+
+**Entrada:** N, P e K, um em cada linha. N e K vão até 1000, e N é pelo menos 2.
+
+**Saída:** o número da criança.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+p = int(input())
+k = int(input())
+roda = list(range(p + 1, n + 1)) + list(range(1, p))  # na ordem em que ela passa
+print(roda[k % (n - 1)])
+'''
+dicas = [
+  "Escreva a ordem em que ela passa pelas crianças: primeiro de P + 1 até N, depois de 1 até P - 1.",
+  "Depois de N - 1 patos, ela volta para o começo dessa ordem. O resto da divisão diz onde ela para.",
+]
+testes = [
+  {entra = "5\n2\n4", sai = "3"},
+  {entra = "2\n2\n1", sai = "1"},
+  {entra = "6\n6\n5", sai = "1"},
+  {entra = "10\n4\n1000", sai = "6"},
+  {entra = "7\n1\n3", sai = "5"},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-1-g"
+conteudo = "Strings"
+nivel = 1
+titulo = "Misturador Frase-Palavra"
+contest = 606592
+letra = "G"
+resolveram = 555
+enunciado = '''
+Duas palavras do mesmo tamanho, A e B, foram misturadas letra por letra: a primeira de A, a primeira de B, a segunda de A, a segunda de B e assim por diante.
+
+Você recebe a mistura. Quais eram as duas palavras?
+
+**Entrada:** a mistura, com um número par de letras minúsculas, até 10.
+
+**Saída:** A na primeira linha e B na segunda.'''
+modo = "programa"
+solucao = '''
+s = input()
+print(s[::2])
+print(s[1::2])
+'''
+dicas = [
+  "As letras de A estão nas posições 0, 2, 4… E as de B?",
+  "s[::2] pega uma letra sim e uma não, começando da primeira. s[1::2] faz o mesmo, começando da segunda.",
+]
+testes = [
+  {entra = "cpaastao", sai = "casa\npato"},
+  {entra = "ab", sai = "a\nb"},
+  {entra = "aabbccddee", sai = "abcde\nabcde"},
+  {entra = "msaorl", sai = "mar\nsol"},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-a"
+conteudo = "Strings"
+nivel = 1
+titulo = "Arquitetando Palíndromos"
+contest = 620475
+letra = "A"
+resolveram = 147
+enunciado = '''
+Um palíndromo é igual lido de trás para a frente. Olhe só os que têm uma quantidade par de algarismos, em ordem: 11, 22, 33, … 99, 1001, 1111…
+
+Qual é o que fica na posição n?
+
+**Entrada:** n, que pode ter até 100 mil algarismos.
+
+**Saída:** o palíndromo da posição n.'''
+modo = "programa"
+solucao = '''
+n = input().strip()
+print(n + n[::-1])
+'''
+dicas = [
+  "Escreva os primeiros com a posição ao lado: 1 dá 11, 9 dá 99, 10 dá 1001, 11 dá 1111. O que a metade da esquerda tem a ver com a posição?",
+  "Trabalhe com n como texto. Transformar um número de 100 mil algarismos em int não é preciso, e o Python nem deixa sem mudar uma configuração.",
+]
+testes = [
+  {entra = "12", sai = "1221"},
+  {entra = "5", sai = "55"},
+  {entra = "100", sai = "100001"},
+  {entra = "987654321", sai = "987654321123456789"},
+  {gera = 'entra = "1234567890" * 10000'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-b"
+conteudo = "Primeira DP"
+nivel = 3
+titulo = "Batalha Acirrada"
+contest = 620475
+letra = "B"
+resolveram = 61
+enunciado = '''
+Há uma fila de n inimigos, e cada um carrega algumas argolas. Ada e Oda jogam em turnos, e Ada começa. Em cada turno, quem joga derrota 1 ou 2 inimigos do começo da fila e fica com as argolas deles. Ninguém pode passar a vez.
+
+Se as duas jogarem do melhor jeito, com quantas argolas Ada termina?
+
+**Entrada:** o número t de testes, até 20 mil. Cada teste tem uma linha com n, até 200 mil, e outra com as argolas de cada inimigo, na ordem da fila, de 0 a 100 mil.
+
+**Saída:** uma linha por teste com o total de Ada.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+pos = 1
+for _ in range(dados[0]):
+    n = dados[pos]
+    argolas = dados[pos + 1:pos + 1 + n]
+    pos += 1 + n
+    # um e dois: o melhor total de quem joga com a fila começando 1 e 2 inimigos adiante
+    um = dois = resto = 0
+    for a in reversed(argolas):
+        resto += a
+        um, dois = resto - min(um, dois), um
+    print(um)
+'''
+dicas = [
+  "Pegar sempre os dois primeiros pode abrir o caminho para a outra. Pense no fim da fila, quando sobra só um inimigo.",
+  "Seja f(i) o melhor total de quem joga quando a fila começa no inimigo i. Depois da jogada, a outra pessoa fica com f(i + 1) ou f(i + 2), e o resto é seu.",
+  "f(i) = (tudo o que sobra a partir de i) - o menor entre f(i + 1) e f(i + 2). Calcule do fim para o começo.",
+]
+testes = [
+  {entra = "2\n3\n1 5 5\n4\n10 1 1 10", sai = "6\n20"},
+  {entra = "1\n1\n7", sai = "7"},
+  {entra = "3\n2\n0 0\n2\n3 4\n5\n5 4 3 2 1", sai = "0\n7\n10"},
+  {gera = 'entra = "2\n100000\n" + " ".join(str(i * 7919 % 1000) for i in range(100000)) + "\n100000\n" + " ".join(["100000"] * 100000)'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-c"
+conteudo = "Dicionário"
+nivel = 3
+titulo = "Contando Palíndromos"
+contest = 620475
+letra = "C"
+resolveram = 38
+enunciado = '''
+Somar duas letras é somar as posições delas no alfabeto, com a valendo 0, e voltar ao começo depois do z: b + c = d, e z + b = a. Somar duas palavras do mesmo tamanho é somar letra com letra.
+
+Há n palavras de m letras. De quantos jeitos dá para escolher uma primeira e uma segunda palavra para a soma ser um palíndromo? Vale escolher a mesma palavra duas vezes, e trocar a ordem conta como outro jeito.
+
+**Entrada:** n e m (n até 100 mil, m até 10). Depois, n linhas com as palavras, só com letras minúsculas. Palavras iguais em linhas diferentes são diferentes.
+
+**Saída:** o número de jeitos.'''
+modo = "programa"
+solucao = '''
+import sys
+from collections import Counter
+
+linhas = sys.stdin.read().split()
+n, m = int(linhas[0]), int(linhas[1])
+
+
+def diferencas(palavra, sinal):
+    """O quanto cada letra difere da que fica na posição espelhada."""
+    return tuple(sinal * (ord(palavra[i]) - ord(palavra[m - 1 - i])) % 26 for i in range(m // 2))
+
+
+palavras = linhas[2:2 + n]
+vistas = Counter(diferencas(p, 1) for p in palavras)
+print(sum(vistas[diferencas(p, -1)] for p in palavras))
+'''
+dicas = [
+  "Para a soma s + t ser palíndromo, a letra i precisa ser igual à letra espelhada: s[i] + t[i] = s[j] + t[j], com as contas dando a volta no alfabeto.",
+  "Separe as palavras: s[i] - s[j] = -(t[i] - t[j]). Cada lado depende de uma palavra só.",
+  "Anote a lista de diferenças de cada palavra em um dicionário. Para cada palavra, some quantas têm a lista com os sinais trocados, sempre com % 26.",
+]
+testes = [
+  {entra = "3 2\nab\nba\ncc", sai = "3"},
+  {entra = "1 1\nz", sai = "1"},
+  {entra = "2 2\nab\nab", sai = "0"},
+  {entra = "4 3\naba\nabc\ncba\nzzy", sai = "3"},
+  {gera = 'entra = "40000 4\n" + "\n".join(chr(97 + i % 26) + chr(97 + i // 26 % 26) + "xy"[i % 2] + "m" for i in range(40000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-d"
+conteudo = "Representar"
+nivel = 3
+titulo = "Disseminando Notícias"
+contest = 620475
+letra = "D"
+resolveram = 2
+enunciado = '''
+Uma cidade tem N linhas e N colunas, com uma pessoa em cada casa. M pessoas têm um aparelho. Cada aparelho leva a notícia para todas as casas da linha e da coluna em que está.
+
+Dá para tirar até K aparelhos de quem os tem e entregar a outras pessoas. Quantas pessoas recebem a notícia, no máximo?
+
+**Entrada:** N, M e K (N e M até 100 mil, K de 1 a M). Depois, M linhas com a linha e a coluna de cada aparelho, sem repetir casa. Aqui os testes vão até N = 300.
+
+**Saída:** o maior número de pessoas. Esta usa um assunto que a trilha não tem, o emparelhamento: juntar o máximo de pares sem repetir ninguém.'''
+modo = "programa"
+solucao = '''
+import sys
+
+sys.setrecursionlimit(5000)
+n, m, k = map(int, input().split())
+colunas_da, colunas = {}, set()
+for _ in range(m):
+    r, c = map(int, input().split())
+    colunas_da.setdefault(r, []).append(c)
+    colunas.add(c)
+
+# Emparelhamento: o maior número de aparelhos sem repetir linha nem coluna
+par = {}
+
+
+def encaixa(linha, tentadas):
+    for c in colunas_da[linha]:
+        if c not in tentadas:
+            tentadas.add(c)
+            if c not in par or encaixa(par[c], tentadas):
+                par[c] = linha
+                return True
+    return False
+
+
+pares = sum(encaixa(linha, set()) for linha in colunas_da)
+L, C = len(colunas_da), len(colunas)
+livres = m - (L + C - pares)  # aparelhos que dá para tirar sem perder nenhuma linha nem coluna
+base = min(k, livres)         # cada um deles, mudado de lugar, ganha uma linha e uma coluna
+resto = k - base
+melhor = 0
+# Os outros perdem uma ponta e ganham duas: o saldo é uma linha a mais ou uma coluna a mais
+for a in range(min(resto, C - pares) + 1):
+    b = min(resto - a, L - pares)
+    linhas, cols = min(n, L + base + a), min(n, C + base + b)
+    melhor = max(melhor, n * n - (n - linhas) * (n - cols))
+print(melhor)
+'''
+dicas = [
+  "Com L linhas e C colunas alcançadas, ficam sem notícia (N - L) × (N - C) pessoas. O desafio é aumentar L e C.",
+  "Um aparelho mudado para uma casa nova ganha uma linha e uma coluna. Quais dá para tirar sem perder nada? Pense em cada aparelho como uma ligação entre a linha e a coluna dele.",
+  "Para manter tudo alcançado, bastam L + C - P aparelhos, em que P é o maior número de aparelhos sem repetir linha nem coluna. Os outros são livres. Depois que eles acabam, cada mudança ainda rende só uma linha ou só uma coluna.",
+]
+testes = [
+  {entra = "3 3 1\n1 1\n1 2\n1 3", sai = "9"},
+  {entra = "2 1 1\n1 1", sai = "3"},
+  {entra = "4 2 2\n1 1\n2 2", sai = "12"},
+  {entra = "5 4 2\n1 1\n1 2\n1 3\n1 4", sai = "23"},
+  {entra = "6 5 3\n1 1\n2 1\n3 1\n4 4\n4 5", sai = "35"},
+  {gera = 'entra = "300 300 120\n" + "".join(f"{i % 60 + 1} {i // 60 + i % 7 * 5 + 1}\n" for i in range(300))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-e"
+conteudo = "Busca binária"
+nivel = 3
+titulo = "Equilíbrio"
+contest = 620475
+letra = "E"
+resolveram = 23
+enunciado = '''
+Há n objetos em uma reta, cada um com a sua posição e a sua massa. Um objeto de referência, solto na reta, é puxado por todos: um objeto de massa m, à distância d, puxa com força proporcional a m / d².
+
+Em que pontos as forças para a esquerda e para a direita se cancelam? O ponto não pode ser o lugar de um dos objetos.
+
+**Entrada:** n, até 1000, e a massa do objeto de referência. Na segunda linha, as posições, em ordem crescente. Na terceira, as massas. Os números vão até 1 bilhão. Aqui os testes vão até n = 40.
+
+**Saída:** quantos pontos existem e, na linha seguinte, as posições em ordem crescente. Diferença de até 0.000001 é aceita.'''
+modo = "programa"
+folga = 1e-6
+solucao = '''
+n, referencia = map(int, input().split())
+x = list(map(int, input().split()))
+massa = list(map(int, input().split()))
+
+
+def puxa_para_a_esquerda(p, i):
+    """Os objetos de 0 a i estão à esquerda de p. Eles ganham dos outros?"""
+    esquerda = sum(massa[j] / (p - x[j]) ** 2 for j in range(i + 1))
+    direita = sum(massa[j] / (x[j] - p) ** 2 for j in range(i + 1, n))
+    return esquerda > direita
+
+
+pontos = []
+for i in range(n - 1):  # um ponto entre cada dois vizinhos
+    comeco, fim = x[i], x[i + 1]
+    for _ in range(60):
+        meio = (comeco + fim) / 2
+        if meio in (comeco, fim):
+            break
+        if puxa_para_a_esquerda(meio, i):
+            comeco = meio
+        else:
+            fim = meio
+    pontos.append(f"{(comeco + fim) / 2:.10f}")
+print(len(pontos))
+print(*pontos)
+'''
+dicas = [
+  "A massa do objeto de referência multiplica todas as forças por igual. Ela muda o ponto de equilíbrio?",
+  "Fora das pontas, todos puxam para o mesmo lado, e nada se cancela. Entre dois vizinhos, bem perto do da esquerda ele ganha, e bem perto do da direita é o contrário. No meio do caminho há exatamente um ponto.",
+  "Busca binária na posição: se a esquerda ainda puxa mais, o ponto está mais para a direita. Umas 60 voltas dão precisão de sobra.",
+]
+testes = [
+  {entra = "2 5\n1 11\n1 1", sai = "1\n6.0000000000"},
+  {entra = "3 7\n1 4 5\n2 1 9", sai = "2\n2.1807678914 4.2511136340"},
+  {entra = "1 1\n5\n5", sai = "0"},
+  {entra = "4 1\n1 2 1000000 1000000000\n1000000000 1 1 7", sai = "3\n1.9999683782 999968.3782550043 999916340.9969284534"},
+  {gera = 'entra = "40 1\n" + " ".join(str(i * i * 50 + 1) for i in range(40)) + "\n" + " ".join(str(i * 37 % 101 + 1) for i in range(40))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-f"
+conteudo = "Strings"
+nivel = 2
+titulo = "Fortalecendo Senhas"
+contest = 620475
+letra = "F"
+resolveram = 137
+enunciado = '''
+Uma senha é forte quando cumpre as cinco regras:
+
+tem mais de 10 caracteres;
+tem letras e algarismos;
+nenhum algarismo aparece depois de uma letra;
+os algarismos nunca diminuem, da esquerda para a direita;
+as letras também não: cada uma é igual à anterior ou vem depois dela no alfabeto.
+
+**Entrada:** N, até 100 mil. Depois, N senhas, uma por linha, com até 100 letras minúsculas e algarismos.
+
+**Saída:** N linhas com `S` se a senha for forte ou `N` se não for.'''
+modo = "programa"
+solucao = '''
+import sys
+
+
+def forte(senha):
+    letras = senha.lstrip("0123456789")
+    algarismos = senha[:len(senha) - len(letras)]
+    return (len(senha) > 10 and algarismos != "" and letras.isalpha()
+            and list(algarismos) == sorted(algarismos) and list(letras) == sorted(letras))
+
+
+for senha in sys.stdin.read().split()[1:]:
+    print("S" if forte(senha) else "N")
+'''
+dicas = [
+  "Se os algarismos vêm todos antes das letras, dá para cortar a senha em duas partes: a dos algarismos e a das letras.",
+  "lstrip(\"0123456789\") tira os algarismos do começo. Se o que sobrou ainda tiver algum, uma regra foi quebrada.",
+  "Uma parte está em ordem quando é igual a ela mesma depois de sorted().",
+]
+testes = [
+  {entra = "5\n01234abcdef\n0123abcdef\n01234abcdfe\n12345678901\nabcdefghijk", sai = "S\nN\nN\nN\nN"},
+  {entra = "3\n1a2b3c4d5e6f\n00000000000a\n0zzzzzzzzzz", sai = "N\nS\nS"},
+  {entra = "2\n9988776655a\n1111aabbccc", sai = "N\nS"},
+  {gera = 'entra = "50000\n" + "\n".join("0123456789"[:i % 10 + 1] + "abcxyz"[i % 3:] * (i % 2 + 1) + "z" * 5 for i in range(50000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-g"
+conteudo = "Heap"
+nivel = 3
+titulo = "Girl Power 2D"
+contest = 620475
+letra = "G"
+resolveram = 9
+enunciado = '''
+Um reino é um quadriculado de N linhas e M colunas. Os invasores saem da casa (1, 1) e querem chegar à casa (N, M), andando uma casa por vez para cima, para baixo ou para os lados.
+
+Você tem K feitiços. Cada um bloqueia um retângulo inteiro de casas e tem um custo. Qual é o menor custo total para que eles não consigam chegar?
+
+**Entrada:** N, M e K, até 1000. Depois, K linhas com a, b, c, d e g: o feitiço bloqueia das linhas a até c e das colunas b até d, e custa g, até 1 milhão. Nenhum bloqueia a casa de saída nem a de chegada. Aqui os testes vão até K = 200.
+
+**Saída:** o menor custo, ou -1 se não der para impedir.'''
+modo = "programa"
+solucao = '''
+import heapq
+
+n, m, k = map(int, input().split())
+feiticos = [tuple(map(int, input().split())) for _ in range(k)]
+
+
+def encostam(p, q):
+    """Também vale encostar pela quina: na diagonal ninguém passa."""
+    return p[0] <= q[2] + 1 and q[0] <= p[2] + 1 and p[1] <= q[3] + 1 and q[1] <= p[3] + 1
+
+
+# A barreira precisa ir da borda de cima ou da direita até a borda da esquerda ou de baixo
+custo = [None] * k
+fila = [(g, i) for i, (a, b, c, d, g) in enumerate(feiticos) if a == 1 or d == m]
+heapq.heapify(fila)
+resposta = -1
+while fila:
+    total, i = heapq.heappop(fila)
+    if custo[i] is not None:
+        continue
+    custo[i] = total
+    a, b, c, d, g = feiticos[i]
+    if b == 1 or c == n:
+        resposta = total
+        break
+    for j in range(k):
+        if custo[j] is None and encostam(feiticos[i], feiticos[j]):
+            heapq.heappush(fila, (total + feiticos[j][4], j))
+print(resposta)
+'''
+dicas = [
+  "Que forma tem uma barreira que separa os dois cantos? Desenhe: ela liga duas bordas do reino. Quais?",
+  "Ela vai da borda de cima ou da direita até a da esquerda ou a de baixo. Dois retângulos que se tocam, mesmo só pela quina, continuam a barreira.",
+  "Vire um grafo: cada feitiço é um ponto, e os que se tocam são vizinhos. O menor custo de uma borda à outra sai com Dijkstra, somando o custo de cada feitiço usado.",
+]
+testes = [
+  {entra = "3 3 2\n2 1 2 2 5\n1 3 1 3 4", sai = "9"},
+  {entra = "2 2 1\n1 2 1 2 3", sai = "-1"},
+  {entra = "3 3 2\n1 2 1 2 4\n2 1 2 1 6", sai = "10"},
+  {entra = "4 5 4\n1 3 4 3 50\n1 3 2 3 10\n3 4 4 4 15\n2 1 2 2 9", sai = "19"},
+  {gera = 'entra = "1000 1000 200\n" + "".join(f"{5 * i + 1} {500 + i % 3} {5 * i + 5} {502 + i % 5} {i * 37 % 90 + 10}\n" for i in range(200))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-h"
+conteudo = "Entrada e saída"
+nivel = 1
+titulo = "Hopper"
+contest = 620475
+letra = "H"
+resolveram = 164
+enunciado = '''
+Para passar de graus Celsius para graus Hopper, tire 30 da temperatura e dobre o resultado.
+
+Quanto é, em Hopper, a temperatura T?
+
+**Entrada:** T, um inteiro de -273 a 10 mil.
+
+**Saída:** a temperatura em graus Hopper.'''
+modo = "programa"
+solucao = '''
+celsius = int(input())
+print((celsius - 30) * 2)
+'''
+dicas = [
+  "São duas contas, uma depois da outra.",
+  "A multiplicação vem antes da subtração. Os parênteses fazem a subtração acontecer primeiro.",
+]
+testes = [
+  {entra = "35", sai = "10"},
+  {entra = "30", sai = "0"},
+  {entra = "-273", sai = "-606"},
+  {entra = "10000", sai = "19940"},
+  {entra = "0", sai = "-60"},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-i"
+conteudo = "Força bruta"
+nivel = 3
+titulo = "Igualando Despesas"
+contest = 620475
+letra = "I"
+resolveram = 9
+enunciado = '''
+n amigos dividiram m despesas. Em cada uma, o amigo p pagou por k pessoas, e a parte de cada uma foi v. Se p está entre elas, a parte dele não é dívida.
+
+No fim, os amigos acertam as contas com transferências: em cada uma, um amigo passa qualquer valor para outro. Quantas transferências bastam, no mínimo, para ninguém dever nada?
+
+**Entrada:** n, até 16, e m, até 10 mil. Cada despesa ocupa duas linhas: na primeira, p, v e k; na segunda, os k amigos que participaram. Aqui os testes vão até n = 12.
+
+**Saída:** o menor número de transferências.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.read().split()))
+n, m = dados[0], dados[1]
+saldo = [0] * (n + 1)
+pos = 2
+for _ in range(m):
+    p, v, k = dados[pos:pos + 3]
+    for amigo in dados[pos + 3:pos + 3 + k]:
+        saldo[p] += v
+        saldo[amigo] -= v
+    pos += 3 + k
+
+devem = [s for s in saldo if s != 0]
+q = len(devem)
+soma = [0] * (1 << q)
+grupos = [0] * (1 << q)  # o maior número de grupos que se acertam sozinhos, para cada conjunto de amigos
+for conjunto in range(1, 1 << q):
+    i = conjunto.bit_length() - 1
+    soma[conjunto] = soma[conjunto ^ (1 << i)] + devem[i]
+    melhor = max(grupos[conjunto ^ (1 << j)] for j in range(q) if conjunto >> j & 1)
+    grupos[conjunto] = melhor + (soma[conjunto] == 0)
+print(q - grupos[-1])
+'''
+dicas = [
+  "Primeiro ache o saldo de cada amigo: quanto pagou pelos outros menos quanto deve. Quem tem saldo 0 não entra em nenhuma transferência.",
+  "Um grupo de g amigos cujos saldos somam 0 se acerta com g - 1 transferências. Então, quanto mais grupos assim, melhor.",
+  "Com até 16 amigos, dá para testar todos os conjuntos: são 65 mil. Para cada um, tire um amigo por vez e veja quantos grupos dá para fechar.",
+]
+testes = [
+  {entra = "3 1\n1 10 3\n1 2 3", sai = "2"},
+  {entra = "2 2\n1 5 1\n2\n2 5 1\n1", sai = "0"},
+  {entra = "4 2\n1 7 1\n2\n3 4 1\n4", sai = "2"},
+  {entra = "5 3\n1 10 2\n2 3\n4 20 1\n5\n5 3 1\n1", sai = "3"},
+  {entra = "1 0", sai = "0"},
+  {gera = 'entra = "12 600\n" + "".join(f"{i % 12 + 1} {i * 37 % 50 + 1} 3\n{i * 5 % 12 + 1} {(i * 5 + 1) % 12 + 1} {(i * 5 + 2) % 12 + 1}\n" for i in range(600))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2025-2-j"
+conteudo = "Matemática"
+nivel = 2
+titulo = "Jogo das Argolas"
+contest = 620475
+letra = "J"
+resolveram = 143
+enunciado = '''
+Duas amigas jogam em dupla e juntam A argolas ao todo. Para uma, cada argola vale R pontos. Para a outra, vale Z. A pontuação da dupla é o total de uma multiplicado pelo total da outra.
+
+Com R = 3 e Z = 2, se uma pega 1 argola e a outra pega 2, a dupla faz 3 × 4 = 12.
+
+Dividindo as argolas do melhor jeito, qual é a maior pontuação?
+
+**Entrada:** R e Z na primeira linha, de 0 a 10 mil. Na segunda, A, de 0 a 100 mil.
+
+**Saída:** a maior pontuação.'''
+modo = "programa"
+solucao = '''
+r, z = map(int, input().split())
+a = int(input())
+metade = a // 2
+print(r * z * metade * (a - metade))
+'''
+dicas = [
+  "Se uma pega x argolas, a outra pega A - x. A pontuação é R × x × Z × (A - x).",
+  "R × Z sai na frente e não muda. Sobra deixar x × (A - x) o maior possível. Teste com A = 6 e veja qual x ganha.",
+  "É a metade para cada uma. Se A for ímpar, uma fica com a metade para baixo e a outra com o resto.",
+]
+testes = [
+  {entra = "5 4\n6", sai = "180"},
+  {entra = "1 1\n1", sai = "0"},
+  {entra = "10000 10000\n100000", sai = "250000000000000000"},
+  {entra = "0 7\n9", sai = "0"},
+  {entra = "2 3\n5", sai = "36"},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-1-a"
+conteudo = "Busca binária"
+nivel = 2
+titulo = "Os Mais Rápidos de Todos os Tempos"
+contest = 530454
+letra = "A"
+resolveram = 162
+enunciado = '''
+Uma equipe tem N pessoas para levar p pizzas da largada até a chegada, uma por vez. A pessoa i demora A segundos para levar uma pizza e voltar. Todas trabalham ao mesmo tempo.
+
+Qual é o menor tempo para levar as p pizzas? Conte também a volta de quem leva a última.
+
+**Entrada:** N (até 200 mil) e p (até 1 bilhão) na primeira linha. Na segunda, o tempo de cada pessoa, até 1 bilhão.
+
+**Saída:** o menor tempo, em segundos.'''
+modo = "programa"
+solucao = '''
+n, p = map(int, input().split())
+tempos = list(map(int, input().split()))
+comeco, fim = 1, min(tempos) * p  # com este fim, a pessoa mais rápida faz tudo sozinha
+while comeco < fim:
+    meio = (comeco + fim) // 2
+    if sum(meio // t for t in tempos) >= p:
+        fim = meio
+    else:
+        comeco = meio + 1
+print(comeco)
+'''
+dicas = [
+  "Se você já soubesse o tempo T, quantas pizzas a equipe levaria? Cada pessoa leva T // A.",
+  "Com mais tempo, nunca saem menos pizzas. Então dá para fazer busca binária no tempo.",
+  "Se T basta, a resposta é T ou menos. Se não basta, é maior que T. O maior tempo possível é a pessoa mais rápida levando tudo.",
+]
+testes = [
+  {entra = "2 5\n3 5", sai = "10"},
+  {entra = "1 1000000000\n1000000000", sai = "1000000000000000000"},
+  {entra = "3 1\n9 4 7", sai = "4"},
+  {entra = "5 12\n2 2 3 6 100", sai = "9"},
+  {gera = 'entra = "8000 1000000000\n" + " ".join(str(i * 7919 % 10**6 + 1) for i in range(8000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-1-b"
+conteudo = "Matemática"
+nivel = 1
+titulo = "Cogumelos"
+contest = 530454
+letra = "B"
+resolveram = 222
+enunciado = '''
+Uma praça é um quadrado, com os lados na horizontal e na vertical. Há um cogumelo em cada canto. Você recebe as posições dos quatro, em qualquer ordem. Qual é a área da praça?
+
+**Entrada:** quatro linhas com x e y, inteiros de -1000 a 1000.
+
+**Saída:** a área, que nunca é 0.'''
+modo = "programa"
+solucao = '''
+pontos = [tuple(map(int, input().split())) for _ in range(4)]
+xs = [x for x, y in pontos]
+lado = max(xs) - min(xs)
+print(lado * lado)
+'''
+dicas = [
+  "Você não precisa descobrir qual canto é qual. Para a área, basta o lado.",
+  "O lado é a distância entre o x mais à direita e o x mais à esquerda. Isso não depende da ordem dos pontos.",
+]
+testes = [
+  {entra = "2 5\n6 5\n2 1\n6 1", sai = "16"},
+  {entra = "-1000 1000\n1000 -1000\n1000 1000\n-1000 -1000", sai = "4000000"},
+  {entra = "0 0\n1 1\n0 1\n1 0", sai = "1"},
+  {entra = "-7 3\n-4 0\n-4 3\n-7 0", sai = "9"},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-1-c"
+conteudo = "Primeira DP"
+nivel = 2
+titulo = "Múltiplos Saltos em Distância"
+contest = 530454
+letra = "C"
+resolveram = 142
+enunciado = '''
+Uma pista tem casas numeradas de 1 até 2 elevado a N, menos 1. Cada uma tem algumas moedas. Você começa na casa 1. Da casa k, só dá para pular para a casa 2k ou para a 2k + 1, enquanto elas existirem.
+
+Pegando as moedas de todas as casas em que pisa, quantas dá para juntar, no máximo?
+
+**Entrada:** N, até 18. Na segunda linha, as moedas de cada casa, de 0 a 100.
+
+**Saída:** o maior número de moedas.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+moedas = [0] + list(map(int, input().split()))
+melhor = moedas[:]
+for k in range(len(moedas) - 1, 1, -1):       # de trás para a frente: k já está pronta
+    pai = k // 2                              # a única casa que pula para k
+    melhor[pai] = max(melhor[pai], moedas[pai] + melhor[k])
+print(melhor[1])
+'''
+dicas = [
+  "Desenhe as casas com 1 em cima, 2 e 3 embaixo dela, 4 a 7 embaixo destas. Cada caminho desce de andar em andar.",
+  "Ir sempre para a casa vizinha com mais moedas pode dar errado. O que vale é o melhor total a partir de cada casa.",
+  "melhor(k) = moedas(k) + o maior entre melhor(2k) e melhor(2k + 1). Calcule da última casa para a primeira.",
+]
+testes = [
+  {entra = "2\n1 7 3", sai = "8"},
+  {entra = "3\n4 9 1 1 1 30 2", sai = "35"},
+  {entra = "1\n8", sai = "8"},
+  {entra = "4\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0", sai = "0"},
+  {entra = "3\n1 2 3 4 5 6 7", sai = "11"},
+  {gera = 'entra = "17\n" + " ".join(str(i * 7919 % 101) for i in range(2**17 - 1))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-1-d"
+conteudo = "Mochila"
+nivel = 3
+titulo = "Herança"
+contest = 530454
+letra = "D"
+resolveram = 23
+enunciado = '''
+Uma família tem N pessoas, numeradas de 1 a N. A pessoa 1 é a mais antiga, e cada uma das outras tem um ancestral direto. A pessoa 1 vai escolher exatamente K herdeiros, que não podem ser ela mesma. A pessoa i, se escolhida, recebe x.
+
+Há uma regra: ninguém pode ser herdeiro junto com um ancestral seu, direto ou distante. Qual é o maior valor total?
+
+**Entrada:** N e K (N até 100 mil, K até 1000 e menor que N). Na segunda linha, o valor das pessoas 2 a N, até 1 bilhão. Na terceira, o ancestral direto das pessoas 2 a N. Aqui os testes vão até N = 400.
+
+**Saída:** o maior total, ou 0 se não houver jeito de escolher exatamente K.'''
+modo = "programa"
+solucao = '''
+n, k = map(int, input().split())
+valor = [0, 0] + list(map(int, input().split()))
+ancestral = [0, 0] + list(map(int, input().split()))
+filhos = [[] for _ in range(n + 1)]
+for i in range(2, n + 1):
+    filhos[ancestral[i]].append(i)
+
+# Uma ordem em que os descendentes de cada pessoa vêm logo depois dela
+ordem, pilha = [], [1]
+while pilha:
+    pessoa = pilha.pop()
+    ordem.append(pessoa)
+    pilha += filhos[pessoa]
+familia = [1] * (n + 1)  # quantas pessoas há dela para baixo, contando ela
+for pessoa in reversed(ordem[1:]):
+    familia[ancestral[pessoa]] += familia[pessoa]
+
+# melhor[i][j]: maior total com j herdeiros, olhando só da posição i em diante
+NADA = float("-inf")
+melhor = [[0] + [NADA] * k for _ in range(n + 1)]
+for i in range(n - 1, 0, -1):
+    pessoa = ordem[i]
+    depois, sem_a_familia = melhor[i + 1], melhor[i + familia[pessoa]]
+    for j in range(1, k + 1):
+        melhor[i][j] = max(depois[j], sem_a_familia[j - 1] + valor[pessoa])
+print(max(melhor[1][k], 0) if melhor[1][k] != NADA else 0)
+'''
+dicas = [
+  "Para cada pessoa há duas opções: escolher e perder todos os descendentes dela, ou não escolher e seguir olhando.",
+  "Ponha as pessoas em uma ordem em que os descendentes de cada uma venham logo depois dela. Assim, escolher alguém é pular um pedaço seguido da fila.",
+  "É uma mochila: melhor(i, j) é o maior total com j herdeiros da posição i em diante. Ou você pula só a pessoa i, ou a escolhe e pula a família inteira dela.",
+]
+testes = [
+  {entra = "5 2\n10 4 9 3\n1 1 2 2", sai = "14"},
+  {entra = "3 2\n5 6\n1 2", sai = "0"},
+  {entra = "4 0\n1 2 3\n1 1 1", sai = "0"},
+  {entra = "4 3\n1 2 3\n1 1 1", sai = "6"},
+  {entra = "6 2\n50 1 30 30 2\n1 1 2 2 3", sai = "60"},
+  {gera = 'entra = "400 60\n" + " ".join(str(i * 7919 % 1000) for i in range(399)) + "\n" + " ".join(str(i // 3 + 1) for i in range(399))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-1-e"
+conteudo = "Componentes"
+nivel = 3
+titulo = "Passos curtos"
+contest = 530454
+letra = "E"
+resolveram = 73
+enunciado = '''
+Há N lugares em um mapa, cada um em um ponto de coordenadas inteiras. Você só consegue ir direto de um lugar a outro se a distância em linha reta for no máximo D, mas pode passar por quantos lugares quiser no caminho.
+
+Vêm Q perguntas: dá para ir do lugar S ao lugar T?
+
+**Entrada:** N, Q e D na primeira linha (N e Q até 100 mil, D de 0 a 3). Depois, N linhas com x e y, de -1 bilhão a 1 bilhão, sem repetir ponto. Por fim, Q linhas com S e T, contando os lugares de 1 a N.
+
+**Saída:** Q linhas com `S` se der ou `N` se não der.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, q, d = dados[:3]
+lugar = {(dados[3 + 2 * i], dados[4 + 2 * i]): i + 1 for i in range(n)}
+passos = [(dx, dy) for dx in range(-d, d + 1) for dy in range(-d, d + 1) if 0 < dx * dx + dy * dy <= d * d]
+
+grupo = [0] * (n + 1)
+for inicio, numero in lugar.items():
+    if grupo[numero]:
+        continue
+    grupo[numero] = numero  # um grupo novo: anota todos os que dá para alcançar daqui
+    fila = [inicio]
+    for x, y in fila:
+        for dx, dy in passos:
+            vizinho = lugar.get((x + dx, y + dy))
+            if vizinho and not grupo[vizinho]:
+                grupo[vizinho] = numero
+                fila.append((x + dx, y + dy))
+
+saida = []
+for i in range(3 + 2 * n, 3 + 2 * n + 2 * q, 2):
+    saida.append("S" if grupo[dados[i]] == grupo[dados[i + 1]] else "N")
+print("\n".join(saida))
+'''
+dicas = [
+  "Comparar todos os pares de lugares dá até 5 bilhões de contas. Mas D é no máximo 3: quantos pontos inteiros ficam a até 3 de distância?",
+  "São só 28 em volta de cada lugar. Com um dicionário de posição para número, dá para ver quais deles existem.",
+  "Separe os lugares em grupos com uma busca. Cada pergunta vira comparar dois grupos.",
+]
+testes = [
+  {entra = "4 3 2\n0 0\n2 0\n2 2\n9 9\n1 3\n1 4\n4 4", sai = "S\nN\nS"},
+  {entra = "2 1 0\n5 5\n5 6\n1 2", sai = "N"},
+  {entra = "3 3 1\n0 0\n1 1\n0 1\n1 2\n1 3\n2 3", sai = "S\nS\nS"},
+  {entra = "3 2 3\n-1000000000 0\n-999999998 2\n1000000000 0\n1 2\n1 3", sai = "S\nN"},
+  {gera = 'entra = "15000 15000 3\n" + "".join(f"{i * 3 + i // 5000} {i // 5000 * 100}\n" for i in range(15000)) + "".join(f"{i + 1} {i * 7919 % 15000 + 1}\n" for i in range(15000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-1-f"
+conteudo = "Força bruta"
+nivel = 1
+titulo = "Pontuação"
+contest = 530454
+letra = "F"
+resolveram = 222
+enunciado = '''
+Quatro esportes valem pontos diferentes: programação vale 8, vôlei vale 4, futebol vale 2 e corrida vale 1. Um país vence cada esporte no máximo uma vez, e você só recebe a soma dos pontos.
+
+Em quantos esportes ele venceu?
+
+**Entrada:** a soma, de 1 a 15.
+
+**Saída:** o número de esportes.'''
+modo = "programa"
+solucao = '''
+soma = int(input())
+vitorias = 0
+for pontos in (8, 4, 2, 1):
+    if soma >= pontos:
+        soma -= pontos
+        vitorias += 1
+print(vitorias)
+'''
+dicas = [
+  "Com a soma 13, dá para saber se ele venceu programação? Sem ela, o máximo seria 4 + 2 + 1 = 7.",
+  "Vá do esporte que vale mais para o que vale menos. Se a soma ainda cobre os pontos dele, ele foi vencido: tire os pontos e conte um.",
+]
+testes = [
+  {entra = "13", sai = "3"},
+  {entra = "8", sai = "1"},
+  {entra = "6", sai = "2"},
+  {entra = "14", sai = "3"},
+  {entra = "3", sai = "2"},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-1-g"
+conteudo = "Strings"
+nivel = 1
+titulo = "Jogo de Basquete"
+contest = 530454
+letra = "G"
+resolveram = 218
+enunciado = '''
+O placar de um jogo chega em mensagens como `Time 1 +3`: o time 1 fez uma cesta de 3 pontos. Qual foi o placar final?
+
+**Entrada:** n, até 100. Depois, n mensagens, uma por linha. O time é 1 ou 2, e a cesta vale 1, 2 ou 3 pontos.
+
+**Saída:** os pontos dos dois times no formato `p1 x p2`, com um espaço de cada lado do x.'''
+modo = "programa"
+solucao = '''
+pontos = {"1": 0, "2": 0}
+for _ in range(int(input())):
+    _palavra, time, cesta = input().split()
+    pontos[time] += int(cesta)
+print(pontos["1"], "x", pontos["2"])
+'''
+dicas = [
+  "split() corta a mensagem em três partes: a palavra Time, o número do time e a cesta.",
+  "int(\"+3\") funciona e dá 3. Não precisa tirar o sinal.",
+]
+testes = [
+  {entra = "3\nTime 1 +3\nTime 2 +1\nTime 1 +2", sai = "5 x 1"},
+  {entra = "1\nTime 2 +2", sai = "0 x 2"},
+  {entra = "4\nTime 2 +3\nTime 2 +3\nTime 1 +1\nTime 2 +1", sai = "1 x 7"},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-a"
+conteudo = "Recursão"
+nivel = 2
+titulo = "Arrumando Bandeiras"
+contest = 530284
+letra = "A"
+resolveram = 38
+enunciado = '''
+Cada bandeira é uma palavra. A de tipo 1 é `a`. A de tipo N é a de tipo N - 1, depois a N-ésima letra do alfabeto e depois a de tipo N - 1 de novo. Então a de tipo 2 é `aba` e a de tipo 3 é `abacaba`.
+
+Qual é a palavra da bandeira de tipo N?
+
+**Entrada:** N, até 26.
+
+**Saída:** a palavra. Se ela passar de 100 mil letras, mostre só as 100 mil primeiras.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+bandeira = ""
+for i in range(n):
+    bandeira = bandeira + chr(97 + i) + bandeira
+    if len(bandeira) > 100000:  # o começo não muda mais
+        break
+print(bandeira[:100000])
+'''
+dicas = [
+  "Cada tipo dobra o tamanho e soma um. O tipo 26 teria 67 milhões de letras.",
+  "O começo da bandeira de tipo N é a bandeira inteira de tipo N - 1. O que isso diz sobre as 100 mil primeiras letras?",
+  "Quando a palavra passar de 100 mil letras, dá para parar: os tipos seguintes começam igual.",
+]
+testes = [
+  {entra = "4", sai = "abacabadabacaba"},
+  {entra = "1", sai = "a"},
+  {entra = "3", sai = "abacaba"},
+  {entra = "5", sai = "abacabadabacabaeabacabadabacaba"},
+  {gera = 'entra = "26"'},
+  {gera = 'entra = "17"'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-b"
+conteudo = "Busca binária"
+nivel = 3
+titulo = "Base Sob Ataque"
+contest = 530284
+letra = "B"
+resolveram = 9
+enunciado = '''
+Uma base tem N salas ligadas por N - 1 portas, e há um só caminho entre duas salas. Vão aparecer s robôs na sala i. Você pode reforçar até K portas, e nenhum robô passa por uma porta reforçada. Os robôs que conseguem se encontrar formam um grupo.
+
+Quais portas reforçar para o maior grupo ser o menor possível?
+
+**Entrada:** N e K (N até 50 mil, K menor que N). Na segunda linha, os robôs de cada sala, até 1 bilhão. Depois, N - 1 linhas com as duas salas de cada porta. Aqui os testes vão até N = 2000.
+
+**Saída:** o número M de portas, até K, e depois M linhas com as duas salas de cada porta reforçada. Se houver mais de um jeito, qualquer um é aceito.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, k = dados[0], dados[1]
+robos = [0] + dados[2:2 + n]
+vizinhas = [[] for _ in range(n + 1)]
+for i in range(2 + n, len(dados), 2):
+    vizinhas[dados[i]].append(dados[i + 1])
+    vizinhas[dados[i + 1]].append(dados[i])
+
+ordem, pai = [1], [0] * (n + 1)
+for sala in ordem:
+    for v in vizinhas[sala]:
+        if v != pai[sala]:
+            pai[v] = sala
+            ordem.append(v)
+
+
+def portas_para(limite):
+    """As portas que é preciso reforçar para nenhum grupo passar do limite."""
+    grupo = robos[:]                          # robôs que ainda sobem por esta sala
+    embaixo = [[] for _ in range(n + 1)]
+    portas = []
+    for sala in reversed(ordem):              # das pontas para a sala 1
+        total = grupo[sala] + sum(t for t, _ in embaixo[sala])
+        for t, filha in sorted(embaixo[sala], reverse=True):
+            if total <= limite:
+                break
+            total -= t                        # corta primeiro o ramo com mais robôs
+            portas.append((filha, sala))
+        embaixo[pai[sala]].append((total, sala))
+    return portas
+
+
+comeco, fim = max(robos), sum(robos)
+while comeco < fim:
+    meio = (comeco + fim) // 2
+    if len(portas_para(meio)) <= k:
+        fim = meio
+    else:
+        comeco = meio + 1
+resposta = portas_para(comeco)
+print(len(resposta))
+for a, b in resposta:
+    print(a, b)
+'''
+juiz = '''
+def aceita(entrada, saida, certa):
+    dados = list(map(int, entrada.split()))
+    n, k, robos = dados[0], dados[1], [0] + dados[2:2 + dados[0]]
+    portas = {frozenset(dados[i:i + 2]) for i in range(2 + n, len(dados), 2)}
+
+    def maior_grupo(texto):
+        numeros = list(map(int, texto.split()))
+        cortadas = {frozenset(numeros[i:i + 2]) for i in range(1, len(numeros), 2)}
+        if numeros[0] > k or len(numeros) != 1 + 2 * numeros[0] or not cortadas <= portas:
+            return None
+        vizinhas = {i: [] for i in range(1, n + 1)}
+        for porta in portas - cortadas:
+            a, b = porta
+            vizinhas[a].append(b)
+            vizinhas[b].append(a)
+        faltam, maior = set(vizinhas), 0
+        while faltam:
+            fila = [faltam.pop()]
+            for sala in fila:
+                novas = [v for v in vizinhas[sala] if v in faltam]
+                faltam.difference_update(novas)
+                fila += novas
+            maior = max(maior, sum(robos[s] for s in fila))
+        return maior
+
+    return maior_grupo(saida) == maior_grupo(certa)
+'''
+dicas = [
+  "Se você já soubesse o tamanho máximo permitido para um grupo, quantas portas precisaria reforçar? Quanto maior o limite, menos portas.",
+  "Isso pede busca binária no limite. Falta contar as portas para um limite fixo.",
+  "Comece pelas salas da ponta e vá subindo. Em cada sala, junte os robôs que vêm de baixo. Se passar do limite, corte primeiro o ramo que traz mais robôs.",
+]
+testes = [
+  {entra = "4 1\n3 1 1 3\n1 2\n2 3\n3 4", sai = "1\n3 2"},
+  {entra = "5 2\n1 9 1 9 1\n1 2\n1 3\n3 4\n3 5", sai = "2\n4 3\n2 1"},
+  {entra = "2 1\n0 0\n1 2", sai = "0"},
+  {entra = "3 1\n5 5 5\n1 2\n1 3", sai = "1\n3 1"},
+  {entra = "6 3\n4 4 4 4 4 4\n1 2\n1 3\n1 4\n1 5\n1 6", sai = "3\n6 1\n5 1\n4 1"},
+  {gera = 'entra = "2000 40\n" + " ".join(str(i * 7919 % 1000) for i in range(2000)) + "\n" + "".join(f"{i // 2} {i}\n" for i in range(2, 2001))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-c"
+conteudo = "Primos"
+nivel = 2
+titulo = "Ciclismo"
+contest = 530284
+letra = "C"
+resolveram = 34
+enunciado = '''
+Duas ciclistas pedalam em uma pista circular. A primeira acabou de fechar a última volta e andou A metros ao todo. A segunda está em algum ponto dessa mesma última volta e andou B metros.
+
+Você não sabe quantas voltas a prova tem. Qual é o menor tamanho possível de uma volta, em metros inteiros?
+
+**Entrada:** A e B na mesma linha, com B menor que A e A até 100 mil.
+
+**Saída:** o menor tamanho possível.'''
+modo = "programa"
+solucao = '''
+a, b = map(int, input().split())
+volta = a - b
+while a % volta != 0:
+    volta += 1
+print(volta)
+'''
+dicas = [
+  "A primeira completou um número inteiro de voltas. O que isso diz sobre A e o tamanho da volta?",
+  "A segunda já começou a última volta: falta para ela no máximo uma volta inteira. Então a volta mede pelo menos A - B.",
+  "Procure o menor divisor de A que seja maior ou igual a A - B. O próprio A sempre serve, então a procura termina.",
+]
+testes = [
+  {entra = "30 20", sai = "10"},
+  {entra = "12 11", sai = "1"},
+  {entra = "100000 0", sai = "100000"},
+  {entra = "99991 1", sai = "99991"},
+  {entra = "48 41", sai = "8"},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-d"
+conteudo = "Força bruta"
+nivel = 2
+titulo = "Definindo Funções"
+contest = 530284
+letra = "D"
+resolveram = 31
+enunciado = '''
+Um time tem 6 jogadoras e 6 funções. Você sabe quanto cada jogadora rende em cada função. Cada uma fica com uma função só, e nenhuma função se repete.
+
+Qual é o maior rendimento total do time?
+
+**Entrada:** 6 linhas com 6 números, de 0 a 1 bilhão. O número da linha i e coluna j é o rendimento da jogadora i na função j.
+
+**Saída:** o maior total.'''
+modo = "programa"
+solucao = '''
+from itertools import permutations
+
+rende = [list(map(int, input().split())) for _ in range(6)]
+print(max(sum(rende[i][f] for i, f in enumerate(funcoes)) for funcoes in permutations(range(6))))
+'''
+dicas = [
+  "Dar a cada jogadora a melhor função dela não funciona, porque duas podem querer a mesma.",
+  "Quantos jeitos há de distribuir 6 funções? 6 × 5 × 4 × 3 × 2 × 1 = 720. Dá para testar todos.",
+  "permutations(range(6)), do módulo itertools, dá todas as ordens.",
+]
+testes = [
+  {entra = "9 1 1 1 1 1\n9 8 1 1 1 1\n1 1 5 1 1 1\n1 1 1 5 1 1\n1 1 1 1 5 1\n1 1 1 1 1 5", sai = "37"},
+  {entra = "0 0 0 0 0 0\n0 0 0 0 0 0\n0 0 0 0 0 0\n0 0 0 0 0 0\n0 0 0 0 0 0\n0 0 0 0 0 0", sai = "0"},
+  {entra = "0 1 2 3 4 5\n1 9 7 5 3 1\n2 7 2 7 2 7\n3 5 7 9 1 3\n4 3 2 1 0 9\n5 1 7 3 9 5", sai = "41"},
+  {entra = "1000000000 1000000000 1000000000 1000000000 1000000000 1000000000\n1000000000 999999999 999999998 999999997 999999996 999999995\n1000000000 999999998 999999996 999999994 999999992 999999990\n1000000000 999999997 999999994 999999991 999999988 999999985\n1000000000 999999996 999999992 999999988 999999984 999999980\n1000000000 999999995 999999990 999999985 999999980 999999975", sai = "5999999980"},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-e"
+conteudo = "Módulo"
+nivel = 3
+titulo = "Entregando Medalhas"
+contest = 530284
+letra = "E"
+resolveram = 7
+enunciado = '''
+Há N áreas em roda, numeradas de 0 a N - 1, e uma lista de k tamanhos de passo x. Da área a, os caminhos levam para a + x e para a - x, para cada x da lista, sempre dando a volta em N. São 2k caminhos por área.
+
+Você sai da área 0 e atravessa M caminhos, cada vez escolhendo um dos 2k ao acaso, com a mesma chance. Qual é a probabilidade de terminar em uma das áreas y?
+
+A resposta é uma fração p/q. Mostre-a módulo 1000000007: o número que, multiplicado por q, deixa o mesmo resto que p.
+
+**Entrada:** N, M, k e l (N até 1000, M até 100 mil). Na segunda linha, os k passos, menores que N/2. Na terceira, as l áreas finais. Aqui os testes vão até N = 100.
+
+**Saída:** a probabilidade módulo 1000000007.'''
+modo = "programa"
+solucao = '''
+MOD = 1000000007
+n, m, k, l = map(int, input().split())
+passos = list(map(int, input().split()))
+finais = list(map(int, input().split()))
+
+
+def juntar(p, q):
+    """Chances depois de uma caminhada p seguida de uma caminhada q."""
+    r = [0] * n
+    for i, a in enumerate(p):
+        if a:
+            for j, b in enumerate(q):
+                r[(i + j) % n] += a * b
+    return [x % MOD for x in r]
+
+
+uma = [0] * n
+for x in passos:  # por enquanto conta caminhos; a divisão por 2k fica para o fim
+    uma[x] += 1
+    uma[-x % n] += 1
+
+total = [1] + [0] * (n - 1)
+vezes = m
+while vezes:  # potência rápida: dobra o tamanho da caminhada a cada volta
+    if vezes % 2:
+        total = juntar(total, uma)
+    uma = juntar(uma, uma)
+    vezes //= 2
+caminhos = sum(total[y] for y in finais)
+print(caminhos * pow(pow(2 * k, m, MOD), -1, MOD) % MOD)
+'''
+dicas = [
+  "Conte caminhos em vez de probabilidades: são (2k) elevado a M ao todo. No fim, divida, o que módulo um primo é multiplicar por pow(x, -1, MOD).",
+  "Se você sabe de quantos jeitos se anda i em uma caminhada e j em outra, juntar as duas soma os deslocamentos: i + j, dando a volta em N.",
+  "Com M de 100 mil, não ande passo por passo. Junte uma caminhada com ela mesma para dobrar o tamanho, como na potência rápida: são 17 voltas.",
+]
+testes = [
+  {entra = "5 1 1 1\n2\n2", sai = "500000004"},
+  {entra = "5 2 1 1\n2\n0", sai = "500000004"},
+  {entra = "4 3 1 2\n1\n1 3", sai = "1"},
+  {entra = "9 100 2 3\n1 4\n0 4 8", sai = "742744724"},
+  {entra = "3 100000 1 1\n1\n1", sai = "434976149"},
+  {gera = 'entra = "100 100000 6 5\n1 3 9 27 40 49\n0 20 40 60 80"'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-f"
+conteudo = "Heap"
+nivel = 3
+titulo = "Fluxo Máximo"
+contest = 530284
+letra = "F"
+resolveram = 18
+enunciado = '''
+N pontos são ligados por M canos de mão única, cada um com a sua capacidade. A água vai do ponto S ao ponto T por um caminho só, e passa por ele tanta água quanto deixa o cano mais fino do caminho.
+
+Quanta água dá para levar pelo melhor caminho?
+
+**Entrada:** N, M, S e T (N e M até 200 mil). Depois, M linhas com A, B e C: um cano de A para B com capacidade C, até 1 bilhão.
+
+**Saída:** a maior quantidade, ou -1 se não houver caminho.'''
+modo = "programa"
+solucao = '''
+import heapq
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, m, s, t = dados[:4]
+canos = [[] for _ in range(n + 1)]
+for i in range(4, 4 + 3 * m, 3):
+    canos[dados[i]].append((dados[i + 1], dados[i + 2]))
+
+melhor = [-1] * (n + 1)
+melhor[s] = float("inf")
+fila = [(-melhor[s], s)]  # com o sinal trocado, o menor do heap é o que leva mais água
+while fila:
+    agua, u = heapq.heappop(fila)
+    agua = -agua
+    if u == t:
+        break
+    if agua < melhor[u]:
+        continue
+    for v, capacidade in canos[u]:
+        passa = min(agua, capacidade)
+        if passa > melhor[v]:
+            melhor[v] = passa
+            heapq.heappush(fila, (-passa, v))
+print(melhor[t])
+'''
+dicas = [
+  "A água que chega a um ponto é o menor valor entre o que chegou ao ponto anterior e a capacidade do cano.",
+  "É como procurar o caminho mais curto, só que você quer o maior gargalo: visite sempre o ponto que recebe mais água entre os que ainda faltam.",
+  "Um heap entrega esse ponto. O heapq do Python devolve o menor, então guarde o valor com o sinal trocado.",
+]
+testes = [
+  {entra = "4 4 1 4\n1 2 5\n2 4 9\n1 3 7\n3 4 6", sai = "6"},
+  {entra = "2 1 2 1\n1 2 10", sai = "-1"},
+  {entra = "3 3 1 3\n1 3 1\n1 2 100\n2 3 50", sai = "50"},
+  {entra = "5 6 5 1\n5 4 8\n4 1 3\n5 3 4\n3 1 4\n3 4 9\n2 1 99", sai = "4"},
+  {gera = '''n = 15000
+entra = f"{n} {3 * n - 3} 1 {n}\n" + "".join(f"{i} {i + 1} {10**9 - i}\n{i} {i * 7919 % (n - 1) + 2} {i * 31 % 1000 + 1}\n{i + 1} {i} 7\n" for i in range(1, n) if i * 7919 % (n - 1) + 2 != i) + "1 2 1\n" * 3'''},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-g"
+conteudo = "Mochila"
+nivel = 3
+titulo = "Girl Power"
+contest = 530284
+letra = "G"
+resolveram = 13
+enunciado = '''
+Há N candidatas a um time, e a candidata i tem força g. A candidata 1 já está no time. As outras entram uma por vez, e uma candidata só aceita entrar se a soma das forças de quem já está no time for maior ou igual à força dela.
+
+As entradas param quando a soma chega a X ou mais, ou quando ninguém mais aceita entrar. Quantos times diferentes podem sair?
+
+**Entrada:** N e X, até 1500. Na segunda linha, a força de cada candidata, de 1 a X.
+
+**Saída:** o número de times, no resto da divisão por 1000000007. Dois times são diferentes se alguém está em um e não no outro.'''
+modo = "programa"
+solucao = '''
+MOD = 1000000007
+n, x = map(int, input().split())
+primeira, *outras = map(int, input().split())
+outras.sort()
+
+# Se nem com todo mundo que aceita a soma chega a X, só existe um time possível
+soma = primeira
+for g in outras:
+    if g > soma:
+        break
+    soma += g
+if primeira >= x or soma < x:
+    print(1)
+else:
+    jeitos = [0] * x  # jeitos[s]: times incompletos com soma s, só com quem já foi olhada
+    jeitos[primeira] = 1
+    times = 0
+    for g in outras:
+        # Ela entra por último e completa o time
+        times += sum(jeitos[max(g, x - g):])
+        # Ou entra, e o time continua incompleto
+        for s in range(x - g - 1, g - 1, -1):
+            jeitos[s + g] = (jeitos[s + g] + jeitos[s]) % MOD
+    print(times % MOD)
+'''
+dicas = [
+  "Um time é um conjunto, então a ordem não importa. Se um grupo consegue entrar, ele também consegue entrar da menos forte para a mais forte.",
+  "Olhe as candidatas em ordem de força. Para cada uma, ela pode ser a última: a soma antes dela é menor que X e, com ela, chega a X.",
+  "É uma mochila: jeitos[s] é o número de times ainda incompletos com soma s. A candidata de força g só entra em somas s maiores ou iguais a g.",
+]
+testes = [
+  {entra = "4 6\n3 1 2 5", sai = "2"},
+  {entra = "2 5\n1 3", sai = "1"},
+  {entra = "3 3\n3 1 2", sai = "1"},
+  {entra = "5 10\n4 4 4 4 1", sai = "6"},
+  {entra = "4 100\n1 1 2 90", sai = "1"},
+  {gera = 'entra = "250 1500\n" + " ".join(str(i % 40 + 5) for i in range(250))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-h"
+conteudo = "Heap"
+nivel = 3
+titulo = "Hiperlotação"
+contest = 530284
+letra = "H"
+resolveram = 18
+enunciado = '''
+Um banco tem K funcionários e recebe N clientes. Você sabe quando cada um chega e quanto tempo leva o atendimento dele. Um funcionário livre sempre chama o próximo da lista que já chegou, sem demora.
+
+Contando quem é atendido e quem espera, qual é o maior número de clientes dentro do banco ao mesmo tempo? Quem termina em um instante já não conta nesse instante.
+
+**Entrada:** N e K, até 100 mil. Depois, N linhas com a chegada e o tempo de atendimento, até 1 bilhão, em ordem de chegada.
+
+**Saída:** o maior número de clientes ao mesmo tempo.'''
+modo = "programa"
+solucao = '''
+import heapq
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, k = dados[0], dados[1]
+livre_em = [0] * k  # quando cada funcionário fica livre
+saidas = []         # quando sai cada cliente que está no banco
+maior = 0
+for i in range(2, 2 + 2 * n, 2):
+    chegada, demora = dados[i], dados[i + 1]
+    comeco = max(chegada, livre_em[0])
+    heapq.heapreplace(livre_em, comeco + demora)
+    heapq.heappush(saidas, comeco + demora)
+    while saidas[0] <= chegada:
+        heapq.heappop(saidas)
+    maior = max(maior, len(saidas))
+print(maior)
+'''
+dicas = [
+  "O número de clientes só aumenta quando alguém chega. Então basta contar nesses momentos.",
+  "Cada cliente é atendido pelo funcionário que fica livre primeiro. Um heap com o horário em que cada um fica livre entrega esse funcionário.",
+  "Um segundo heap guarda a hora de saída de quem está no banco. Quando alguém chega, tire antes todos os que já saíram.",
+]
+testes = [
+  {entra = "4 1\n1 5\n2 5\n3 1\n20 1", sai = "3"},
+  {entra = "3 3\n1 9\n1 9\n1 9", sai = "3"},
+  {entra = "3 1\n1 1\n2 1\n3 1", sai = "1"},
+  {entra = "6 2\n1 4\n1 1\n2 6\n3 1\n5 2\n5 2", sai = "4"},
+  {gera = 'entra = "40000 50\n" + "".join(f"{i // 3 + 1} {i * 7919 % 100 + 1}\n" for i in range(40000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2024-2-i"
+conteudo = "Dicionário"
+nivel = 2
+titulo = "Inquietação Musical"
+contest = 530284
+letra = "I"
+resolveram = 32
+enunciado = '''
+Uma música tem N versos. Algumas palavras têm nota, e a nota de um verso é a soma das notas das palavras dele. As palavras sem nota valem 0.
+
+Quanto dá a soma das notas de todos os versos, e qual é o verso de maior nota? Se houver empate, fique com o de número maior.
+
+**Entrada:** N, até 10 mil, e os N versos, um por linha, só com letras minúsculas e espaços. Depois, M, até 10 mil, e M linhas com uma palavra e a nota dela, até 1000.
+
+**Saída:** a soma de todas as notas e o número do verso, contando de 1.'''
+modo = "programa"
+solucao = '''
+versos = [input().split() for _ in range(int(input()))]
+nota = {}
+for _ in range(int(input())):
+    palavra, valor = input().split()
+    nota[palavra] = int(valor)
+
+total, maior, preferido = 0, -1, 0
+for numero, verso in enumerate(versos, 1):
+    soma = sum(nota.get(palavra, 0) for palavra in verso)
+    total += soma
+    if soma >= maior:  # o igual faz o empate ficar com o último
+        maior, preferido = soma, numero
+print(total, preferido)
+'''
+dicas = [
+  "As notas só chegam depois dos versos. Guarde os versos antes.",
+  "Um dicionário de palavra para nota responde na hora. nota.get(palavra, 0) dá 0 para quem não tem nota.",
+  "No empate vale o último verso. Troque o melhor também quando a nota for igual.",
+]
+testes = [
+  {entra = "3\no gato dorme\na lua sobe\no gato sonha\n3\ngato 5\nlua 4\nsobe 1", sai = "15 3"},
+  {entra = "2\nsem nota\nnenhuma aqui\n1\noutra 9", sai = "0 2"},
+  {entra = "1\numa so linha\n2\numa 3\nlinha 1000", sai = "1003 1"},
+  {gera = 'entra = "8000\n" + "\n".join(f"{chr(97 + i % 26)} {chr(97 + i * 7 % 26)}{chr(97 + i % 25)}" for i in range(8000)) + "\n26\n" + "\n".join(f"{chr(97 + i)} {i + 1}" for i in range(26))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-a"
+conteudo = "Laços"
+nivel = 2
+titulo = "Troca de Bicicletas"
+contest = 450037
+letra = "A"
+resolveram = 46
+enunciado = '''
+N amigos trocam de bicicleta todo dia, sempre do mesmo jeito: quem está com a bicicleta do amigo i entrega para o amigo p(i). Depois de alguns dias, cada bicicleta volta para o dono.
+
+Para cada bicicleta, em ordem, mostre por quem ela passa, começando pelo dono, até o dia antes de voltar.
+
+**Entrada:** T, até 100. Cada teste tem uma linha com N, até 100, e outra com p(1), p(2), … p(N), sem repetir nenhum.
+
+**Saída:** para cada teste, N linhas: a linha i mostra o caminho da bicicleta do amigo i.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    n = int(input())
+    p = [0] + list(map(int, input().split()))
+    for dono in range(1, n + 1):
+        caminho = [dono]
+        while p[caminho[-1]] != dono:
+            caminho.append(p[caminho[-1]])
+        print(*caminho)
+'''
+dicas = [
+  "A bicicleta que está com x amanhã está com p(x). Siga esse caminho até chegar de novo ao dono.",
+  "Guarde uma lista que começa com o dono. Enquanto o próximo não for o dono, ponha o próximo na lista.",
+]
+testes = [
+  {entra = "1\n4\n2 1 4 3", sai = "1 2\n2 1\n3 4\n4 3"},
+  {entra = "2\n1\n1\n3\n3 1 2", sai = "1\n1 3 2\n2 1 3\n3 2 1"},
+  {entra = "1\n5\n2 3 4 5 1", sai = "1 2 3 4 5\n2 3 4 5 1\n3 4 5 1 2\n4 5 1 2 3\n5 1 2 3 4"},
+  {entra = "1\n4\n1 3 4 2", sai = "1\n2 3 4\n3 4 2\n4 2 3"},
+  {gera = 'entra = "8\n" + "".join("100\n" + " ".join(str(i % 100 + 1) for i in range(1, 101)) + "\n" for _ in range(8))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-b"
+conteudo = "Gulosos"
+nivel = 2
+titulo = "Cruzamento"
+contest = 450037
+letra = "B"
+resolveram = 62
+enunciado = '''
+Há N plantas, e N é par. Você junta todas em pares, e cada par dá uma planta filha com a altura média das duas.
+
+Escolhendo bem os pares, qual é a menor altura possível para a maior das filhas?
+
+**Entrada:** N, até 200 mil. Na segunda linha, as alturas, números pares até 1 bilhão.
+
+**Saída:** a altura da maior filha, sem casas decimais.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+alturas = sorted(map(int, input().split()))
+print(max(alturas[i] + alturas[n - 1 - i] for i in range(n // 2)) // 2)
+'''
+dicas = [
+  "A planta mais alta vai formar par com alguém. Com quem ela faz menos estrago?",
+  "Com a mais baixa. Tire as duas e repita a pergunta com o que sobrou.",
+  "Ordene. O par da posição i, a partir do começo, é a posição i a partir do fim.",
+]
+testes = [
+  {entra = "4\n2 8 4 10", sai = "6"},
+  {entra = "2\n1000000000 2", sai = "500000001"},
+  {entra = "6\n6 6 6 6 6 6", sai = "6"},
+  {entra = "8\n2 2 2 2 100 100 4 4", sai = "51"},
+  {gera = 'entra = "100000\n" + " ".join(str(i * 7919 % 1000003 * 2 + 2) for i in range(100000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-c"
+conteudo = "Matemática"
+nivel = 2
+titulo = "Zigue-Zague"
+contest = 450037
+letra = "C"
+resolveram = 50
+enunciado = '''
+Uma rua reta fica entre duas paredes paralelas, a D metros uma da outra. Você começa encostada na primeira parede, no ponto (0, 0), e anda na diagonal, a 45 graus. Quando chega a uma parede, vira e segue na diagonal para a outra. O x é o quanto avançou na rua, e o y é a distância até a primeira parede.
+
+Em que ponto você está depois de andar M metros?
+
+**Entrada:** D e M na mesma linha, de 0 a 1 bilhão. Se D for 0, você anda reto, com y sempre 0.
+
+**Saída:** x e y. Diferença de até 0.000001 é aceita.'''
+modo = "programa"
+folga = 1e-6
+solucao = '''
+from math import sqrt
+
+d, m = map(int, input().split())
+x = m / sqrt(2)
+if d == 0:
+    y = 0
+else:
+    y = x % (2 * d)      # ir até a outra parede e voltar repete a cada 2 × D
+    if y > d:
+        y = 2 * d - y
+print(f"{x:.10f} {y:.10f}")
+'''
+dicas = [
+  "Na diagonal de 45 graus, cada metro andado avança a mesma coisa em x e em y. Quanto? Lembre de Pitágoras: x² + x² = 1.",
+  "O x nunca volta: é M dividido pela raiz de 2.",
+  "O y sobe de 0 até D, desce até 0 e repete a cada 2 × D. O resto da divisão de x por 2 × D diz em que parte do vaivém você está.",
+]
+testes = [
+  {entra = "3 6", sai = "4.2426406871 1.7573593129"},
+  {entra = "10 2", sai = "1.4142135624 1.4142135624"},
+  {entra = "0 7", sai = "4.9497474683 0.0000000000"},
+  {entra = "5 0", sai = "0.0000000000 0.0000000000"},
+  {entra = "1 1000000000", sai = "707106781.1865475178 0.8134524822"},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-d"
+conteudo = "Matemática"
+nivel = 1
+titulo = "Constante Mística do Universo"
+contest = 450037
+letra = "D"
+resolveram = 122
+enunciado = '''
+Em um universo inventado, dois objetos de massas M1 e M2, nas posições X1 e X2 de uma reta, se atraem com força F = G × M1 × M2 / d², em que d é a distância entre eles. Você mediu F e quer descobrir a constante G.
+
+**Entrada:** M1 e M2 na primeira linha, X1 e X2 na segunda e F na terceira. Todos têm duas casas decimais, e X1 é diferente de X2.
+
+**Saída:** o valor de G. Diferença de até 0.000001 é aceita.'''
+modo = "programa"
+folga = 1e-6
+solucao = '''
+m1, m2 = map(float, input().split())
+x1, x2 = map(float, input().split())
+f = float(input())
+print(f"{f * (x1 - x2) ** 2 / (m1 * m2):.10f}")
+'''
+dicas = [
+  "Isole G na fórmula: passe d² para um lado e as massas para o outro.",
+  "Os números têm casas decimais: leia com float(). O quadrado de uma diferença é sempre positivo, então a ordem de X1 e X2 não importa.",
+]
+testes = [
+  {entra = "2.00 4.00\n1.00 5.00\n3.00", sai = "6.0000000000"},
+  {entra = "1.00 1.00\n0.00 1.00\n-7.50", sai = "-7.5000000000"},
+  {entra = "0.50 0.25\n-2.00 2.00\n10.00", sai = "1280.0000000000"},
+  {entra = "1000.00 2000.00\n3.50 1.50\n123.45", sai = "0.0002469000"},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-e"
+conteudo = "Laços"
+nivel = 1
+titulo = "Código"
+contest = 450037
+letra = "E"
+resolveram = 119
+enunciado = '''
+Uma mensagem tem 7 bits, e um oitavo vai junto para conferir: ele é escolhido de modo que a quantidade de bits 1, entre os 8, seja par. Se um bit mudar no caminho, a conta não fecha.
+
+Você recebeu 8 bits. Dá para ter certeza de que algo mudou?
+
+**Entrada:** os 8 bits, separados por espaço.
+
+**Saída:** `S` se você tem certeza de que a mensagem foi alterada. Se não tem, `N?`.'''
+modo = "programa"
+solucao = '''
+bits = list(map(int, input().split()))
+print("S" if sum(bits) % 2 else "N?")
+'''
+dicas = [
+  "Some os 8 bits. O que a soma ser par ou ímpar quer dizer?",
+  "Soma ímpar é certeza de que algo mudou. Soma par não garante nada, porque dois bits podem ter mudado juntos. Por isso a interrogação.",
+]
+testes = [
+  {entra = "1 0 0 1 1 0 0 0", sai = "S"},
+  {entra = "0 0 0 0 0 0 0 0", sai = "N?"},
+  {entra = "1 1 1 1 1 1 1 1", sai = "N?"},
+  {entra = "0 0 0 0 0 0 0 1", sai = "S"},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-f"
+conteudo = "Dicionário"
+nivel = 3
+titulo = "Mensagem"
+contest = 450037
+letra = "F"
+resolveram = 12
+enunciado = '''
+Uma mensagem só tem letras de `a` até `h`. Quantos pedaços seguidos dela viram um palíndromo se você puder trocar as letras do pedaço de lugar?
+
+Pedaços em posições diferentes contam separado, mesmo que tenham as mesmas letras. Um pedaço de uma letra só já é palíndromo.
+
+**Entrada:** N, até 100 mil. Na segunda linha, a mensagem, com N letras.
+
+**Saída:** o número de pedaços.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+mensagem = input()
+vistos = [0] * 256     # quantos começos têm cada combinação de par e ímpar
+vistos[0] = 1
+agora, total = 0, 0
+for letra in mensagem:
+    agora ^= 1 << (ord(letra) - 97)          # troca par por ímpar, ou ímpar por par, nesta letra
+    total += vistos[agora]                   # nenhuma letra em quantidade ímpar
+    for i in range(8):
+        total += vistos[agora ^ (1 << i)]    # só a letra i em quantidade ímpar
+    vistos[agora] += 1
+print(total)
+'''
+dicas = [
+  "Quando dá para reordenar letras e formar um palíndromo? Cada letra precisa de um par, e só uma pode sobrar no meio.",
+  "Então só importa se cada letra aparece um número par ou ímpar de vezes. Com 8 letras, são 256 combinações: cabe em 8 bits de um número.",
+  "Anote a combinação de cada começo da mensagem. Um pedaço serve quando as combinações do começo e do fim dele são iguais ou diferem em uma letra só. Conte com uma tabela quantas vezes cada uma já apareceu.",
+]
+testes = [
+  {entra = "4\nabba", sai = "8"},
+  {entra = "1\nh", sai = "1"},
+  {entra = "3\nabc", sai = "3"},
+  {entra = "6\naabbcc", sai = "18"},
+  {entra = "7\nabcabca", sai = "13"},
+  {gera = 'entra = "60000\n" + "abcdefgh" * 7500'},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-g"
+conteudo = "Gulosos"
+nivel = 3
+titulo = "Museu de flores"
+contest = 450037
+letra = "G"
+resolveram = 20
+enunciado = '''
+Um museu tem N flores em fila, e você decide se cada uma é do tipo 0 ou do tipo 1. Virão M visitantes, e cada um vê só as flores de L a R. A satisfação dele é (quantas do tipo 0 ele vê) × (quantas do tipo 1 ele vê).
+
+Que fila deixa a soma das satisfações a maior possível?
+
+**Entrada:** N e M, até 1000. Depois, M linhas com L e R.
+
+**Saída:** N caracteres, 0 ou 1, sem espaço. Se houver mais de uma fila que serve, qualquer uma é aceita.'''
+modo = "programa"
+solucao = '''
+n, m = map(int, input().split())
+print(("01" * n)[:n])
+'''
+juiz = '''
+def aceita(entrada, saida, certa):
+    (n, m), *visitas = [list(map(int, linha.split())) for linha in entrada.strip().split("\n")]
+
+    def satisfacao(fila):
+        total = 0
+        for l, r in visitas:
+            uns = fila[l - 1:r].count("1")
+            total += uns * (r - l + 1 - uns)
+        return total
+
+    fila = saida.strip()
+    return len(fila) == n and set(fila) <= {"0", "1"} and satisfacao(fila) == satisfacao(certa.strip())
+'''
+dicas = [
+  "Para um visitante que vê t flores, qual é a melhor divisão entre os tipos? Se x são do tipo 0, a satisfação é x × (t - x).",
+  "O melhor é metade de cada, ou o mais perto disso. Existe uma fila que faz isso com qualquer pedaço, para todos os visitantes ao mesmo tempo?",
+  "Alternando 0 e 1, qualquer pedaço tem no máximo uma flor de diferença. Você nem precisa olhar para os visitantes.",
+]
+testes = [
+  {entra = "4 2\n1 4\n2 3", sai = "0101"},
+  {entra = "1 1\n1 1", sai = "0"},
+  {entra = "6 3\n1 6\n1 1\n3 5", sai = "010101"},
+  {entra = "3 1\n1 2", sai = "010"},
+  {gera = 'entra = "1000 1000\n" + "".join(f"{i % 500 + 1} {i * 37 % 500 + 501}\n" for i in range(1000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-h"
+conteudo = "Ordenação"
+nivel = 3
+titulo = "Coleção de moedas"
+contest = 450037
+letra = "H"
+resolveram = 3
+enunciado = '''
+Uma coleção tem N moedas em fila, e cada uma tem um número. Alguém bagunçou a fila. Você tem os números, em qualquer ordem, e se lembra das N - 1 somas de moedas vizinhas na ordem original.
+
+Qual era a fila original?
+
+**Entrada:** N, até 500 mil. Na segunda linha, os números bagunçados, até 1 bilhão. Na terceira, as somas, na ordem.
+
+**Saída:** os N números na ordem original. Se houver mais de uma resposta possível, qualquer uma é aceita.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+numeros = sorted(map(int, input().split()))
+somas = list(map(int, input().split()))
+
+
+def fila_com(primeira):
+    """Sabendo a primeira moeda, as somas dizem todas as outras."""
+    fila = [primeira]
+    for s in somas:
+        fila.append(s - fila[-1])
+    return fila
+
+
+# Com a primeira valendo x, as posições pares ficam x + algo, e as ímpares, algo - x
+base = fila_com(0)
+menor = numeros[0]
+for primeira in (menor - min(base[::2]), min(base[1::2]) - menor):  # quem é a menor moeda da coleção?
+    fila = fila_com(primeira)
+    if sorted(fila) == numeros:
+        print(*fila)
+        break
+'''
+juiz = '''
+def aceita(entrada, saida, certa):
+    n, numeros, somas = [list(map(int, linha.split())) for linha in entrada.strip().split("\n")]
+    fila = list(map(int, saida.split()))
+    return sorted(fila) == sorted(numeros) and [a + b for a, b in zip(fila, fila[1:])] == somas
+'''
+dicas = [
+  "Se você soubesse a primeira moeda, a primeira soma daria a segunda, a segunda soma daria a terceira e assim por diante.",
+  "Chame a primeira de x. As moedas das posições 1, 3, 5… ficam x mais uma conta, e as das posições 2, 4, 6… ficam uma conta menos x.",
+  "A menor moeda da coleção é a menor de um desses dois grupos. Então só há dois valores possíveis para x. Teste os dois e compare com os números dados.",
+]
+testes = [
+  {entra = "3\n2 7 4\n6 11", sai = "2 4 7"},
+  {entra = "2\n1 1\n2", sai = "1 1"},
+  {entra = "4\n5 1 5 3\n6 6 8", sai = "5 1 5 3"},
+  {entra = "6\n3 4 3 4 3 4\n7 7 7 7 7", sai = "3 4 3 4 3 4"},
+  {gera = '''n = 50001
+fila = [i * 7919 % 100003 + 1 for i in range(n)]
+entra = f"{n}\n" + " ".join(map(str, sorted(fila))) + "\n" + " ".join(str(a + b) for a, b in zip(fila, fila[1:]))'''},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-i"
+conteudo = "Heap"
+nivel = 3
+titulo = "Complicações logísticas"
+contest = 450037
+letra = "I"
+resolveram = 4
+enunciado = '''
+Uma rua reta tem casas em posições inteiras. As pessoas chegam e vão embora, uma por vez. Depois de cada mudança, uma loja vai ser posta no melhor ponto da rua: o que deixa a soma das distâncias até todas as pessoas a menor possível.
+
+Qual é essa soma depois de cada mudança?
+
+**Entrada:** Q, até 200 mil. Depois, Q linhas: `+ x` quer dizer que chegou alguém na posição x, e `- x`, que alguém saiu de lá. x vai até 1 bilhão, e pode haver várias pessoas na mesma posição.
+
+**Saída:** Q linhas com a menor soma, ou -1 quando não houver ninguém.'''
+modo = "programa"
+solucao = '''
+import heapq
+import sys
+
+entrada = sys.stdin.buffer.readline
+baixo, cima = [], []       # a metade de baixo (com o sinal trocado) e a metade de cima
+sairam = {}                # quem já saiu, mas ainda está em um dos heaps
+soma = {True: 0, False: 0}
+quantos = {True: 0, False: 0}
+
+
+def limpar(heap, sinal):
+    while heap and sairam.get(sinal * heap[0], 0):
+        sairam[sinal * heapq.heappop(heap)] -= 1
+
+
+def acertar():
+    """Deixa as duas metades do mesmo tamanho, ou a de baixo com uma pessoa a mais."""
+    limpar(baixo, -1)
+    limpar(cima, 1)
+    while quantos[True] > quantos[False] + 1:
+        x = -heapq.heappop(baixo)
+        heapq.heappush(cima, x)
+        mudar(x, True, -1)
+        mudar(x, False, 1)
+        limpar(baixo, -1)
+    while quantos[True] < quantos[False]:
+        x = heapq.heappop(cima)
+        heapq.heappush(baixo, -x)
+        mudar(x, False, -1)
+        mudar(x, True, 1)
+        limpar(cima, 1)
+
+
+def mudar(x, embaixo, quanto):
+    soma[embaixo] += quanto * x
+    quantos[embaixo] += quanto
+
+
+saida = []
+for _ in range(int(entrada())):
+    sinal, x = entrada().split()
+    x = int(x)
+    embaixo = bool(baixo) and x <= -baixo[0]
+    if sinal == b"+":
+        if embaixo or not quantos[True]:
+            heapq.heappush(baixo, -x)
+            mudar(x, True, 1)
+        else:
+            heapq.heappush(cima, x)
+            mudar(x, False, 1)
+    else:
+        sairam[x] = sairam.get(x, 0) + 1
+        mudar(x, embaixo, -1)
+    acertar()
+    if quantos[True] == 0:
+        saida.append(-1)
+    else:
+        meio = -baixo[0]
+        saida.append(meio * (quantos[True] - quantos[False]) - soma[True] + soma[False])
+print("\n".join(map(str, saida)))
+'''
+dicas = [
+  "O melhor ponto é a mediana: metade das pessoas fica de cada lado. Mover a loja um passo para fora dela aproxima menos gente do que afasta.",
+  "Guarde as pessoas em duas metades, cada uma em um heap: a de baixo entrega a maior, e a de cima entrega a menor. Com a soma de cada metade, a resposta sai em uma conta.",
+  "Tirar do meio de um heap é difícil. Só anote que a pessoa saiu e jogue fora quando ela aparecer no topo.",
+]
+testes = [
+  {entra = "5\n+ 2\n+ 10\n+ 4\n- 10\n- 2", sai = "0\n8\n8\n2\n0"},
+  {entra = "3\n+ 5\n- 5\n+ 7", sai = "0\n-1\n0"},
+  {entra = "6\n+ 3\n+ 3\n+ 3\n+ 9\n- 3\n- 3", sai = "0\n0\n0\n6\n6\n6"},
+  {entra = "7\n+ 1\n+ 100\n+ 50\n- 1\n+ 60\n- 100\n+ 1", sai = "0\n99\n99\n50\n50\n10\n59"},
+  {gera = 'entra = "40000\n" + "".join(f"+ {i * 7919 % 100003 + 1}\n+ {i * 31 % 1009 + 1}\n- {i * 7919 % 100003 + 1}\n+ {10**9 - i}\n" for i in range(10000))'},
+]
+
+[[exercicio]]
+codigo = "mfp-2023-1-j"
+conteudo = "Força bruta"
+nivel = 3
+titulo = "Chaves e cadeados"
+contest = 450037
+letra = "J"
+resolveram = 1
+enunciado = '''
+Um labirinto tem N salas ligadas por N - 1 túneis, com um só caminho entre duas salas, e cada túnel tem um tempo. Em K salas há um cadeado, e em outras K há uma chave. Você só entra na sala do cadeado i depois de passar pela sala da chave i.
+
+Qual é o menor tempo para ir da sala 1 à sala N?
+
+**Entrada:** N e K (N até 200 mil, K até 16). Na segunda linha, as salas dos cadeados. Na terceira, as das chaves, na mesma ordem. Depois, N - 1 linhas com u, v e t: um túnel de mão dupla entre u e v com tempo t. Não há chave nem cadeado nas salas 1 e N, nem os dois na mesma sala. Aqui os testes vão até K = 8.
+
+**Saída:** o menor tempo, ou -1 se não der para chegar.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, k = dados[0], dados[1]
+cadeado = {sala: i for i, sala in enumerate(dados[2:2 + k])}
+chaves = dados[2 + k:2 + 2 * k]
+tuneis = [[] for _ in range(n + 1)]
+for i in range(2 + 2 * k, len(dados), 3):
+    u, v, t = dados[i:i + 3]
+    tuneis[u].append((v, t))
+    tuneis[v].append((u, t))
+
+
+def partir(inicio):
+    """Para cada sala: o tempo a partir daqui e quais cadeados há no caminho (um bit para cada)."""
+    tempo, trancas = {inicio: 0}, {inicio: 0}
+    fila = [inicio]
+    for u in fila:
+        for v, t in tuneis[u]:
+            if v not in tempo:
+                tempo[v] = tempo[u] + t
+                trancas[v] = trancas[u] | (1 << cadeado[v] if v in cadeado else 0)
+                fila.append(v)
+    return [(tempo[s], trancas[s]) for s in chaves + [n]]
+
+
+de = [partir(c) for c in chaves]
+NUNCA = float("inf")
+# melhor[j][c]: menor tempo com as chaves do conjunto c no bolso, parada na chave c, a última que pegou
+melhor = [[NUNCA] * k for _ in range(1 << k)]
+resposta = NUNCA
+for c, (tempo, trancas) in enumerate(partir(1)):
+    if trancas == 0:
+        if c == k:
+            resposta = tempo
+        else:
+            melhor[1 << c][c] = tempo
+for tenho in range(1, 1 << k):
+    for aqui in range(k):
+        ja = melhor[tenho][aqui]
+        if ja == NUNCA:
+            continue
+        for c, (tempo, trancas) in enumerate(de[aqui]):
+            if trancas & ~tenho:
+                continue  # há um cadeado no caminho cuja chave ainda falta
+            if c == k:
+                resposta = min(resposta, ja + tempo)
+            elif not tenho >> c & 1:
+                novo = tenho | 1 << c
+                melhor[novo][c] = min(melhor[novo][c], ja + tempo)
+print(resposta if resposta != NUNCA else -1)
+'''
+dicas = [
+  "O que muda o que você pode fazer é o conjunto de chaves no bolso e a sala em que está. São poucos conjuntos: com 8 chaves, 256.",
+  "Entre duas paradas, o caminho é sempre o único que existe. Calcule antes, a partir de cada chave, o tempo até as outras e quais cadeados há no meio.",
+  "Guarde o menor tempo para cada par (conjunto de chaves, última chave que pegou). De cada um, tente ir para outra chave ou para a saída, se todos os cadeados do caminho já tiverem chave.",
+]
+testes = [
+  {entra = "5 1\n3\n4\n1 2 2\n2 3 1\n3 5 1\n2 4 5", sai = "14"},
+  {entra = "5 1\n2\n3\n1 2 4\n2 3 4\n2 4 1\n4 5 1", sai = "-1"},
+  {entra = "7 2\n3 5\n4 6\n1 2 1\n2 3 1\n3 6 2\n2 4 3\n3 5 1\n5 7 1", sai = "14"},
+  {entra = "4 1\n2\n3\n1 4 9\n1 2 1\n1 3 1", sai = "9"},
+  {gera = '''n, k = 1000, 8
+entra = f"{n} {k}\n" + " ".join(str(20 * i) for i in range(1, k + 1)) + "\n" + " ".join(str(20 * i - 10 + 500) for i in range(1, k + 1)) + "\n"
+entra += "".join(f"{i} {i + 1} {i % 9 + 1}\n" for i in range(1, 400)) + f"400 {n} 3\n" + "".join(f"{(i - 400) % 19 + 1 if (i - 400) % 20 else 1} {i} {i % 7 + 1}\n" for i in range(401, n))'''},
+]

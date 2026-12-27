@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import gato, titulo as titulo_grande %}
+{% block nome %}{{ 'Busca: ' ~ busca if busca else 'Biblioteca, ' ~ dono.nome }}{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="com-painel">
+  {% if busca %}{{ titulo_grande(achados|length, 'lugar' if achados|length == 1 else 'lugares') }}{% else %}{{ titulo_grande('Biblioteca', 'de ' ~ dono.apelido) }}{% endif %}
+
+  <div class="meio">
+    <form class="busca" role="search" action="{{ url_for('biblioteca.lista') }}">
+      <label class="so-leitor" for="busca">Procurar nas aulas</label>
+      <input id="busca" name="busca" type="search" value="{{ busca }}" placeholder="Procurar nas aulas" maxlength="60">
+      <button class="botao vazado menor">Procurar</button>
+    </form>
+
+    {% if busca %}
+    <ul class="linhas achados">
+      {% for a in achados %}
+      <li><a href="{{ url_for('trilhas.conteudo', numero=a.conteudo.id) }}{% if a.parte %}#{{ a.parte.id }}{% endif %}">
+        <b>{{ a.conteudo.titulo }}{% if a.parte %}: {{ a.parte.titulo|lower }}{% endif %}</b> <span>{{ a.conteudo.dono }}. {{ a.trecho }}</span></a></li>
+      {% else %}
+      <li class="nada">Nada com “{{ busca }}” nas {{ total }} aulas prontas. Tente uma palavra só, ou sem o plural.</li>
+      {% endfor %}
+    </ul>
+    <p class="menores"><a href="{{ url_for('biblioteca.lista') }}">Voltar para as matérias</a></p>
+    {% else %}
+    <nav class="abas" aria-label="Trilha ou matéria">
+      {% for d in donos %}<a href="{{ url_for('biblioteca.lista', de=d.chave) }}"{% if d.chave == dono.chave %} aria-current="page"{% endif %}>{{ d.apelido }} <span>{{ d.prontas }} de {{ d.total }}</span></a>{% endfor %}
+
+    </nav>
+    {% for g in grupos %}
+    <section class="grupo">
+      <h2>{{ g.nome }}</h2>
+      <ul class="linhas">
+        {% for c in g.conteudos %}
+        {% set aula, n, f = prontas[c.id], contagem.get(c.id), caiu.get(c.id) %}
+        <li class="linha sem-hora {{ 'feita' if c.lida_em else 'pronta' if aula else 'depois' }}">
+          <a href="{{ url_for('trilhas.conteudo', numero=c.id) }}">
+            <span class="vidrinho"></span>
+            <span class="o-que"><b>{{ c.titulo }}</b> <span>{{ aula.resumo if aula else [f.sinal ~ ' ' ~ f.chance if f, '%d questões'|format(n.total) if n]|select|join(', ') }}</span></span>
+            <span class="estado">{% if c.lida_em %}lida{% elif aula %}{{ aula.minutos }} min{% elif c.titulo in so_pratica %}prática{% else %}sem aula{% endif %}</span></a>
+          {% if aula %}<p class="subtopicos">{% for p in aula.partes if p.id not in ('fontes', 'resumo', 'reconhecer', 'exemplos') %}<a href="{{ url_for('trilhas.conteudo', numero=c.id) }}#{{ p.id }}">{{ p.titulo }}</a> {% endfor %}</p>{% endif %}
+
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    {% endif %}
+  </div>
+
+  <aside class="painel">
+    {{ gato('pausa' if vez else 'ciclo') }}
+    {% if vez %}
+    <h2>{{ vez.conteudo.titulo }}, uns {{ vez.aula.minutos }} min</h2>
+    <p>{{ vez.dono }}, {{ vez.motivo }}.</p>
+    <div class="opcoes">
+      <a href="{{ url_for('trilhas.conteudo', numero=vez.conteudo.id) }}"><b>Ler esta aula</b> <span>é a que vale mais agora</span></a>
+      <a href="{{ url_for('exercicios.lista', de=dono.chave) }}"><b>Exercícios</b> <span>de {{ dono.apelido }}</span></a>
+    </div>
+    {% else %}
+    <h2>{{ 'Você leu todas as prontas.' if dono.prontas else 'Ainda sem aulas aqui.' }}</h2>
+    <p>{{ 'Agora valem os exercícios.' if dono.prontas else 'Os assuntos estão na lista. As aulas entram aos poucos.' }}</p>
+    <div class="opcoes"><a href="{{ url_for('exercicios.lista', de=dono.chave) }}"><b>Exercícios</b> <span>de {{ dono.apelido }}</span></a></div>
+    {% endif %}
+  </aside>
+
+  <footer class="parapeito">
+    <p>{{ total }} {{ 'aula pronta' if total == 1 else 'aulas prontas' }} no site. Vidro rosa é aula lida; lavanda, pronta para ler; escuro, ainda não escrita.</p>
+  </footer>
+</main>
+{% endblock %}

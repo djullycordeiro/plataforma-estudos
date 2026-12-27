@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo %}
+{% from "partes/questoes.html" import enunciado, gabarito, tabela %}
+{% block nome %}{{ q.titulo }}{% endblock %}
+{% block corpo %}
+{% set certo = resultado and resultado.certo %}
+
+{# Um toque para dizer o que houve. O tipo escolhido fica aceso, e dá para trocar. #}
+{% macro que_erro() %}
+<form method="post" action="{{ url_for('exercicios.tipo_do_erro', numero=q.id) }}" class="tipos">
+  {{ codigo() }}
+  {% for valor, nome in tipos.items() %}<button class="botao vazado menor" name="tipo" value="{{ valor }}"{% if rever and rever.tipo == valor %} aria-pressed="true"{% endif %}>{{ nome }}</button>{% endfor %}
+
+</form>
+{% endmacro %}
+
+{# O botão que leva o código. codeforces.js copia e abre; sem JavaScript, é um link comum. #}
+{% macro levar(classe='') %}
+<a class="botao levar {{ classe }}" href="{{ q.enviar }}" target="_blank" rel="noopener noreferrer"
+  data-fim="{{ fim_do_codigo }}" data-questao="{{ q.id }}"{% if q.fonte == 'codeforces' and usuario %} data-perguntar="{{ url_for('exercicios.codeforces') }}"{% endif %}>{{ 'Copiar e abrir' if roda else 'Abrir' }} no {{ juiz }}</a>
+{% endmacro %}
+
+{% macro anotacao() %}
+<form method="post" action="{{ url_for('exercicios.anotar', numero=q.id) }}" class="mini">
+  {{ codigo() }}
+  <label for="anotacao">Na última tentativa</label>
+  <textarea id="anotacao" name="erro" rows="2" maxlength="500">{{ tentativas[0].erro }}</textarea>
+  <button class="botao vazado menor">Guardar</button>
+</form>
+{% endmacro %}
+<main id="conteudo" class="ficha{% if ficha %} de-codigo{% endif %}">
+  <div class="principal">
+    <h1 class="nome">{{ q.titulo }}</h1>
+    <p class="quando">
+      {{- [q.dono, q.de, niveis.get(q.nivel)]|select|join(', ') }}
+      {%- if q.estado == 'certa' %}, <span class="luz">certa</span>{% elif q.estado == 'refazer' %}, <span class="pede">para refazer</span>{% elif teste %}, começada{% endif -%}
+    </p>
+    {% if igual %}<p class="dica">É a mesma questão de <a href="{{ url_for('exercicios.ver', numero=igual.id) }}">{{ igual.de }}</a>.</p>{% endif %}
+
+    {% if fonte %}<p class="dica">Este é um resumo, com outras palavras. <a href="{{ q.link }}" target="_blank" rel="noopener noreferrer">Ver o original no {{ juiz }}</a></p>{% endif %}
+
+    {{ enunciado(q, imagens) }}
+
+    {% if roda %}
+    {% if exemplo %}
+    <dl class="caso">
+      <div><dt>{{ 'Exemplo de entrada' if ficha.modo == 'programa' else 'Exemplo de chamada' }}</dt><dd><pre>{{ exemplo.entrada }}</pre></dd></div>
+      <div><dt>{% if ficha.juiz %}Uma resposta certa{% else %}{{ 'O que deve aparecer' if ficha.modo == 'programa' else 'O que deve devolver' }}{% endif %}</dt><dd><pre>{{ exemplo.esperado }}</pre></dd></div>
+    </dl>
+    {% endif %}
+    <form method="post" action="#resultado" class="responder">
+      {{ codigo() }}
+      <label for="editor">Sua resposta em {{ 'SQL' if q.tipo == 'sql' else 'Python' }}</label>
+      <textarea id="editor" class="editor" name="resposta" rows="{{ [codigo_escrito.count('\n') + 3, 9]|max }}" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="como-usar">{{ '\n' if codigo_escrito.startswith('\n') }}{{ codigo_escrito }}</textarea>
+      <div class="acoes">
+        <button class="botao">Rodar</button>
+        <a href="{{ url_for('exercicios.ver', numero=q.id, limpo=1) }}">Recomeçar</a>
+        <span class="dica" id="como-usar">Ctrl + Enter também roda. Para sair do quadro com Tab, aperte Esc antes.</span>
+      </div>
+    </form>
+
+    {% if resultado %}
+    <section class="saida{% if certo %} certa{% endif %}" id="resultado" role="status">
+      <h2>{{ 'Certo.' if certo else 'Ainda não.' }}</h2>
+      {% if resultado.frase %}<p>{{ resultado.frase }}</p>{% endif %}
+
+      {% if resultado.original %}<p class="dica">Mensagem original: <code>{{ resultado.original }}</code></p>{% endif %}
+
+      {% if resultado.caso %}
+      <dl class="caso">
+        <div><dt>{{ 'Entrada' if ficha.modo == 'programa' else 'Chamada' }}</dt><dd><pre>{{ resultado.caso.entrada }}</pre></dd></div>
+        <div><dt>{{ 'Uma resposta certa' if ficha.juiz else 'Esperado' }}</dt><dd><pre>{{ resultado.caso.esperado }}</pre></dd></div>
+        {% if resultado.caso.saiu is defined %}<div><dt>O seu</dt><dd><pre>{{ resultado.caso.saiu or '(nada)' }}</pre></dd></div>{% endif %}
+
+        {% if resultado.caso.impresso %}<div><dt>Seus prints</dt><dd><pre>{{ resultado.caso.impresso }}</pre></dd></div>{% endif %}
+
+      </dl>
+      {% endif %}
+      {% if resultado.colunas %}
+      <h3>{{ 'Como ficou' if ficha.mostra else 'O que saiu' }}: {{ resultado.total }} {{ 'linha' if resultado.total == 1 else 'linhas' }}{% if resultado.total > resultado.linhas|length %}, aqui as {{ resultado.linhas|length }} primeiras{% endif %}</h3>
+      {{ tabela(resultado.colunas, resultado.linhas) }}
+      {% endif %}
+      {% if certo %}
+      <div class="acoes">
+        {% if fonte %}{{ levar() }}{% endif %}
+
+        {% if proxima %}<a class="botao{% if fonte %} vazado{% endif %}" href="{{ url_for('exercicios.ver', numero=proxima.id) }}">Próximo: {{ proxima.titulo }}</a>
+        {% elif conteudos %}<a class="botao" href="{{ url_for('trilhas.conteudo', numero=conteudos[0][0].id) }}">Era o último de {{ conteudos[0][0].titulo }}</a>{% endif %}
+
+      </div>
+      {% if fonte %}<p class="dica recado" role="status"></p>{% endif %}
+
+      {% elif teste %}
+      <h3>Quer parar por aqui? Diga o que faltou</h3>
+      <p class="dica">Testar não conta como erro. Se você disser, conta, e a questão volta em {{ volta.errou }} dias.</p>
+      {{ que_erro() }}
+      {% endif %}
+    </section>
+    {% endif %}
+    {% else %}
+
+    <details class="dobra"><summary>Ver a resposta</summary>
+      {% if ficha %}<pre class="solucao"><code>{{ ficha.solucao }}</code></pre>{% else %}{{ gabarito(q, imagens) }}{% endif %}
+    </details>
+    {% endif %}
+
+    {% if fonte %}
+    <section id="enviar">
+      <h2>Enviar ao {{ juiz }}</h2>
+      <p>Aqui os testes foram feitos para este site, e lá estão os oficiais.
+        {%- if roda %} O botão copia o seu código e abre a página de envio. Lá, {% if q.fonte == 'leetcode' %}escolha Python3, apague o que estiver no editor, cole com Ctrl + V e aperte Submit.{% else %}confira se a linguagem é Python 3, cole com Ctrl + V e envie.{% endif %}{% endif %}</p>
+      <p class="acoes">{{ levar('vazado') }} <span class="dica recado" role="status"></span></p>
+      <form method="post" action="{{ url_for('exercicios.la', numero=q.id) }}" class="acoes">
+        {{ codigo() }}
+        <span>{% if q.aceita %}Já passou lá. Enviou de novo?{% elif q.fonte == 'codeforces' and usuario %}O resultado aparece aqui sozinho. Se demorar, marque:{% else %}Depois, marque aqui:{% endif %}</span>
+        <button class="botao vazado menor" name="passou" value="1">Passou lá</button>
+        <button class="botao vazado menor" name="passou" value="0">Não passou</button>
+      </form>
+    </section>
+    {% endif %}
+
+    {% if rever and not resultado %}
+    <section class="saida" id="erro">
+      <h2>O que aconteceu?</h2>
+      {{ que_erro() }}
+      {% if rever.tipo %}
+      <p>{{ rever.frase }}{% for c in rever.material %} <a href="{{ url_for('trilhas.conteudo', numero=c.id) }}#material">Material de {{ c.titulo }}</a>{% endfor %}</p>
+      {% for c in rever.aulas %}<p><a href="{{ url_for('trilhas.conteudo', numero=c.id) }}{{ '#' ~ rever.parte[1] if rever.parte[1] }}">{{ rever.parte[0] }} de {{ c.titulo }}</a></p>{% endfor %}
+      {% endif %}
+      <p class="dica">{% if rever.volta > hoje %}Ela volta {{ datas.distancia(rever.volta, hoje) }}, {{ datas.no_dia(rever.volta) }}. Dá para refazer antes.{% else %}Já é o dia de refazer.{% endif %}</p>
+      <details class="dobra"{% if tentativas[0].erro %} open{% endif %}><summary>Anotar com as suas palavras</summary>{{ anotacao() }}</details>
+    </section>
+    {% endif %}
+
+    {% if not roda %}
+    <section>
+      <h2>{{ 'Refez? Como foi?' if tentativas else 'Como foi?' }}</h2>
+      <form method="post" action="{{ url_for('exercicios.resultado', numero=q.id) }}">
+        {{ codigo() }}
+        <div class="formulario curto">
+          <div class="campo"><label for="minutos">Minutos</label><input id="minutos" name="minutos" type="number" min="0" max="960" inputmode="numeric"></div>
+        </div>
+        <div class="acoes">
+          {% for valor, nome in resultados.items() %}<button class="botao{% if not loop.first %} vazado{% endif %}" name="resultado" value="{{ valor }}">{{ nome }}</button>{% endfor %}
+
+        </div>
+      </form>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="dados">
+    {% if tabelas and roda %}
+    <section class="tabelas">
+      <h2>Tabelas do treino</h2>
+      {% for nome, colunas, linhas in tabelas %}
+      <details><summary>{{ nome }} <span>{{ colunas|join(', ') }}</span></summary>{{ tabela(colunas, linhas) }}</details>
+      {% endfor %}
+      <p class="dica">cliente_id guarda o id de clientes, e assim por diante. chefe_id guarda o id de outro funcionário.</p>
+    </section>
+    {% endif %}
+
+    {% if q.dicas or ficha %}
+    <section class="dicas">
+      <h2>Se travar</h2>
+      {% for d in q.dicas.split('\n') if d %}
+      <details><summary>Dica {{ loop.index }}</summary>{{ d|formatar }}</details>
+      {% endfor %}
+      {% if ficha and roda %}<details><summary>Ver a solução</summary><pre class="solucao"><code>{{ ficha.solucao }}</code></pre></details>{% endif %}
+
+    </section>
+    {% endif %}
+
+    {% if not q.conferida %}
+    <section>
+      <h2>A conferir</h2>
+      <p class="dica">Esta questão veio de uma prova antiga e ainda não foi comparada com o original.</p>
+      <form method="post" action="{{ url_for('exercicios.conferir', numero=q.id) }}" class="acoes">{{ codigo() }}<button class="botao vazado menor">Está certa</button> <a href="{{ url_for('exercicios.editar', numero=q.id) }}">Corrigir</a></form>
+    </section>
+    {% endif %}
+
+    <section>
+      <h2>Sobre</h2>
+      <dl>
+        {% for c, f in conteudos %}
+        <div><dt>{{ 'Aula' if c.aula else 'Assunto' }}</dt><dd><a href="{{ url_for('trilhas.conteudo', numero=c.id) }}">{{ c.titulo }}</a>{% if f %}<span>{{ f.sinal }} caiu em {{ f.caiu }} de {{ f.provas }} provas</span>{% endif %}</dd></div>
+        {% endfor %}
+        {% if q.prova_id %}<div><dt>Prova</dt><dd><a href="{{ url_for('exercicios.prova', numero=q.prova_id) }}">{{ q.prova }}</a></dd></div>{% endif %}
+
+        {% if q.resolveram %}<div><dt>Quem resolveu na prova</dt><dd>{{ q.resolveram }} {{ 'pessoa' if q.resolveram == 1 else 'pessoas' }}</dd></div>{% endif %}
+
+        {% if q.nota %}<div><dt>Dificuldade no Codeforces</dt><dd>nota {{ q.nota }}<span>a mais fácil é 800</span></dd></div>{% endif %}
+
+        {% if proxima and not certo %}<div><dt>Depois desta</dt><dd><a href="{{ url_for('exercicios.ver', numero=proxima.id) }}">{{ proxima.titulo }}</a></dd></div>{% endif %}
+
+      </dl>
+      {% if q.tipo == 'papel' %}<p class="menores"><a href="{{ url_for('exercicios.editar', numero=q.id) }}">Editar</a> <a href="{{ url_for('exercicios.remover', numero=q.id) }}">Remover</a></p>{% endif %}
+
+      {% if fonte %}<form method="post" action="{{ url_for('exercicios.tirar', numero=q.id) }}">{{ codigo() }}<button class="texto">Tirar da lista</button></form>{% endif %}
+
+    </section>
+
+    {% if tentativas %}
+    <section>
+      <h2>Suas tentativas</h2>
+      <ul class="itens">
+        {% for t in tentativas[:6] %}
+        <li>{{ datas.curta(datas.ler_dia(t.quando[:10])) }}, {{ resultados[t.resultado]|lower }}{% if t.onde %} no {{ juizes[t.onde] }}{% endif %}{% if t.minutos is not none %}, {{ t.minutos }} min{% endif %}{% if t.veredito or t.recusados > 1 %}<span class="dica">{{ [t.veredito, '%d envios recusados nesse dia'|format(t.recusados) if t.recusados > 1]|select|join(', ') }}</span>{% endif %}{% if t.tipo_erro %}<span class="dica">{{ tipos[t.tipo_erro] }}</span>{% endif %}{% if t.erro %}<span class="dica">{{ t.erro }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% if not rever or resultado %}<details class="dobra"><summary>Fazer uma anotação</summary>{{ anotacao() }}</details>{% endif %}
+
+    </section>
+    {% endif %}
+  </aside>
+</main>
+{% if roda %}<script src="{{ url_for('static', filename='editor.js') }}" defer></script>{% endif %}
+
+{% if fonte %}<script src="{{ url_for('static', filename='copiar.js') }}" defer></script>
+<script src="{{ url_for('static', filename='codeforces.js') }}" defer></script>{% endif %}
+{% endblock %}

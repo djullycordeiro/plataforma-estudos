@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import gato, titulo as titulo_grande %}
+{% from "partes/assuntos.html" import trocar_sessao %}
+{% from "partes/questoes.html" import linha_questao %}
+{% block nome %}Seus erros{% endblock %}
+{% block corpo %}
+{% macro questoes_em(n) %}{{ n }} {{ 'questão' if n == 1 else 'questões' }}{% endmacro %}
+<main id="conteudo">
+<div class="com-painel">
+  {% if piores %}{{ titulo_grande('Rever', piores[0].titulo, 'pede') }}
+  {% elif para_hoje %}{{ titulo_grande('Refazer', questoes_em(para_hoje|length), 'pede') }}
+  {% elif geral.erros %}{{ titulo_grande('Tudo', 'em dia') }}
+  {% else %}{{ titulo_grande('Nenhum', 'erro' if geral.respostas else 'erro ainda') }}{% endif %}
+
+  <div class="meio">
+    {% if not geral.respostas %}
+    <p>Quando você errar um exercício, dá para dizer com um toque o que aconteceu. Aqui aparecem os assuntos em que você mais erra, o tipo de erro que se repete e o que refazer.</p>
+    {% endif %}
+
+    {% if piores %}
+    <section class="grupo">
+      <h2>Onde você mais erra</h2>
+      <ul class="materias">
+        {% for c in piores %}
+        <li><a class="materia" href="{{ url_for('trilhas.conteudo', numero=c.id) }}">
+          <span class="o-que"><b>{{ c.titulo }}</b> <span>{{ c.dono }}{% if c.tipo %}, {{ (TIPOS_EM_CODIGO if c.trilha_id else TIPOS_DE_ERRO)[c.tipo]|lower }}{% endif %}</span></span>
+          <span class="contato" aria-hidden="true">{% for r in c.ultimas|reverse %}<i class="{{ {'acertou': 'aceso', 'parte': 'meio-aceso', 'errou': 'errado'}[r] }}"></i>{% endfor %}</span>
+          <span class="tempo"><b>{{ c.certas_nas_ultimas }} de {{ c.ultimas|length }}</b> <span>{{ 'certa' if c.ultimas|length == 1 else 'certas' }}{% if c.minutos %}, {{ c.minutos }} min{% endif %}</span></span>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if resolver %}
+    <section class="grupo">
+      <h2>O que resolver agora</h2>
+      <ul class="linhas">{% for q in resolver %}{{ linha_questao(q, com_dono=true) }}{% endfor %}</ul>
+      <p class="dica">Primeiro as que voltam hoje. Depois, questões novas dos assuntos em que você mais erra.</p>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="painel">
+    {{ gato('pausa' if trocas or resolver else 'ciclo') }}
+    {% if trocas %}
+    {{ trocar_sessao(trocas) }}
+    {% elif resolver %}
+    <h2>{{ resolver[0].titulo }}</h2>
+    <p>{{ resolver[0].dono }}.
+      {%- if para_hoje|length > mostrar %} Comece por estas {{ mostrar }}. As outras {{ para_hoje|length - mostrar }} podem esperar.
+      {%- elif para_hoje %} {{ para_hoje|length }} {{ 'volta' if para_hoje|length == 1 else 'voltam' }} hoje.
+      {%- elif piores and piores[0].tipo %} {{ fazer[piores[0].tipo] }}{% endif %}</p>
+    <div class="opcoes">
+      <a href="{{ url_for('exercicios.ver', numero=resolver[0].id) }}"><b>{{ 'Refazer agora' if para_hoje else 'Resolver agora' }}</b> <span>{{ 'sem olhar a resolução antes' if para_hoje else 'uma questão nova do assunto' }}</span></a>
+      {% if piores and piores[0].aula %}
+      {% set nome, ancora = parte[piores[0].tipo or 'conteudo'] %}
+      <a href="{{ url_for('trilhas.conteudo', numero=piores[0].id) }}{{ '#' ~ ancora if ancora }}"><b>Reler {{ piores[0].titulo }}</b> <span>{{ nome|lower }}</span></a>
+      {% endif %}
+      <a href="{{ url_for('montar.ver') }}"><b>Montar a semana</b> <span>a ordem já conta com os seus erros</span></a>
+    </div>
+    {% else %}
+    <h2>{{ 'Nada para refazer.' if geral.respostas else 'Comece por um exercício.' }}</h2>
+    <p>{{ 'Nenhuma questão volta hoje.' if geral.respostas else 'Com as respostas, esta tela mostra por onde ir.' }}</p>
+    <div class="opcoes"><a href="{{ url_for('exercicios.lista') }}"><b>Exercícios</b> <span>por assunto</span></a></div>
+    {% endif %}
+  </aside>
+
+  <footer class="parapeito">
+    {% if piores %}<p>Cada vidro é uma resposta: rosa-claro é certa, metade é em parte e rosa forte é errada.</p>{% endif %}
+
+    <a href="#como">Como a conta é feita</a>
+  </footer>
+</div>
+
+{% if geral.respostas %}
+<div class="sobre em-duas">
+  {% if geral.tipos %}
+  <section class="grupo">
+    <h2>O que acontece quando você erra<span>, últimas {{ semanas }} semanas</span></h2>
+    <ul class="repetem">
+      {% for tipo, vezes in geral.tipos %}
+      <li><b>{{ TIPOS_DE_ERRO[tipo] }}{{ ' ou um detalhe' if tipo == 'conta' }}, {{ vezes }} {{ 'vez' if vezes == 1 else 'vezes' }}{% if tipo == geral.repete %} <span class="pede">o que mais se repete</span>{% endif %}</b> <span>{{ fazer[tipo] }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if depois %}
+  <section class="grupo">
+    <h2>O que volta depois<span>, {{ questoes_em(depois|length) }}</span></h2>
+    <ul class="linhas">{% for q in depois[:mostrar] %}{{ linha_questao(q, com_dono=true) }}{% endfor %}</ul>
+    <p class="dica">Dá para refazer antes.</p>
+  </section>
+  {% endif %}
+
+  {% if mudancas %}
+  <section class="grupo">
+    <h2>O que mudou na ordem de estudo</h2>
+    <ul class="itens">
+      {% for m in mudancas %}
+      <li><a href="{{ url_for('trilhas.conteudo', numero=m.id) }}">{{ m.titulo }}</a> {{ 'subiu' if m.para < m.de else 'desceu' }} do {{ m.de }}º para o {{ m.para }}º lugar em {{ m.origem.nome }}. <span class="dica">{% if m.sinal %}{{ m.motivo }}{% else %}Você acertou {{ placar(m.conta) }}{% endif %}.</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="grupo">
+    <h2>Como você vem indo</h2>
+    <ul class="materias">
+      {% for s in geral.semanas|reverse %}
+      <li><div class="materia">
+        <span class="o-que"><b>{{ datas.semana_de(s.segunda)|join(' ') }}</b></span>
+        <span class="contato" aria-hidden="true">{% for i in range(10) %}<i{% if i < (s.certas * 10 / s.total)|round %} class="aceso"{% endif %}></i>{% endfor %}</span>
+        <span class="tempo"><b>{{ s.certas }} de {{ s.total }}</b> <span>{{ 'certa' if s.total == 1 else 'certas' }}</span></span>
+      </div></li>
+      {% endfor %}
+    </ul>
+    <p class="dica">Questões novas: {{ geral.novas.certas }} de {{ geral.novas.total }} certas.
+      {%- if geral.refeitas.total %} Refeitas: {{ geral.refeitas.certas }} de {{ geral.refeitas.total }}.{% endif %}
+      {%- if geral.minutos %} Tempo médio: {{ geral.minutos }} min por questão.{% endif %}</p>
+  </section>
+</div>
+{% endif %}
+
+<section class="sobre" aria-labelledby="como">
+  <h2 id="como">Como a conta é feita</h2>
+  <dl>
+    <div><dt>O acerto de cada assunto</dt><dd>Entram as {{ ultimas }} últimas respostas dele: certa vale 1, em parte vale meio e errada vale 0. A conta é (soma + 2) ÷ (respostas + 4), para um erro só não virar zero.</dd></div>
+    <div><dt>O que sobe e o que desce</dt><dd>Nas matérias, a ordem é a chance de cair vezes o que falta para você acertar tudo. Com menos de {{ poucas }} respostas, acerto ainda não faz o assunto descer.</dd></div>
+    <div><dt>Quando a questão volta</dt><dd>Errada, em {{ volta.errou }} dias. Em parte, em {{ volta.parte }}. Depois de acertar, ela ainda aparece em {{ confirmar[0] }} e em {{ confirmar[1] }} dias, para mostrar se ficou na memória.</dd></div>
+    <div><dt>Quem decide</dt><dd>Você. Não é inteligência artificial, são contas com o que você marca. A semana já montada só muda se você apertar “Trocar”.</dd></div>
+  </dl>
+</section>
+</main>
+{% endblock %}

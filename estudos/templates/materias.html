@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import gato, titulo as titulo_grande %}
+{% block nome %}Matérias{% endblock %}
+{% block corpo %}
+{% set nomes = {'prevista': 'prevista', 'cursando': 'em curso'} %}
+<main id="conteudo" class="com-painel">
+  {{ titulo_grande(*titulo) }}
+
+  <div class="meio">
+    <ul class="materias">
+      {% for m in ativas %}
+      <li>
+        <a class="materia" href="{{ url_for('materias.ver', numero=m.id) }}">
+          <span class="o-que"><b>{{ m.nome }}</b> <span>{% if m.carga_horaria %}{{ m.carga_horaria }} h, {% endif %}{{ nomes[m.situacao] }}{% if m.conteudos %}, {{ m.dominados }} de {{ m.conteudos }} conteúdos{% endif %}</span></span>
+          <span class="contato" aria-hidden="true">{% for dia, minutos in m.dias %}<i{% if minutos %} class="aceso"{% endif %} title="{{ datas.curta(dia) }}: {{ minutos }} min"></i>{% endfor %}</span>
+          <span class="tempo">{% if m.ultimo %}<b>{{ datas.horas(m.minutos) }}</b> <span>{{ datas.distancia(m.ultimo, hoje) }}</span>{% else %}<span>sem estudo ainda</span>{% endif %}</span>
+        </a>
+      </li>
+      {% else %}
+      <li class="nada">Cadastre a primeira em “Nova matéria”.</li>
+      {% endfor %}
+    </ul>
+    {% if arquivadas %}
+    <details class="arquivadas"><summary>Arquivadas ({{ arquivadas|length }})</summary>
+      <ul class="itens">{% for m in arquivadas %}<li><a href="{{ url_for('materias.ver', numero=m.id) }}">{{ m.nome }}</a>, {{ datas.horas(m.minutos) }}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+  </div>
+
+  <aside class="painel">
+    {{ gato('pausa') }}
+    {% if previstas %}
+    <h2>Matrícula</h2>
+    <p>{{ previstas|length }} {{ 'matéria só prevista' if previstas|length == 1 else 'matérias só previstas' }}. Confirme quando a grade sair.</p>
+    <div class="opcoes">
+      <a href="{{ url_for('materias.matricula') }}"><b>Confirmar matrícula</b> <span>marcar o que você vai cursar</span></a>
+      <a href="{{ url_for('materias.nova') }}"><b>Nova matéria</b> <span>só o nome é obrigatório</span></a>
+    </div>
+    {% else %}
+    <h2>Cadastro</h2>
+    <p>Horários, provas e conteúdos ficam na página de cada matéria.</p>
+    <div class="opcoes"><a href="{{ url_for('materias.nova') }}"><b>Nova matéria</b> <span>só o nome é obrigatório</span></a></div>
+    {% endif %}
+  </aside>
+
+  <footer class="parapeito">
+    <p>{% if total %}{{ datas.horas(total) }} de estudo nestas matérias. {% endif %}Cada vidro é um dia, de {{ datas.curta(dias[0]) }} até hoje. Aceso é dia com estudo.</p>
+  </footer>
+</main>
+{% endblock %}

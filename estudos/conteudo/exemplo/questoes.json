@@ -1,0 +1,88 @@
+{
+  "sobre": "Provas inventadas, para ver o site cheio. Serve também de modelo: um pacote de provas suas tem este mesmo formato (veja estudos/importar.py).",
+  "materias": [
+    {
+      "apelido": "EDO",
+      "conteudos": [
+        {"titulo": "Equações separáveis", "no_fim": "Você separa as variáveis, integra os dois lados e usa a condição inicial."},
+        {"titulo": "Linear de 1ª ordem", "no_fim": "Você encontra o fator integrante e resolve.", "antes": "Equações separáveis"},
+        {"titulo": "2ª ordem homogênea", "no_fim": "Você monta a equação característica e escreve a solução geral."},
+        {"titulo": "Séries de potências", "no_fim": "Você acha a relação entre os coeficientes e escreve os primeiros termos."}
+      ],
+      "provas": [
+        {"nome": "Exemplo A", "avaliacao": 1, "questoes": [
+          {"codigo": "exemplo-edo-a1", "numero": "1", "titulo": "Uma equação que se separa", "conteudos": ["Equações separáveis"],
+           "enunciado": "Resolva `dy/dx = 2xy`, com `y(0) = 3`.",
+           "resposta": "`y = 3e^(x²)`",
+           "resolucao": "**1. Separe.** Tudo com y de um lado, tudo com x do outro: `dy/y = 2x dx`.\n\n**2. Integre os dois lados.** `ln|y| = x² + C`, em que C é uma constante qualquer.\n\n**3. Isole y.** `y = K e^(x²)`, em que K = ±e^C também é uma constante.\n\n**4. Use a condição inicial.** Com x = 0, y = K = 3.\n\n**Confira:** a derivada de `3e^(x²)` é `2x · 3e^(x²)`, que é `2xy`."},
+          {"codigo": "exemplo-edo-a2", "numero": "2", "titulo": "Fator integrante com coeficiente constante", "conteudos": ["Linear de 1ª ordem"],
+           "enunciado": "Encontre a solução geral de `y' + 2y = 6`.",
+           "resposta": "`y = 3 + Ce^(-2x)`",
+           "resolucao": "**1. Fator integrante.** O número que multiplica y é 2, então `μ = e^(2x)`.\n\n**2. Multiplique a equação por μ.** O lado esquerdo vira a derivada de um produto: `(e^(2x) y)' = 6e^(2x)`.\n\n**3. Integre.** `e^(2x) y = 3e^(2x) + C`.\n\n**4. Isole y.** `y = 3 + Ce^(-2x)`."}
+        ]},
+        {"nome": "Exemplo B", "avaliacao": 1, "questoes": [
+          {"codigo": "exemplo-edo-b1", "numero": "1", "titulo": "Condição inicial e sinal da raiz", "conteudos": ["Equações separáveis"],
+           "enunciado": "Resolva `dy/dx = x/y`, com `y(0) = 2`.",
+           "resposta": "`y = √(x² + 4)`",
+           "resolucao": "**1. Separe.** `y dy = x dx`.\n\n**2. Integre.** `y²/2 = x²/2 + C`.\n\n**3. Use a condição inicial.** Com x = 0 e y = 2, `C = 2`. Então `y² = x² + 4`.\n\n**4. Escolha a raiz.** Como y(0) = 2 é positivo, fica a raiz positiva."},
+          {"codigo": "exemplo-edo-b2", "numero": "2", "titulo": "Duas raízes reais", "conteudos": ["2ª ordem homogênea"],
+           "enunciado": "Encontre a solução geral de `y'' - 5y' + 6y = 0`.",
+           "resposta": "`y = C₁e^(2x) + C₂e^(3x)`",
+           "resolucao": "**1. Equação característica.** Troque y'' por r², y' por r e y por 1: `r² - 5r + 6 = 0`.\n\n**2. Raízes.** `(r - 2)(r - 3) = 0`, então r = 2 e r = 3.\n\n**3. Solução geral.** Uma exponencial para cada raiz, com uma constante em cada."}
+        ]},
+        {"nome": "Exemplo C", "avaliacao": 1, "questoes": [
+          {"codigo": "exemplo-edo-c1", "numero": "1", "titulo": "O café que esfria", "conteudos": ["Equações separáveis"],
+           "enunciado": "Um café a 90 °C está em uma sala a 20 °C. Ele esfria com velocidade proporcional à diferença entre a temperatura dele e a da sala. Depois de 10 minutos, está a 55 °C.\n\nEm quanto tempo ele chega a 37,5 °C?",
+           "resposta": "20 minutos",
+           "resolucao": "**1. A equação.** `dT/dt = -k(T - 20)`, em que T é a temperatura, t é o tempo em minutos e k é uma constante.\n\n**2. A solução.** `T = 20 + 70e^(-kt)`, porque a diferença no começo é 90 - 20 = 70.\n\n**3. Os 10 minutos.** `55 = 20 + 70e^(-10k)`, então `e^(-10k) = 1/2`: a diferença cai pela metade a cada 10 minutos.\n\n**4. A pergunta.** Em 37,5 °C a diferença é 17,5, que é um quarto de 70. São duas metades, ou seja, 20 minutos."},
+          {"codigo": "exemplo-edo-c2", "numero": "2", "titulo": "Fator integrante com x", "conteudos": ["Linear de 1ª ordem"],
+           "enunciado": "Encontre a solução geral de `y' + y/x = 3x`, para `x > 0`.",
+           "resposta": "`y = x² + C/x`",
+           "resolucao": "**1. Fator integrante.** O que multiplica y é 1/x, e a integral de 1/x é ln x. Então `μ = e^(ln x) = x`.\n\n**2. Multiplique por μ.** `(xy)' = 3x²`.\n\n**3. Integre.** `xy = x³ + C`.\n\n**4. Isole y.** `y = x² + C/x`."}
+        ]},
+        {"nome": "Exemplo A", "avaliacao": 2, "questoes": [
+          {"codigo": "exemplo-edo-a3", "numero": "1", "titulo": "Os primeiros termos da série", "conteudos": ["Séries de potências"],
+           "enunciado": "A solução de `y' = y`, com `y(0) = 1`, é uma série de potências em torno de zero. Escreva os quatro primeiros termos.",
+           "resposta": "`1 + x + x²/2 + x³/6`",
+           "resolucao": "**1. Escreva a série.** `y = a₀ + a₁x + a₂x² + a₃x³ + ...`, em que cada a é um número a descobrir.\n\n**2. Compare y' com y.** O número que acompanha cada potência de x precisa ser igual nos dois lados: `(n + 1)aₙ₊₁ = aₙ`.\n\n**3. Comece por a₀.** Como y(0) = 1, `a₀ = 1`. Depois, `a₁ = 1`, `a₂ = 1/2` e `a₃ = 1/6`."}
+        ]}
+      ]
+    },
+    {
+      "apelido": "Discreta",
+      "conteudos": [
+        {"titulo": "Tabela-verdade", "no_fim": "Você monta a tabela e diz se duas proposições são equivalentes."},
+        {"titulo": "Traduzir para lógica", "no_fim": "Você escreve uma frase com símbolos sem mudar o sentido.", "antes": "Tabela-verdade"},
+        {"titulo": "Indução", "no_fim": "Você prova o caso base e o passo indutivo."}
+      ],
+      "provas": [
+        {"nome": "Exemplo A", "avaliacao": 1, "questoes": [
+          {"codigo": "exemplo-dis-a1", "numero": "1", "titulo": "Duas formas de dizer o mesmo", "conteudos": ["Tabela-verdade"],
+           "enunciado": "Mostre, com uma tabela-verdade, que `p → q` é equivalente a `¬p ∨ q`.",
+           "resposta": "As duas colunas são iguais: V, F, V, V.",
+           "resolucao": "```\np  q  ¬p  p → q  ¬p ∨ q\nV  V  F     V       V\nV  F  F     F       F\nF  V  V     V       V\nF  F  V     V       V\n```\n\nAs duas últimas colunas são iguais em todas as linhas. Então as duas proposições são equivalentes."},
+          {"codigo": "exemplo-dis-a2", "numero": "2", "titulo": "Da frase para o símbolo", "conteudos": ["Traduzir para lógica"],
+           "enunciado": "Seja c: “chove” e s: “eu saio”. Escreva com símbolos: “Só saio se não chover”.",
+           "resposta": "`s → ¬c`",
+           "resolucao": "“Só saio se não chover” quer dizer: se eu saí, então não está chovendo. A saída exige que não chova.\n\nNão é a mesma coisa que `¬c → s`, que diria: se não chove, eu saio com certeza."}
+        ]},
+        {"nome": "Exemplo B", "avaliacao": 1, "questoes": [
+          {"codigo": "exemplo-dis-b1", "numero": "1", "titulo": "Sempre verdadeira?", "conteudos": ["Tabela-verdade"],
+           "enunciado": "A proposição `(p ∧ (p → q)) → q` é uma tautologia?",
+           "resposta": "Sim.",
+           "resolucao": "Tautologia é uma proposição verdadeira em todas as linhas da tabela.\n\nEla só seria falsa com `p ∧ (p → q)` verdadeira e q falsa. Mas, se p é verdadeira e q é falsa, `p → q` é falsa, e a primeira parte também. Então nenhuma linha dá falso."}
+        ]},
+        {"nome": "Exemplo C", "avaliacao": 1, "questoes": [
+          {"codigo": "exemplo-dis-c1", "numero": "1", "titulo": "A negação de uma condicional", "conteudos": ["Tabela-verdade"],
+           "enunciado": "Escreva uma proposição equivalente a `¬(p → q)`, sem usar a seta.",
+           "resposta": "`p ∧ ¬q`",
+           "resolucao": "`p → q` só é falsa em uma linha: p verdadeira e q falsa. A negação é verdadeira só nessa linha, que é o mesmo que dizer `p ∧ ¬q`."},
+          {"codigo": "exemplo-dis-c2", "numero": "2", "titulo": "A soma dos primeiros números", "conteudos": ["Indução"],
+           "enunciado": "Prove por indução que `1 + 2 + ... + n = n(n + 1)/2`, para todo n a partir de 1.",
+           "resposta": "",
+           "resolucao": "**1. Caso base.** Com n = 1, o lado esquerdo é 1 e o direito é 1 · 2/2 = 1.\n\n**2. Hipótese.** Suponha que vale para um certo k: `1 + 2 + ... + k = k(k + 1)/2`.\n\n**3. Passo.** Some k + 1 dos dois lados: `k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2`. É a mesma fórmula, com k + 1 no lugar de n.\n\nComo vale para 1 e passa de cada número para o seguinte, vale para todos."}
+        ]}
+      ]
+    }
+  ]
+}

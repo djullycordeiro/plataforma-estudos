@@ -1,0 +1,20 @@
+{# As janelas da Semana e das Trilhas: um arco com o nome e, embaixo, um vidro por tarefa ou conteúdo.
+   No computador os vidros têm texto. No celular viram miniaturas, e tocar em uma janela abre a lista dela. #}
+
+{% macro janela(nome, sub, curto, link, classe='', escolhida=false) %}
+<li class="janela {{ classe }}{% if escolhida %} escolhida{% endif %}">
+  <div class="arco">
+    <svg viewBox="0 0 100 86.6" aria-hidden="true"><path d="M0 86.6A100 100 0 0 1 50 0A100 100 0 0 1 100 86.6"/></svg>
+    <h2 style="--em: {{ largura(nome|upper) }}"><span class="inteiro">{{ nome }}</span><span class="curto" aria-hidden="true">{{ curto }}</span></h2>
+    <p>{{ sub }}</p>
+  </div>
+  <div class="corpo">{{ caller() }}</div>
+  <a class="escolher" href="{{ link }}" aria-label="Ver {{ nome }}"{% if escolhida %} aria-current="true"{% endif %}></a>
+</li>
+{% endmacro %}
+
+{# "minutos" define a altura. Tarefa curta fica com pelo menos 24, para o nome caber.
+   "letras" é o tamanho da maior palavra: se ela for comprida, a letra diminui um pouco em vez de a palavra quebrar. #}
+{% macro vidro(nome, sub, classe, minutos, link, dica='') %}
+<a class="vidro {{ classe }}" href="{{ link }}" title="{{ nome }}, {{ dica or sub }}" style="--min: {{ [minutos, 24]|max }}; --letras: {{ nome.replace('-', ' ').split()|map('length')|max }}"><span class="dizeres"><b>{{ nome }}</b> <span>{{ sub }}</span></span></a>
+{% endmacro %}

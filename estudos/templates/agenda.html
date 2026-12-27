@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import gato, titulo as titulo_grande %}
+{% block nome %}Agenda{% endblock %}
+{% block corpo %}
+<main id="conteudo">
+<div class="com-painel">
+  {{ titulo_grande(*titulo) }}
+
+  <div class="meio">
+    <nav class="abas" aria-label="Mês">
+      <span class="mes-nome">{{ datas.MESES[dia.month - 1]|capitalize }} de {{ dia.year }}</span>
+      <a href="{{ url_for('agenda.mes', dia=anterior) }}">{{ datas.MESES[anterior.month - 1]|capitalize }}</a>
+      <a href="{{ url_for('agenda.mes') }}">Hoje</a>
+      <a href="{{ url_for('agenda.mes', dia=proximo) }}">{{ datas.MESES[proximo.month - 1]|capitalize }}</a>
+    </nav>
+    <div class="mes">
+      {% for nome in datas.DIAS_CURTOS %}<span aria-hidden="true">{{ nome }}</span>{% endfor %}
+
+      {% for d in semanas|sum(start=[]) %}
+      <a href="{{ url_for('agenda.mes', dia=d.dia) }}" class="{{ 'fora ' if d.fora }}{{ 'feito ' if d.tudo_feito else 'atrasado ' if d.atrasado else 'com-estudo ' if d.minutos }}{{ 'de-hoje ' if d.hoje }}{{ 'escolhido' if d.escolhido }}"{% if d.escolhido %} aria-current="date"{% endif %}>
+        <span class="numero"><span class="so-leitor">{{ datas.completa(d.dia) }}</span><span aria-hidden="true">{{ d.dia.day }}</span></span>
+        {% for c in d.compromissos[:2] %}<span class="marca{% if not c.confirmado %} prevista{% endif %}" title="{{ c.titulo }}">{{ c.titulo }}</span>{% endfor %}
+        {% if d.minutos %}<span class="estudo">{{ datas.horas(d.minutos) }}</span>{% endif %}
+
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="painel">
+    {{ gato('pausa') }}
+    <h2>{{ datas.completa(dia)|capitalize }}</h2>
+    {% if bloqueio %}<p>Dia sem estudo.</p>{% endif %}
+    <ul class="linhas">
+      {% for i in itens %}
+      <li class="linha {{ i.estado }}"><a href="{{ i.link }}">
+        <span class="vidrinho"></span><time>{{ i.hora or '' }}</time>
+        <span class="o-que"><b>{{ i.nome }}</b> <span>{% if i.fim %}até {{ i.fim }}, {% endif %}{{ i.sub }}</span></span>
+        <span class="estado">{{ {'feita': 'feita', 'atrasada': 'não feita'}.get(i.estado, '') }}</span></a></li>
+      {% else %}
+      <li class="nada">Nada neste dia.</li>
+      {% endfor %}
+    </ul>
+    <div class="acoes">
+      <a class="botao menor" href="{{ url_for('agenda.novo', dia=dia) }}">+ Compromisso</a>
+      {% if dia >= hoje and not bloqueio %}<a class="botao vazado menor" href="{{ url_for('tarefas.nova', dia=dia) }}">+ Tarefa</a>{% endif %}
+    </div>
+  </aside>
+
+  <footer class="parapeito">
+    <p>Modo atual: {{ modo|lower }}.</p>
+    <a href="{{ url_for('agenda.disponibilidade') }}">Horas por dia</a>
+    <a href="{{ url_for('semana.ver', dia=dia) }}">Ver esta semana</a>
+  </footer>
+</div>
+
+  <section class="sobre" aria-labelledby="proximas">
+    <h2 id="proximas">Próximas datas</h2>
+    {% if proximos %}
+    <dl class="tres">
+      {% for c in proximos %}
+      <div><dt>{{ datas.completa(datas.ler_dia(c.dia)) }}, {{ datas.distancia(datas.ler_dia(c.dia), hoje) if c.dia >= hoje|string else 'acontecendo' }}{% if not c.confirmado %} (data prevista){% endif %}</dt>
+        <dd><a href="{{ url_for('agenda.editar', numero=c.id) }}">{{ c.titulo }}</a></dd></div>
+      {% endfor %}
+    </dl>
+    {% else %}
+    <p class="vazio">Nenhuma prova, prazo ou evento cadastrado.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

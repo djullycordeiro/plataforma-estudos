@@ -1,0 +1,1612 @@
+# Os exercícios da trilha de Algoritmos. Todos foram criados para este site.
+#
+# conteudo    o conteúdo da trilha a que o exercício pertence
+# modo        "programa" lê com input() e responde com print(); "funcao" recebe valores e devolve com return
+# nome        nos de função, o nome que ela precisa ter; "parametros" são os nomes do que ela recebe
+# testes      o primeiro aparece na página como exemplo
+# gera        teste grande: este código monta a entrada, e a solução diz a resposta esperada.
+#             Serve para reprovar o jeito que funciona, mas faz contas demais.
+
+trilha = "Algoritmos"
+tipo = "python"
+
+# ---------- Base ----------
+
+[[exercicio]]
+codigo = "py-entrada-1"
+conteudo = "Entrada e saída"
+nivel = 1
+titulo = "Somar dois números"
+enunciado = """
+A entrada tem dois números inteiros, um em cada linha.
+
+Mostre a soma deles."""
+modo = "programa"
+inicio = '''
+a = int(input())
+'''
+solucao = '''
+a = int(input())
+b = int(input())
+print(a + b)
+'''
+dicas = ["input() lê uma linha e devolve um texto. int() transforma esse texto em número.", "Leia o segundo número do mesmo jeito que o primeiro foi lido e mostre a soma com print()."]
+testes = [{entra = "3\n4\n", sai = "7"}, {entra = "-10\n10\n", sai = "0"}, {entra = "1000000\n2500000\n", sai = "3500000"}]
+
+[[exercicio]]
+codigo = "py-entrada-2"
+conteudo = "Entrada e saída"
+nivel = 1
+titulo = "Dois números na mesma linha"
+enunciado = """
+A entrada tem uma linha com dois números inteiros, separados por um espaço.
+
+Mostre o maior dos dois. Se forem iguais, mostre esse valor."""
+modo = "programa"
+solucao = '''
+a, b = map(int, input().split())
+print(max(a, b))
+'''
+dicas = ["input().split() corta a linha nos espaços: \"7 12\" vira [\"7\", \"12\"].", "map(int, ...) aplica int() em cada pedaço. Assim dá para escrever a, b = map(int, input().split())."]
+testes = [{entra = "7 12\n", sai = "12"}, {entra = "5 5\n", sai = "5"}, {entra = "-3 -8\n", sai = "-3"}, {entra = "100 9\n", sai = "100"}]
+
+[[exercicio]]
+codigo = "py-entrada-3"
+conteudo = "Entrada e saída"
+nivel = 1
+titulo = "Média com duas casas"
+enunciado = """
+A primeira linha tem um número n. A segunda linha tem n números inteiros, separados por espaço.
+
+Mostre a média deles com exatamente 2 casas depois do ponto."""
+modo = "programa"
+solucao = '''
+n = int(input())
+numeros = list(map(int, input().split()))
+print(f"{sum(numeros) / n:.2f}")
+'''
+dicas = ["Guarde a segunda linha em uma lista: list(map(int, input().split())).", "sum(lista) soma tudo.", "Para mostrar 2 casas: print(f\"{valor:.2f}\")."]
+testes = [{entra = "3\n1 2 4\n", sai = "2.33"}, {entra = "1\n10\n", sai = "10.00"}, {entra = "4\n1 1 2 2\n", sai = "1.50"}, {entra = "2\n-5 5\n", sai = "0.00"}]
+
+[[exercicio]]
+codigo = "py-entrada-4"
+conteudo = "Entrada e saída"
+nivel = 2
+titulo = "Vários casos de uma vez"
+enunciado = """
+Em competição, é comum a entrada trazer vários casos juntos.
+
+A primeira linha tem t, a quantidade de casos. Cada uma das t linhas seguintes tem dois inteiros a e b.
+
+Para cada caso, mostre em uma linha o resto da divisão de a por b."""
+modo = "programa"
+solucao = '''
+t = int(input())
+for _ in range(t):
+    a, b = map(int, input().split())
+    print(a % b)
+'''
+dicas = ["Leia t e repita t vezes com for _ in range(t).", "O resto da divisão é a % b.", "Pode mostrar cada resposta assim que calcular. Não precisa guardar para o fim."]
+testes = [{entra = "3\n10 3\n8 4\n7 10\n", sai = "1\n0\n7"}, {entra = "1\n100 7\n", sai = "2"}, {entra = "4\n1 1\n2 3\n9 5\n12 12\n", sai = "0\n2\n4\n0"}]
+
+[[exercicio]]
+codigo = "py-lacos-1"
+conteudo = "Laços"
+nivel = 1
+titulo = "Somar só os pares"
+enunciado = """
+A primeira linha tem um número n. A segunda tem n números inteiros.
+
+Mostre a soma dos números pares. Se não houver nenhum, mostre 0."""
+modo = "programa"
+solucao = '''
+n = int(input())
+soma = 0
+for valor in map(int, input().split()):
+    if valor % 2 == 0:
+        soma += valor
+print(soma)
+'''
+dicas = ["Comece com soma = 0 e passe por cada número uma vez.", "Um número é par quando valor % 2 == 0."]
+testes = [{entra = "5\n1 2 3 4 5\n", sai = "6"}, {entra = "3\n1 3 5\n", sai = "0"}, {entra = "4\n-2 -4 7 10\n", sai = "4"}, {entra = "1\n0\n", sai = "0"}]
+
+[[exercicio]]
+codigo = "py-lacos-2"
+conteudo = "Laços"
+nivel = 1
+titulo = "O menor e onde ele está"
+enunciado = """
+A primeira linha tem um número n. A segunda tem n números inteiros.
+
+Mostre o menor número e a posição dele, separados por espaço. A primeira posição é 1. Se o menor aparecer mais de uma vez, use a primeira posição."""
+modo = "programa"
+solucao = '''
+n = int(input())
+numeros = list(map(int, input().split()))
+menor = 0
+for i in range(1, n):
+    if numeros[i] < numeros[menor]:
+        menor = i
+print(numeros[menor], menor + 1)
+'''
+dicas = ["Guarde a posição do menor até agora, e não o valor. Comece com a posição 0.", "Só troque quando achar um número menor de verdade. Com <=, a posição iria para a última repetição.", "O Python conta a partir de 0 e a resposta a partir de 1."]
+testes = [{entra = "5\n4 2 8 2 9\n", sai = "2 2"}, {entra = "1\n7\n", sai = "7 1"}, {entra = "4\n5 4 3 -1\n", sai = "-1 4"}, {entra = "3\n6 6 6\n", sai = "6 1"}]
+
+[[exercicio]]
+codigo = "py-lacos-3"
+conteudo = "Laços"
+nivel = 2
+titulo = "Dias de chuva seguidos"
+enunciado = """
+A lista dias tem 1 para cada dia que choveu e 0 para cada dia que não choveu.
+
+Devolva o maior número de dias seguidos com chuva."""
+modo = "funcao"
+nome = "chuva_seguida"
+parametros = "dias"
+solucao = '''
+def chuva_seguida(dias):
+    maior = atual = 0
+    for dia in dias:
+        atual = atual + 1 if dia == 1 else 0
+        maior = max(maior, atual)
+    return maior
+'''
+dicas = ["Você precisa de dois números: a sequência atual e a maior que já viu.", "Quando não chove, a sequência atual volta para 0.", "Atualize a maior a cada dia, e não só quando a sequência termina: ela pode terminar no último dia."]
+testes = [{args = [[1, 1, 0, 1, 1, 1]], sai = 3}, {args = [[0, 0]], sai = 0}, {args = [[1]], sai = 1}, {args = [[1, 1, 1, 0, 1]], sai = 3}, {args = [[]], sai = 0}]
+
+[[exercicio]]
+codigo = "py-strings-1"
+conteudo = "Strings"
+nivel = 1
+titulo = "Quantas vogais"
+enunciado = """
+A entrada tem uma linha de texto sem acentos. Pode ter letras maiúsculas e espaços.
+
+Mostre quantas vogais ela tem."""
+modo = "programa"
+solucao = '''
+texto = input().lower()
+total = 0
+for letra in texto:
+    if letra in "aeiou":
+        total += 1
+print(total)
+'''
+dicas = ["Dá para passar por um texto letra por letra: for letra in texto.", "letra in \"aeiou\" é verdadeiro quando a letra é uma vogal.", "Use .lower() para tratar maiúsculas e minúsculas do mesmo jeito."]
+testes = [{entra = "Hoje Eu Estudo\n", sai = "7"}, {entra = "xyz\n", sai = "0"}, {entra = "AEIOU aeiou\n", sai = "10"}, {entra = "Python\n", sai = "1"}]
+
+[[exercicio]]
+codigo = "py-strings-2"
+conteudo = "Strings"
+nivel = 1
+titulo = "Igual de trás para a frente"
+enunciado = "Devolva True se a palavra for a mesma quando lida de trás para a frente, e False se não for."
+modo = "funcao"
+nome = "palindromo"
+parametros = "palavra"
+solucao = '''
+def palindromo(palavra):
+    return palavra == palavra[::-1]
+'''
+dicas = ["palavra[::-1] devolve a palavra invertida.", "Compare as duas com == e devolva o resultado direto, sem if."]
+testes = [{args = ["arara"], sai = true}, {args = ["casa"], sai = false}, {args = ["a"], sai = true}, {args = ["abba"], sai = true}, {args = ["abca"], sai = false}]
+
+[[exercicio]]
+codigo = "py-strings-3"
+conteudo = "Strings"
+nivel = 2
+titulo = "A letra que mais se repete em seguida"
+enunciado = "Devolva o tamanho do maior bloco de letras iguais e vizinhas. Em “aabbbca”, o maior bloco é “bbb”, com tamanho 3."
+modo = "funcao"
+nome = "maior_bloco"
+parametros = "texto"
+solucao = '''
+def maior_bloco(texto):
+    maior = atual = 1
+    for i in range(1, len(texto)):
+        atual = atual + 1 if texto[i] == texto[i - 1] else 1
+        maior = max(maior, atual)
+    return maior
+'''
+dicas = ["É parecido com “Dias de chuva seguidos”, mas a comparação é com a letra anterior.", "Comece da segunda letra e compare texto[i] com texto[i - 1]."]
+testes = [{args = ["aabbbca"], sai = 3}, {args = ["abc"], sai = 1}, {args = ["zzzz"], sai = 4}, {args = ["a"], sai = 1}, {args = ["abbccc"], sai = 3}, {gera = '''args = ["ab" * 150000 + "c" * 5000]'''}]
+
+[[exercicio]]
+codigo = "py-matematica-1"
+conteudo = "Matemática"
+nivel = 1
+titulo = "Somar de 1 até n sem laço"
+enunciado = """
+A entrada tem um número n. Ele pode chegar a 1 000 000 000 000.
+
+Mostre a soma 1 + 2 + 3 + ... + n."""
+modo = "programa"
+solucao = '''
+n = int(input())
+print(n * (n + 1) // 2)
+'''
+dicas = ["Com n desse tamanho, um laço levaria horas. Procure uma conta direta.", "Junte o primeiro com o último: 1 + n. Depois 2 + (n - 1), que dá o mesmo valor. São n/2 pares.", "Use // para dividir. A divisão com / dá número quebrado e perde precisão em número grande."]
+testes = [{entra = "5\n", sai = "15"}, {entra = "1\n", sai = "1"}, {entra = "100\n", sai = "5050"}, {entra = "1000000000000\n", sai = "500000000000500000000000"}]
+
+[[exercicio]]
+codigo = "py-matematica-2"
+conteudo = "Matemática"
+nivel = 2
+titulo = "Múltiplos de 3 ou de 5"
+enunciado = """
+A entrada tem um número n, que pode chegar a 1 000 000 000 000 000.
+
+Mostre quantos números de 1 até n são múltiplos de 3 ou de 5."""
+modo = "programa"
+solucao = '''
+n = int(input())
+print(n // 3 + n // 5 - n // 15)
+'''
+dicas = ["De 1 até n há n // 3 múltiplos de 3.", "Se você somar os de 3 com os de 5, alguns números são contados duas vezes. Quais?", "Os múltiplos de 15 estão nas duas contas. Tire-os uma vez."]
+testes = [{entra = "10\n", sai = "5"}, {entra = "15\n", sai = "7"}, {entra = "1\n", sai = "0"}, {entra = "1000000000000000\n", sai = "466666666666667"}]
+
+[[exercicio]]
+codigo = "py-complexidade-1"
+conteudo = "Complexidade"
+nivel = 1
+titulo = "Tem número repetido?"
+enunciado = "Devolva True se algum número aparecer mais de uma vez na lista, e False se todos forem diferentes. A lista pode ter 200 000 números."
+modo = "funcao"
+nome = "tem_repetido"
+parametros = "lista"
+solucao = '''
+def tem_repetido(lista):
+    vistos = set()
+    for valor in lista:
+        if valor in vistos:
+            return True
+        vistos.add(valor)
+    return False
+'''
+dicas = ["Comparar cada número com todos os outros faz n × n contas. Com 200 000, são 40 bilhões.", "Perguntar “já vi este valor?” em um conjunto (set) é uma conta só, não importa o tamanho dele."]
+testes = [{args = [[3, 1, 4, 1]], sai = true}, {args = [[1, 2, 3]], sai = false}, {args = [[]], sai = false}, {args = [[5, 5]], sai = true}, {gera = '''args = [list(range(200000))]'''}]
+
+[[exercicio]]
+codigo = "py-complexidade-2"
+conteudo = "Complexidade"
+nivel = 2
+titulo = "Deixe este código rápido"
+enunciado = """
+Esta função devolve a soma acumulada: em cada posição, a soma de tudo até ali. Para [2, 3, 5], a resposta é [2, 5, 10].
+
+Ela está certa, mas é lenta: a cada posição, soma tudo de novo desde o começo. Com 200 000 números, não termina a tempo. Mude para que ela passe pela lista uma vez só."""
+modo = "funcao"
+nome = "acumulada"
+parametros = "lista"
+inicio = '''
+def acumulada(lista):
+    resposta = []
+    for i in range(len(lista)):
+        resposta.append(sum(lista[:i + 1]))
+    return resposta
+'''
+solucao = '''
+def acumulada(lista):
+    resposta = []
+    soma = 0
+    for valor in lista:
+        soma += valor
+        resposta.append(soma)
+    return resposta
+'''
+dicas = ["A soma até a posição 5 é a soma até a posição 4 mais um número.", "Guarde a soma em uma variável fora do laço e vá aumentando."]
+testes = [{args = [[2, 3, 5]], sai = [2, 5, 10]}, {args = [[]], sai = []}, {args = [[4, -4, 1]], sai = [4, 0, 1]}, {gera = '''args = [[i % 97 for i in range(200000)]]'''}]
+
+# ---------- Buscar ----------
+
+[[exercicio]]
+codigo = "py-ordenacao-1"
+conteudo = "Ordenação"
+nivel = 1
+titulo = "Do maior para o menor"
+enunciado = "Devolva uma lista nova com os números do maior para o menor."
+modo = "funcao"
+nome = "do_maior"
+parametros = "lista"
+solucao = '''
+def do_maior(lista):
+    return sorted(lista, reverse=True)
+'''
+dicas = ["sorted(lista) devolve uma lista nova em ordem crescente.", "sorted aceita a opção reverse=True."]
+testes = [{args = [[3, 1, 2]], sai = [3, 2, 1]}, {args = [[]], sai = []}, {args = [[5, 5, -1]], sai = [5, 5, -1]}]
+
+[[exercicio]]
+codigo = "py-ordenacao-2"
+conteudo = "Ordenação"
+nivel = 2
+titulo = "Placar da competição"
+enunciado = """
+Cada equipe é uma lista [nome, problemas, minutos].
+
+Devolva os nomes na ordem do placar:
+
+1. quem resolveu mais problemas vem primeiro;
+2. no empate, quem gastou menos minutos;
+3. se ainda empatar, em ordem alfabética."""
+modo = "funcao"
+nome = "placar"
+parametros = "equipes"
+solucao = '''
+def placar(equipes):
+    em_ordem = sorted(equipes, key=lambda e: (-e[1], e[2], e[0]))
+    return [e[0] for e in em_ordem]
+'''
+dicas = ["sorted aceita key=, uma função que diz por qual valor comparar.", "Se a chave for uma tupla, o segundo valor desempata o primeiro, e assim por diante.", "Para inverter só um dos critérios, use o número negativo: -problemas."]
+testes = [{args = [[["Lua", 3, 120], ["Sol", 4, 300], ["Mar", 3, 90]]], sai = ["Sol", "Mar", "Lua"]}, {args = [[["B", 1, 10], ["A", 1, 10]]], sai = ["A", "B"]}, {args = [[]], sai = []}, {args = [[["X", 0, 0], ["Y", 2, 50], ["Z", 2, 40], ["W", 5, 999]]], sai = ["W", "Z", "Y", "X"]}]
+
+[[exercicio]]
+codigo = "py-ordenacao-3"
+conteudo = "Ordenação"
+nivel = 2
+titulo = "A menor diferença"
+enunciado = "Devolva a menor diferença entre dois números da lista. Em [10, 3, 8], é 2, entre 10 e 8. A lista tem de 2 a 100 000 números."
+modo = "funcao"
+nome = "menor_diferenca"
+parametros = "lista"
+solucao = '''
+def menor_diferenca(lista):
+    em_ordem = sorted(lista)
+    return min(em_ordem[i + 1] - em_ordem[i] for i in range(len(em_ordem) - 1))
+'''
+dicas = ["Comparar todos com todos é lento demais para 100 000 números.", "Com a lista em ordem, os dois números mais próximos ficam lado a lado."]
+testes = [{args = [[10, 3, 8]], sai = 2}, {args = [[1, 100]], sai = 99}, {args = [[5, 9, 5]], sai = 0}, {args = [[-7, 0, 20, 13]], sai = 7}, {gera = '''args = [[(i * 7919) % 1000003 * 3 for i in range(100000)]]'''}]
+
+[[exercicio]]
+codigo = "py-binaria-1"
+conteudo = "Busca binária"
+nivel = 1
+titulo = "Em que posição está"
+enunciado = """
+A lista está em ordem crescente e não tem repetição. Para cada número de alvos, diga em que posição ele está na lista, contando a partir de 0. Se não estiver, a resposta é -1.
+
+Devolva as respostas em uma lista, na ordem dos alvos. Cada lista pode ter 200 000 números."""
+modo = "funcao"
+nome = "posicoes"
+parametros = "lista, alvos"
+solucao = '''
+def posicoes(lista, alvos):
+    respostas = []
+    for alvo in alvos:
+        comeco, fim, achou = 0, len(lista) - 1, -1
+        while comeco <= fim:
+            meio = (comeco + fim) // 2
+            if lista[meio] == alvo:
+                achou = meio
+                break
+            if lista[meio] < alvo:
+                comeco = meio + 1
+            else:
+                fim = meio - 1
+        respostas.append(achou)
+    return respostas
+'''
+dicas = ["É como procurar uma palavra no dicionário: abra no meio e descarte a metade em que ela não pode estar.", "Guarde comeco e fim. O meio é (comeco + fim) // 2.", "Se lista[meio] for menor que o alvo, ele só pode estar à direita: comeco = meio + 1. Sem o + 1, o laço pode não terminar."]
+testes = [{args = [[1, 4, 6, 9], [6, 5, 1]], sai = [2, -1, 0]}, {args = [[], [3]], sai = [-1]}, {args = [[7], [7, 8]], sai = [0, -1]}, {args = [[2, 3, 5, 7, 11], [11, 2, 1, 12]], sai = [4, 0, -1, -1]}, {gera = '''args = [list(range(0, 400000, 2)), list(range(200000, 400000))]'''}]
+
+[[exercicio]]
+codigo = "py-binaria-2"
+conteudo = "Busca binária"
+nivel = 2
+titulo = "Quantos cabem no bolso"
+enunciado = """
+Os preços estão em ordem crescente e podem se repetir. Para cada valor da lista orcamentos, diga quantos produtos custam esse valor ou menos.
+
+Devolva as respostas em uma lista. Cada lista pode ter 200 000 números."""
+modo = "funcao"
+nome = "cabem"
+parametros = "precos, orcamentos"
+solucao = '''
+from bisect import bisect_right
+
+
+def cabem(precos, orcamentos):
+    return [bisect_right(precos, valor) for valor in orcamentos]
+'''
+dicas = ["Você quer a primeira posição em que o preço passa do valor. Tudo o que está antes cabe.", "O Python já traz essa busca: from bisect import bisect_right.", "Vale a pena escrever uma vez sem o bisect, para fixar a ideia."]
+testes = [{args = [[2, 5, 5, 9], [5, 1, 100]], sai = [3, 0, 4]}, {args = [[], [10]], sai = [0]}, {args = [[3, 3, 3], [2, 3]], sai = [0, 3]}, {gera = '''args = [[i // 3 for i in range(200000)], list(range(0, 200000))]'''}]
+
+[[exercicio]]
+codigo = "py-binaria-3"
+conteudo = "Busca binária"
+nivel = 3
+titulo = "Impressoras trabalhando juntas"
+enunciado = """
+Cada impressora leva um certo número de segundos para fazer uma folha. Todas começam ao mesmo tempo e trabalham sem parar.
+
+Devolva o menor tempo, em segundos, para saírem pelo menos n folhas. Com tempos [2, 3] e n = 4, a resposta é 6: em 6 segundos, a primeira faz 3 e a segunda faz 2."""
+modo = "funcao"
+nome = "menor_tempo"
+parametros = "tempos, n"
+solucao = '''
+def menor_tempo(tempos, n):
+    comeco, fim = 1, min(tempos) * n
+    while comeco < fim:
+        meio = (comeco + fim) // 2
+        if sum(meio // t for t in tempos) >= n:
+            fim = meio
+        else:
+            comeco = meio + 1
+    return comeco
+'''
+dicas = ["Se você souber o tempo T, é fácil contar as folhas: soma de T // tempo de cada impressora.", "Quanto maior o T, mais folhas. Então dá para fazer busca binária na própria resposta.", "Se T basta, a resposta é T ou menos: fim = meio. Se não basta, é maior: comeco = meio + 1."]
+testes = [{args = [[2, 3], 4], sai = 6}, {args = [[5], 3], sai = 15}, {args = [[1, 1, 1], 7], sai = 3}, {args = [[3, 7], 1], sai = 3}, {gera = '''args = [[(i * 37) % 1000 + 1 for i in range(2000)], 10**9]'''}]
+
+[[exercicio]]
+codigo = "py-ponteiros-1"
+conteudo = "Dois ponteiros"
+nivel = 1
+titulo = "Dois que dão o alvo"
+enunciado = "A lista está em ordem crescente. Devolva True se dois números, em posições diferentes, somam exatamente o alvo. Se não houver, devolva False."
+modo = "funcao"
+nome = "existe_par"
+parametros = "lista, alvo"
+solucao = '''
+def existe_par(lista, alvo):
+    i, j = 0, len(lista) - 1
+    while i < j:
+        soma = lista[i] + lista[j]
+        if soma == alvo:
+            return True
+        if soma < alvo:
+            i += 1
+        else:
+            j -= 1
+    return False
+'''
+dicas = ["Ponha um dedo no menor número e outro no maior, e olhe a soma.", "Se a soma ficou pequena, só adianta trocar o menor: ande com o dedo da esquerda. Se ficou grande, ande com o da direita.", "Pare quando os dedos se encontrarem."]
+testes = [{args = [[1, 3, 5, 8], 11], sai = true}, {args = [[1, 3, 5, 8], 7], sai = false}, {args = [[4], 8], sai = false}, {args = [[4, 4], 8], sai = true}, {args = [[-5, 0, 5], 0], sai = true}, {gera = '''args = [list(range(0, 400000, 2)), 399997]'''}]
+
+[[exercicio]]
+codigo = "py-ponteiros-2"
+conteudo = "Dois ponteiros"
+nivel = 2
+titulo = "Viagens de elevador"
+enunciado = """
+Um elevador leva no máximo 2 pessoas por viagem, e a soma dos pesos não pode passar do limite. Ninguém pesa mais que o limite sozinho.
+
+Devolva o menor número de viagens para levar todo mundo."""
+modo = "funcao"
+nome = "viagens"
+parametros = "pesos, limite"
+solucao = '''
+def viagens(pesos, limite):
+    pesos = sorted(pesos)
+    i, j, total = 0, len(pesos) - 1, 0
+    while i <= j:
+        if pesos[i] + pesos[j] <= limite:
+            i += 1
+        j -= 1
+        total += 1
+    return total
+'''
+dicas = ["Ordene os pesos. A pessoa mais pesada precisa ir de qualquer jeito.", "Tente pôr a mais leve junto com a mais pesada. Se nem ela cabe, ninguém mais caberia.", "A cada viagem, a mais pesada sai da lista. A mais leve só sai se coube."]
+testes = [{args = [[70, 50, 80, 50], 120], sai = 3}, {args = [[40, 40], 80], sai = 1}, {args = [[60], 100], sai = 1}, {args = [[30, 60, 90, 20, 70], 100], sai = 3}, {args = [[90, 90, 90], 100], sai = 3}, {gera = '''args = [[(i * 7919) % 100 + 1 for i in range(200000)], 100]'''}]
+
+[[exercicio]]
+codigo = "py-ponteiros-3"
+conteudo = "Dois ponteiros"
+nivel = 3
+titulo = "O maior trecho sem repetição"
+enunciado = "Um trecho é um pedaço da lista sem pular ninguém. Devolva o tamanho do maior trecho em que nenhum número se repete. Em [1, 2, 1, 3, 2], é 3: o trecho [2, 1, 3]."
+modo = "funcao"
+nome = "maior_trecho"
+parametros = "lista"
+solucao = '''
+def maior_trecho(lista):
+    ultima = {}
+    comeco = maior = 0
+    for fim, valor in enumerate(lista):
+        if valor in ultima and ultima[valor] >= comeco:
+            comeco = ultima[valor] + 1
+        ultima[valor] = fim
+        maior = max(maior, fim - comeco + 1)
+    return maior
+'''
+dicas = ["Use uma janela: o fim anda uma casa por vez, e o começo só anda quando aparece uma repetição.", "Guarde em um dicionário a última posição de cada número.", "Se o número repetido está dentro da janela, o começo pula para logo depois da posição antiga dele."]
+testes = [{args = [[1, 2, 1, 3, 2]], sai = 3}, {args = [[5, 5, 5]], sai = 1}, {args = [[]], sai = 0}, {args = [[1, 2, 3, 4]], sai = 4}, {args = [[1, 2, 2, 1, 3]], sai = 3}, {gera = '''args = [[i % 60000 for i in range(200000)]]'''}]
+
+[[exercicio]]
+codigo = "py-prefixos-1"
+conteudo = "Soma de prefixos"
+nivel = 1
+titulo = "Muitas perguntas de soma"
+enunciado = """
+Cada pergunta é [a, b] e quer a soma dos números da posição a até a posição b, com as duas incluídas. A primeira posição é 1.
+
+Devolva uma lista com as respostas. São até 200 000 números e 200 000 perguntas."""
+modo = "funcao"
+nome = "somas"
+parametros = "lista, perguntas"
+solucao = '''
+def somas(lista, perguntas):
+    ate = [0]
+    for valor in lista:
+        ate.append(ate[-1] + valor)
+    return [ate[b] - ate[a - 1] for a, b in perguntas]
+'''
+dicas = ["Prepare antes uma lista com a soma acumulada até cada posição.", "Ponha um 0 no começo: ate[0] = 0, ate[1] = o primeiro número, e assim por diante.", "De a até b é tudo até b, menos tudo antes de a: ate[b] - ate[a - 1]."]
+testes = [{args = [[3, 1, 4, 1, 5], [[2, 4], [1, 5], [3, 3]]], sai = [6, 14, 4]}, {args = [[10], [[1, 1]]], sai = [10]}, {args = [[-1, 1, -1], [[1, 3], [1, 2]]], sai = [-1, 0]}, {gera = '''args = [[i % 1000 for i in range(200000)], [[i % 1000 + 1, 200000 - i % 1000] for i in range(200000)]]'''}]
+
+[[exercicio]]
+codigo = "py-prefixos-2"
+conteudo = "Soma de prefixos"
+nivel = 3
+titulo = "Trechos que somam o alvo"
+enunciado = "Devolva quantos trechos da lista somam exatamente o alvo. Um trecho é um pedaço sem pular ninguém. Em [2, -1, 1, 2] com alvo 2, são 4: [2], [2, -1, 1], [-1, 1, 2] e o último [2]."
+modo = "funcao"
+nome = "trechos"
+parametros = "lista, alvo"
+solucao = '''
+def trechos(lista, alvo):
+    vistas = {0: 1}
+    soma = total = 0
+    for valor in lista:
+        soma += valor
+        total += vistas.get(soma - alvo, 0)
+        vistas[soma] = vistas.get(soma, 0) + 1
+    return total
+'''
+dicas = ["A soma de um trecho é a acumulada no fim menos a acumulada antes do começo.", "Para cada fim, pergunte: quantas acumuladas anteriores valem soma - alvo?", "Conte as acumuladas em um dicionário. Comece com a acumulada 0 vista uma vez, para os trechos que começam no início."]
+testes = [{args = [[2, -1, 1, 2], 2], sai = 4}, {args = [[1, 1, 1], 2], sai = 2}, {args = [[5], 3], sai = 0}, {args = [[0, 0], 0], sai = 3}, {args = [[3, 4, 7, 2, -3, 1, 4, 2], 7], sai = 4}, {gera = '''args = [[(i % 5) - 2 for i in range(200000)], 0]'''}]
+
+# ---------- Guardar ----------
+
+[[exercicio]]
+codigo = "py-pilha-1"
+conteudo = "Pilha e fila"
+nivel = 2
+titulo = "Tudo o que abre, fecha"
+enunciado = "O texto só tem os sinais ( ) [ ] { }. Devolva True se cada um que abre for fechado pelo sinal certo e na ordem certa."
+modo = "funcao"
+nome = "equilibrado"
+parametros = "texto"
+solucao = '''
+def equilibrado(texto):
+    par = {")": "(", "]": "[", "}": "{"}
+    pilha = []
+    for sinal in texto:
+        if sinal in par:
+            if not pilha or pilha.pop() != par[sinal]:
+                return False
+        else:
+            pilha.append(sinal)
+    return not pilha
+'''
+dicas = ["O último que abriu é o primeiro que precisa fechar. Isso é uma pilha.", "Uma lista já serve de pilha: append() põe em cima e pop() tira de cima.", "Dois cuidados: fechar com a pilha vazia, e terminar com algo ainda na pilha."]
+testes = [{args = ["([]{})"], sai = true}, {args = ["([)]"], sai = false}, {args = ["(("], sai = false}, {args = [")"], sai = false}, {args = [""], sai = true}, {args = ["{[()()]}"], sai = true}]
+
+[[exercicio]]
+codigo = "py-pilha-2"
+conteudo = "Pilha e fila"
+nivel = 2
+titulo = "Fila de atendimento"
+enunciado = """
+A primeira linha tem n, o número de comandos. Cada linha seguinte é um destes comandos:
+
+**chega X**: a pessoa X entra no fim da fila
+**atende**: sai quem está na frente
+
+A cada “atende”, mostre o nome de quem saiu. Se a fila estiver vazia, mostre “ninguém”."""
+modo = "programa"
+solucao = '''
+from collections import deque
+
+fila = deque()
+for _ in range(int(input())):
+    comando = input().split()
+    if comando[0] == "chega":
+        fila.append(comando[1])
+    elif fila:
+        print(fila.popleft())
+    else:
+        print("ninguém")
+'''
+dicas = ["Quem chega primeiro sai primeiro: isso é uma fila.", "Use from collections import deque. append() põe no fim e popleft() tira da frente.", "lista.pop(0) também tira da frente, mas empurra todo mundo uma casa. Com fila grande, fica lento."]
+testes = [{entra = "5\nchega Bia\nchega Leo\natende\natende\natende\n", sai = "Bia\nLeo\nninguém"}, {entra = "1\natende\n", sai = "ninguém"}, {entra = "4\nchega A\natende\nchega B\natende\n", sai = "A\nB"}]
+
+[[exercicio]]
+codigo = "py-pilha-3"
+conteudo = "Pilha e fila"
+nivel = 3
+titulo = "O próximo maior"
+enunciado = "Para cada número da lista, encontre o primeiro número à direita dele que seja maior. Se não existir, use -1. Para [2, 1, 3], a resposta é [3, 3, -1]. A lista pode ter 200 000 números."
+modo = "funcao"
+nome = "proximo_maior"
+parametros = "lista"
+solucao = '''
+def proximo_maior(lista):
+    resposta = [-1] * len(lista)
+    esperando = []
+    for i, valor in enumerate(lista):
+        while esperando and lista[esperando[-1]] < valor:
+            resposta[esperando.pop()] = valor
+        esperando.append(i)
+    return resposta
+'''
+dicas = ["Guarde em uma pilha as posições que ainda esperam um número maior.", "Quando chega um número, ele resolve todas as posições do topo que têm valor menor.", "Cada posição entra e sai da pilha uma vez só. Por isso é rápido, mesmo com um while dentro do for."]
+testes = [{args = [[2, 1, 3]], sai = [3, 3, -1]}, {args = [[5, 4, 3]], sai = [-1, -1, -1]}, {args = [[1, 2, 3]], sai = [2, 3, -1]}, {args = [[2, 2, 5, 1]], sai = [5, 5, -1, -1]}, {args = [[]], sai = []}, {gera = '''args = [list(range(200000, 0, -1))]'''}]
+
+[[exercicio]]
+codigo = "py-conjunto-1"
+conteudo = "Conjunto"
+nivel = 1
+titulo = "Quantos números diferentes"
+enunciado = """
+A primeira linha tem um número n. A segunda tem n números inteiros.
+
+Mostre quantos valores diferentes existem."""
+modo = "programa"
+solucao = '''
+n = int(input())
+print(len(set(input().split())))
+'''
+dicas = ["Um conjunto (set) guarda cada valor uma vez só.", "set(lista) tira as repetições, e len() conta o que sobrou."]
+testes = [{entra = "5\n2 3 2 2 3\n", sai = "2"}, {entra = "1\n9\n", sai = "1"}, {entra = "4\n1 2 3 4\n", sai = "4"}, {entra = "3\n0 0 0\n", sai = "1"}]
+
+[[exercicio]]
+codigo = "py-conjunto-2"
+conteudo = "Conjunto"
+nivel = 1
+titulo = "Nas duas listas"
+enunciado = "Devolva os números que aparecem nas duas listas, sem repetir e em ordem crescente. Cada lista pode ter 100 000 números."
+modo = "funcao"
+nome = "nas_duas"
+parametros = "a, b"
+solucao = '''
+def nas_duas(a, b):
+    return sorted(set(a) & set(b))
+'''
+dicas = ["Transforme as duas listas em conjuntos.", "O sinal & devolve o que está nos dois conjuntos. sorted() põe em ordem."]
+testes = [{args = [[1, 2, 2, 5], [5, 2, 9]], sai = [2, 5]}, {args = [[1], [2]], sai = []}, {args = [[3, 3], [3]], sai = [3]}, {gera = '''args = [list(range(100000)), list(range(99000, 199000))]'''}]
+
+[[exercicio]]
+codigo = "py-dicionario-1"
+conteudo = "Dicionário"
+nivel = 1
+titulo = "A palavra que mais aparece"
+enunciado = "Devolva a palavra que mais aparece na lista. Se houver empate, devolva a que vem antes em ordem alfabética."
+modo = "funcao"
+nome = "mais_comum"
+parametros = "palavras"
+solucao = '''
+def mais_comum(palavras):
+    vezes = {}
+    for palavra in palavras:
+        vezes[palavra] = vezes.get(palavra, 0) + 1
+    return min(vezes, key=lambda p: (-vezes[p], p))
+'''
+dicas = ["Use um dicionário em que a chave é a palavra e o valor é quantas vezes ela apareceu.", "vezes.get(palavra, 0) devolve 0 quando a palavra ainda não está lá.", "Para o empate, escolha pela dupla (mais vezes, ordem alfabética)."]
+testes = [{args = [["uva", "maçã", "uva"]], sai = "uva"}, {args = [["b", "a"]], sai = "a"}, {args = [["x"]], sai = "x"}, {args = [["c", "b", "c", "b", "a"]], sai = "b"}]
+
+[[exercicio]]
+codigo = "py-dicionario-2"
+conteudo = "Dicionário"
+nivel = 2
+titulo = "Onde estão os dois números"
+enunciado = """
+Ache dois números, em posições diferentes, que somam o alvo. Devolva as duas posições em ordem crescente, contando a partir de 0. Se não houver, devolva uma lista vazia.
+
+A lista não está em ordem e pode ter 200 000 números. Nos testes, existe no máximo um par."""
+modo = "funcao"
+nome = "dois_que_somam"
+parametros = "lista, alvo"
+solucao = '''
+def dois_que_somam(lista, alvo):
+    onde = {}
+    for i, valor in enumerate(lista):
+        if alvo - valor in onde:
+            return [onde[alvo - valor], i]
+        onde[valor] = i
+    return []
+'''
+dicas = ["Para cada número, você já sabe qual é o outro que falta: alvo - valor.", "Guarde em um dicionário a posição de cada número que já passou.", "Procure o que falta antes de guardar o número atual. Assim ele não faz par consigo mesmo."]
+testes = [{args = [[8, 3, 5, 11], 14], sai = [1, 3]}, {args = [[4, 1], 8], sai = []}, {args = [[4, 4], 8], sai = [0, 1]}, {args = [[-3, 10, 7], 4], sai = [0, 2]}, {gera = '''args = [list(range(0, 400000, 2)), 799994]'''}]
+
+[[exercicio]]
+codigo = "py-heap-1"
+conteudo = "Heap"
+nivel = 2
+titulo = "Juntar cordas gastando pouco"
+enunciado = """
+Emendar duas cordas custa a soma dos tamanhos delas. Você quer emendar todas em uma só.
+
+Devolva o menor custo total. Para [4, 3, 2], junte 2 com 3 (custo 5) e depois 5 com 4 (custo 9): total 14. Com uma corda só, o custo é 0."""
+modo = "funcao"
+nome = "menor_custo"
+parametros = "cordas"
+solucao = '''
+import heapq
+
+
+def menor_custo(cordas):
+    monte = list(cordas)
+    heapq.heapify(monte)
+    total = 0
+    while len(monte) > 1:
+        junta = heapq.heappop(monte) + heapq.heappop(monte)
+        total += junta
+        heapq.heappush(monte, junta)
+    return total
+'''
+dicas = ["Junte sempre as duas menores. A corda nova volta para o monte.", "Um heap entrega sempre o menor valor, sem precisar ordenar tudo de novo a cada volta.", "import heapq: heapify(lista) prepara, heappop(lista) tira o menor e heappush(lista, valor) põe de volta."]
+testes = [{args = [[4, 3, 2]], sai = 14}, {args = [[5]], sai = 0}, {args = [[1, 1, 1, 1]], sai = 8}, {args = [[8, 4, 6, 12]], sai = 58}, {gera = '''args = [[(i * 7919) % 10007 + 1 for i in range(100000)]]'''}]
+
+[[exercicio]]
+codigo = "py-heap-2"
+conteudo = "Heap"
+nivel = 2
+titulo = "O mais urgente primeiro"
+enunciado = """
+Cada item de eventos é uma destas listas:
+
+["entra", nome, urgencia]
+["sai"]
+
+Quando o evento é “sai”, sai quem tem a maior urgência. No empate, sai quem entrou antes. Devolva os nomes na ordem em que saíram. Nos testes, nunca sai alguém com a espera vazia."""
+modo = "funcao"
+nome = "atendimento"
+parametros = "eventos"
+solucao = '''
+import heapq
+
+
+def atendimento(eventos):
+    espera, saida = [], []
+    for ordem, evento in enumerate(eventos):
+        if evento[0] == "entra":
+            heapq.heappush(espera, (-evento[2], ordem, evento[1]))
+        else:
+            saida.append(heapq.heappop(espera)[2])
+    return saida
+'''
+dicas = ["O heap do Python entrega o menor. Para tirar o maior primeiro, guarde a urgência com sinal negativo.", "Guarde uma tupla: (-urgencia, ordem de chegada, nome). O segundo valor resolve o empate."]
+testes = [{args = [[["entra", "Rui", 1], ["entra", "Bel", 5], ["sai"], ["sai"]]], sai = ["Bel", "Rui"]}, {args = [[["entra", "A", 2], ["entra", "B", 2], ["sai"]]], sai = ["A"]}, {args = [[["entra", "A", 1], ["sai"], ["entra", "B", 3], ["entra", "C", 4], ["sai"], ["sai"]]], sai = ["A", "C", "B"]}, {args = [[]], sai = []}]
+
+# ---------- Tentar ----------
+
+[[exercicio]]
+codigo = "py-forca-1"
+conteudo = "Força bruta"
+nivel = 1
+titulo = "Trios que somam o alvo"
+enunciado = "Devolva quantos trios de posições diferentes somam exatamente o alvo. A ordem dentro do trio não importa. A lista tem no máximo 100 números."
+modo = "funcao"
+nome = "trios"
+parametros = "lista, alvo"
+solucao = '''
+def trios(lista, alvo):
+    n, total = len(lista), 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                if lista[i] + lista[j] + lista[k] == alvo:
+                    total += 1
+    return total
+'''
+dicas = ["Com 100 números há cerca de 160 mil trios. Dá para testar todos.", "Três laços, um dentro do outro. Cada um começa depois do anterior, para não contar o mesmo trio duas vezes."]
+testes = [{args = [[1, 2, 3, 4], 6], sai = 1}, {args = [[1, 1, 1, 1], 3], sai = 4}, {args = [[5, 5], 10], sai = 0}, {args = [[0, -1, 1, 2, -2], 0], sai = 2}]
+
+[[exercicio]]
+codigo = "py-forca-2"
+conteudo = "Força bruta"
+nivel = 2
+titulo = "Dividir o peso"
+enunciado = "Separe os pesos em dois grupos de modo que a diferença entre as somas seja a menor possível. Devolva essa diferença. Para [3, 1, 4, 2], é 0. A lista tem no máximo 15 pesos."
+modo = "funcao"
+nome = "divisao_justa"
+parametros = "pesos"
+solucao = '''
+def divisao_justa(pesos):
+    total = sum(pesos)
+
+    def tentar(i, grupo):
+        if i == len(pesos):
+            return abs(total - 2 * grupo)
+        return min(tentar(i + 1, grupo + pesos[i]), tentar(i + 1, grupo))
+
+    return tentar(0, 0)
+'''
+dicas = ["Cada peso tem duas opções: grupo A ou grupo B. Com 15 pesos são 2 × 2 × ... = 32 768 divisões. Dá para testar todas.", "Uma função recursiva resolve: decide o peso i e chama a si mesma para o i + 1.", "Se um grupo soma g, o outro soma total - g. A diferença é |total - 2g|."]
+testes = [{args = [[3, 1, 4, 2]], sai = 0}, {args = [[10]], sai = 10}, {args = [[1, 2, 7]], sai = 4}, {args = [[3, 2, 7, 4, 1]], sai = 1}, {args = [[5, 5, 5]], sai = 5}]
+
+[[exercicio]]
+codigo = "py-recursao-1"
+conteudo = "Recursão"
+nivel = 1
+titulo = "Somar os dígitos"
+enunciado = "Devolva a soma dos dígitos de n, que é inteiro e não é negativo. Para 407, a resposta é 11. Tente fazer com uma função que chama a si mesma."
+modo = "funcao"
+nome = "soma_digitos"
+parametros = "n"
+solucao = '''
+def soma_digitos(n):
+    if n < 10:
+        return n
+    return n % 10 + soma_digitos(n // 10)
+'''
+dicas = ["Toda recursão precisa de um caso que termina. Aqui: se n tem um dígito só, a resposta é ele mesmo.", "n % 10 é o último dígito, e n // 10 é o número sem ele.", "A soma de 407 é 7 mais a soma de 40."]
+testes = [{args = [407], sai = 11}, {args = [0], sai = 0}, {args = [9], sai = 9}, {args = [99999], sai = 45}, {args = [100000], sai = 1}]
+
+[[exercicio]]
+codigo = "py-recursao-2"
+conteudo = "Recursão"
+nivel = 2
+titulo = "Torre de Hanói"
+enunciado = """
+Há três pinos: 1, 2 e 3. No pino 1 há n discos, do maior embaixo ao menor em cima. Só dá para mover um disco por vez, e um disco nunca fica sobre um menor.
+
+Devolva a lista de movimentos para levar tudo ao pino 3 com o menor número de passos. Cada movimento é [de, para]."""
+modo = "funcao"
+nome = "hanoi"
+parametros = "n"
+solucao = '''
+def hanoi(n, de=1, para=3, livre=2):
+    if n == 0:
+        return []
+    return hanoi(n - 1, de, livre, para) + [[de, para]] + hanoi(n - 1, livre, para, de)
+'''
+dicas = ["Para mover o disco maior, os outros n - 1 precisam estar todos no pino do meio.", "São três partes: mover n - 1 para o pino livre, mover o maior, mover os n - 1 para cima dele.", "A função pode receber também os pinos: hanoi(n, de=1, para=3, livre=2). Com 0 discos, não há o que mover."]
+testes = [{args = [2], sai = [[1, 2], [1, 3], [2, 3]]}, {args = [1], sai = [[1, 3]]}, {args = [0], sai = []}, {args = [3], sai = [[1, 3], [1, 2], [3, 2], [1, 3], [2, 1], [2, 3], [1, 3]]}]
+
+[[exercicio]]
+codigo = "py-recursao-3"
+conteudo = "Recursão"
+nivel = 3
+titulo = "Todas as ordens das letras"
+enunciado = "Devolva todas as palavras diferentes que dá para formar usando cada letra uma vez, em ordem alfabética. Para “aba”, são “aab”, “aba” e “baa”. A palavra tem no máximo 7 letras."
+modo = "funcao"
+nome = "ordens"
+parametros = "letras"
+solucao = '''
+def ordens(letras):
+    if len(letras) <= 1:
+        return [letras]
+    todas = set()
+    for i, letra in enumerate(letras):
+        for resto in ordens(letras[:i] + letras[i + 1:]):
+            todas.add(letra + resto)
+    return sorted(todas)
+'''
+dicas = ["Escolha a primeira letra. O que sobra é o mesmo problema, com uma letra a menos.", "letras[:i] + letras[i + 1:] é a palavra sem a letra da posição i.", "Use um conjunto para juntar as repetidas e sorted() no fim."]
+testes = [{args = ["aba"], sai = ["aab", "aba", "baa"]}, {args = ["x"], sai = ["x"]}, {args = ["abc"], sai = ["abc", "acb", "bac", "bca", "cab", "cba"]}, {args = ["aa"], sai = ["aa"]}]
+
+[[exercicio]]
+codigo = "py-guloso-1"
+conteudo = "Gulosos"
+nivel = 1
+titulo = "Menos cédulas"
+enunciado = "Existem cédulas e moedas de 100, 50, 20, 10, 5, 2 e 1. Devolva o menor número delas para formar o valor. Para 88, são 6: 50, 20, 10, 5, 2 e 1."
+modo = "funcao"
+nome = "cedulas"
+parametros = "valor"
+solucao = '''
+def cedulas(valor):
+    total = 0
+    for nota in (100, 50, 20, 10, 5, 2, 1):
+        total += valor // nota
+        valor %= nota
+    return total
+'''
+dicas = ["Comece pela maior que cabe e use quantas der.", "valor // nota diz quantas cabem, e valor % nota diz o que sobra.", "Pegar sempre a maior funciona com estas cédulas, mas não com qualquer conjunto. O conteúdo Moedas trata desse caso."]
+testes = [{args = [88], sai = 6}, {args = [0], sai = 0}, {args = [100], sai = 1}, {args = [199], sai = 7}, {args = [3], sai = 2}]
+
+[[exercicio]]
+codigo = "py-guloso-2"
+conteudo = "Gulosos"
+nivel = 2
+titulo = "O máximo de filmes no dia"
+enunciado = """
+Cada filme é [inicio, fim]. Você só assiste a filmes inteiros e um de cada vez. Se um termina na hora em que outro começa, dá para ver os dois.
+
+Devolva o maior número de filmes que dá para ver."""
+modo = "funcao"
+nome = "filmes_no_dia"
+parametros = "filmes"
+solucao = '''
+def filmes_no_dia(filmes):
+    livre, total = float("-inf"), 0
+    for inicio, fim in sorted(filmes, key=lambda f: f[1]):
+        if inicio >= livre:
+            total += 1
+            livre = fim
+    return total
+'''
+dicas = ["Qual filme deixa mais tempo livre depois dele? O que termina primeiro.", "Ordene pelo fim e vá pegando cada filme que começa depois que o anterior terminou."]
+testes = [{args = [[[3, 5], [4, 9], [5, 8]]], sai = 2}, {args = [[[1, 2], [2, 3], [3, 4]]], sai = 3}, {args = [[]], sai = 0}, {args = [[[1, 10], [2, 3], [4, 5], [6, 7]]], sai = 3}, {args = [[[8, 9], [1, 6], [5, 8]]], sai = 2}, {gera = '''args = [[[i, i + 5] for i in range(100000)]]'''}]
+
+# ---------- Grafos ----------
+
+[[exercicio]]
+codigo = "py-representar-1"
+conteudo = "Representar"
+nivel = 1
+titulo = "Lista de vizinhos"
+enunciado = """
+Há n cidades, numeradas de 1 a n. Cada ligação [a, b] é uma estrada de mão dupla entre a e b.
+
+Devolva uma lista com n + 1 posições. A posição v traz as cidades vizinhas de v, em ordem crescente. A posição 0 fica vazia, porque não existe cidade 0."""
+modo = "funcao"
+nome = "vizinhos"
+parametros = "n, ligacoes"
+solucao = '''
+def vizinhos(n, ligacoes):
+    lista = [[] for _ in range(n + 1)]
+    for a, b in ligacoes:
+        lista[a].append(b)
+        lista[b].append(a)
+    return [sorted(v) for v in lista]
+'''
+dicas = ["Crie as listas vazias assim: [[] for _ in range(n + 1)].", "[[]] * (n + 1) parece igual, mas repete a mesma lista em todas as posições.", "A estrada é de mão dupla: b entra na lista de a, e a entra na lista de b."]
+testes = [{args = [4, [[1, 2], [3, 1], [2, 3]]], sai = [[], [2, 3], [1, 3], [1, 2], []]}, {args = [1, []], sai = [[], []]}, {args = [3, [[3, 1]]], sai = [[], [3], [], [1]]}]
+
+[[exercicio]]
+codigo = "py-representar-2"
+conteudo = "Representar"
+nivel = 1
+titulo = "A cidade com mais estradas"
+enunciado = "Há n cidades, de 1 a n, e cada ligação [a, b] é uma estrada entre a e b. Devolva a cidade com mais estradas. No empate, devolva a de menor número."
+modo = "funcao"
+nome = "mais_ligada"
+parametros = "n, ligacoes"
+solucao = '''
+def mais_ligada(n, ligacoes):
+    grau = [0] * (n + 1)
+    for a, b in ligacoes:
+        grau[a] += 1
+        grau[b] += 1
+    return max(range(1, n + 1), key=lambda v: grau[v])
+'''
+dicas = ["O número de estradas de uma cidade se chama grau. Conte em uma lista com uma posição para cada cidade.", "Cada ligação soma 1 nas duas pontas.", "max(..., key=...) devolve o primeiro que empata, então a menor cidade já ganha."]
+testes = [{args = [4, [[1, 2], [2, 3], [2, 4]]], sai = 2}, {args = [3, []], sai = 1}, {args = [4, [[3, 4], [1, 2]]], sai = 1}, {args = [5, [[5, 1], [5, 2], [4, 3]]], sai = 5}]
+
+[[exercicio]]
+codigo = "py-bfs-1"
+conteudo = "BFS"
+nivel = 2
+titulo = "Menor número de estradas"
+enunciado = "Há n cidades, de 1 a n, e estradas de mão dupla. Devolva o menor número de estradas para ir da cidade a até a cidade b. Se não der para chegar, devolva -1."
+modo = "funcao"
+nome = "distancia"
+parametros = "n, ligacoes, a, b"
+solucao = '''
+from collections import deque
+
+
+def distancia(n, ligacoes, a, b):
+    vizinhos = [[] for _ in range(n + 1)]
+    for x, y in ligacoes:
+        vizinhos[x].append(y)
+        vizinhos[y].append(x)
+    longe = [-1] * (n + 1)
+    longe[a] = 0
+    fila = deque([a])
+    while fila:
+        v = fila.popleft()
+        for w in vizinhos[v]:
+            if longe[w] == -1:
+                longe[w] = longe[v] + 1
+                fila.append(w)
+    return longe[b]
+'''
+dicas = ["Visite em ondas: primeiro os vizinhos de a, depois os vizinhos deles, e assim por diante. Uma fila faz isso.", "Guarde a distância de cada cidade, começando com -1, que quer dizer “ainda não visitei”.", "Ao tirar v da fila, cada vizinho não visitado recebe a distância de v mais 1 e entra na fila."]
+testes = [{args = [5, [[1, 2], [2, 3], [3, 4], [1, 5], [5, 4]], 1, 4], sai = 2}, {args = [3, [[1, 2]], 1, 3], sai = -1}, {args = [2, [[1, 2]], 2, 2], sai = 0}, {args = [6, [[1, 2], [2, 3], [3, 6], [1, 4], [4, 5], [5, 6]], 1, 6], sai = 3}, {gera = '''args = [50000, [[i, i + 1] for i in range(1, 50000)], 1, 50000]'''}]
+
+[[exercicio]]
+codigo = "py-bfs-2"
+conteudo = "BFS"
+nivel = 2
+titulo = "Por quais cidades passar"
+enunciado = "Devolva o caminho mais curto da cidade a até a cidade b, como uma lista de cidades que começa em a e termina em b. Se não der para chegar, devolva uma lista vazia. Nos testes, o caminho mais curto é sempre um só."
+modo = "funcao"
+nome = "caminho"
+parametros = "n, ligacoes, a, b"
+solucao = '''
+from collections import deque
+
+
+def caminho(n, ligacoes, a, b):
+    vizinhos = [[] for _ in range(n + 1)]
+    for x, y in ligacoes:
+        vizinhos[x].append(y)
+        vizinhos[y].append(x)
+    veio_de = {a: None}
+    fila = deque([a])
+    while fila:
+        v = fila.popleft()
+        for w in vizinhos[v]:
+            if w not in veio_de:
+                veio_de[w] = v
+                fila.append(w)
+    if b not in veio_de:
+        return []
+    volta = []
+    while b is not None:
+        volta.append(b)
+        b = veio_de[b]
+    return volta[::-1]
+'''
+dicas = ["É a mesma busca da distância. A diferença é guardar de onde você veio ao visitar cada cidade.", "No fim, saia de b e volte pelo “veio de” até chegar em a.", "A lista sai de trás para a frente. Inverta com [::-1]."]
+testes = [{args = [5, [[1, 2], [2, 3], [3, 5], [1, 4], [4, 5]], 1, 5], sai = [1, 4, 5]}, {args = [3, [[1, 2]], 1, 3], sai = []}, {args = [2, [[1, 2]], 1, 1], sai = [1]}, {args = [4, [[4, 3], [3, 2], [2, 1]], 4, 1], sai = [4, 3, 2, 1]}]
+
+[[exercicio]]
+codigo = "py-bfs-3"
+conteudo = "BFS"
+nivel = 3
+titulo = "Sair do labirinto"
+enunciado = """
+O mapa é uma lista de textos do mesmo tamanho. Cada letra é uma casa: # é parede, . é livre, A é onde você está e B é a saída.
+
+Você anda para cima, para baixo, para a esquerda ou para a direita. Devolva o menor número de passos de A até B, ou -1 se não der."""
+modo = "funcao"
+nome = "passos"
+parametros = "mapa"
+solucao = '''
+from collections import deque
+
+
+def passos(mapa):
+    altura, largura = len(mapa), len(mapa[0])
+    for i in range(altura):
+        for j in range(largura):
+            if mapa[i][j] == "A":
+                inicio = (i, j)
+    longe = {inicio: 0}
+    fila = deque([inicio])
+    while fila:
+        i, j = fila.popleft()
+        if mapa[i][j] == "B":
+            return longe[(i, j)]
+        for x, y in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if 0 <= x < altura and 0 <= y < largura and mapa[x][y] != "#" and (x, y) not in longe:
+                longe[(x, y)] = longe[(i, j)] + 1
+                fila.append((x, y))
+    return -1
+'''
+dicas = ["O mapa também é um grafo: cada casa livre é um ponto, e os vizinhos são as quatro casas ao lado.", "Antes de olhar mapa[x][y], confira se x e y estão dentro do mapa. No Python, índice -1 não dá erro: ele pega o fim da lista.", "A primeira vez que a busca chega em B já é pelo caminho mais curto."]
+testes = [{args = [["A.#", "..B"]], sai = 3}, {args = [["A#B"]], sai = -1}, {args = [["AB"]], sai = 1}, {args = [["A..#", "##..", "B..."]], sai = 6}, {args = [["#B#", "#.#", "#A#"]], sai = 2}, {gera = '''args = [["A" + "." * 199] + ["." * 200] * 198 + ["." * 199 + "B"]]'''}]
+
+[[exercicio]]
+codigo = "py-dfs-1"
+conteudo = "DFS"
+nivel = 2
+titulo = "Até onde dá para ir"
+enunciado = "Há n cidades, de 1 a n, e estradas de mão dupla. Devolva, em ordem crescente, todas as cidades a que dá para chegar saindo de inicio. A própria cidade inicio entra na lista. Pode haver 50 000 cidades em fila."
+modo = "funcao"
+nome = "alcanca"
+parametros = "n, ligacoes, inicio"
+solucao = '''
+def alcanca(n, ligacoes, inicio):
+    vizinhos = [[] for _ in range(n + 1)]
+    for a, b in ligacoes:
+        vizinhos[a].append(b)
+        vizinhos[b].append(a)
+    visto = {inicio}
+    pilha = [inicio]
+    while pilha:
+        for w in vizinhos[pilha.pop()]:
+            if w not in visto:
+                visto.add(w)
+                pilha.append(w)
+    return sorted(visto)
+'''
+dicas = ["Vá o mais fundo que puder por um caminho. Quando não houver vizinho novo, volte.", "Marque cada cidade ao visitar, para não andar em círculos.", "Com recursão funciona em mapas pequenos, mas o Python para perto de 1000 chamadas. Troque por uma pilha: uma lista com append() e pop()."]
+testes = [{args = [5, [[1, 2], [2, 3], [4, 5]], 1], sai = [1, 2, 3]}, {args = [3, [], 2], sai = [2]}, {args = [4, [[1, 2], [2, 3], [3, 1], [3, 4]], 4], sai = [1, 2, 3, 4]}, {gera = '''args = [50000, [[i, i + 1] for i in range(1, 50000)], 1]'''}]
+
+[[exercicio]]
+codigo = "py-dfs-2"
+conteudo = "DFS"
+nivel = 3
+titulo = "Dá para andar em círculo?"
+enunciado = "Há n cidades, de 1 a n, e estradas de mão dupla. Devolva True se existe um jeito de sair de uma cidade e voltar a ela sem repetir nenhuma estrada. Se não existe, devolva False. Entre duas cidades há no máximo uma estrada."
+modo = "funcao"
+nome = "tem_ciclo"
+parametros = "n, ligacoes"
+solucao = '''
+def tem_ciclo(n, ligacoes):
+    vizinhos = [[] for _ in range(n + 1)]
+    for a, b in ligacoes:
+        vizinhos[a].append(b)
+        vizinhos[b].append(a)
+    visto = [False] * (n + 1)
+    for inicio in range(1, n + 1):
+        if visto[inicio]:
+            continue
+        visto[inicio] = True
+        pilha = [(inicio, 0)]
+        while pilha:
+            v, veio_de = pilha.pop()
+            for w in vizinhos[v]:
+                if w == veio_de:
+                    continue
+                if visto[w]:
+                    return True
+                visto[w] = True
+                pilha.append((w, v))
+    return False
+'''
+dicas = ["Se, durante a busca, você encontrar uma cidade já visitada por outro caminho, há um círculo.", "Cuidado com a cidade de onde você acabou de vir: ela já foi visitada, mas não conta.", "O mapa pode ter partes separadas. Comece uma busca em cada cidade ainda não visitada."]
+testes = [{args = [4, [[1, 2], [2, 3], [3, 1], [3, 4]]], sai = true}, {args = [4, [[1, 2], [2, 3], [3, 4]]], sai = false}, {args = [1, []], sai = false}, {args = [6, [[1, 2], [4, 5], [5, 6], [6, 4]]], sai = true}, {args = [5, [[1, 2], [1, 3], [1, 4], [1, 5]]], sai = false}]
+
+[[exercicio]]
+codigo = "py-componentes-1"
+conteudo = "Componentes"
+nivel = 2
+titulo = "Quantos grupos"
+enunciado = "Há n pessoas, de 1 a n. Cada par [a, b] diz que a e b se conhecem. Amigos de amigos contam como o mesmo grupo. Devolva quantos grupos existem. Quem não conhece ninguém forma um grupo sozinho."
+modo = "funcao"
+nome = "grupos"
+parametros = "n, pares"
+solucao = '''
+def grupos(n, pares):
+    vizinhos = [[] for _ in range(n + 1)]
+    for a, b in pares:
+        vizinhos[a].append(b)
+        vizinhos[b].append(a)
+    visto = [False] * (n + 1)
+    total = 0
+    for inicio in range(1, n + 1):
+        if visto[inicio]:
+            continue
+        total += 1
+        visto[inicio] = True
+        pilha = [inicio]
+        while pilha:
+            for w in vizinhos[pilha.pop()]:
+                if not visto[w]:
+                    visto[w] = True
+                    pilha.append(w)
+    return total
+'''
+dicas = ["Uma busca a partir de uma pessoa marca o grupo inteiro dela.", "Passe por todas as pessoas. Cada vez que achar uma ainda não marcada, é um grupo novo: some 1 e faça a busca."]
+testes = [{args = [5, [[1, 2], [2, 3], [4, 5]]], sai = 2}, {args = [3, []], sai = 3}, {args = [1, []], sai = 1}, {args = [4, [[1, 2], [3, 4], [2, 3]]], sai = 1}, {gera = '''args = [100000, [[i, i + 2] for i in range(1, 99999)]]'''}]
+
+[[exercicio]]
+codigo = "py-componentes-2"
+conteudo = "Componentes"
+nivel = 3
+titulo = "Ligar as cidades que faltam"
+enunciado = """
+Há n cidades, de 1 a n, e algumas estradas. O plano é construir o menor número de estradas para que dê para ir de qualquer cidade a qualquer outra. Todas as novas saem da cidade 1.
+
+Devolva as estradas novas na forma [1, c], em que c é a menor cidade de cada grupo que está separado da cidade 1. Ordene pelo c."""
+modo = "funcao"
+nome = "estradas_novas"
+parametros = "n, estradas"
+solucao = '''
+def estradas_novas(n, estradas):
+    vizinhos = [[] for _ in range(n + 1)]
+    for a, b in estradas:
+        vizinhos[a].append(b)
+        vizinhos[b].append(a)
+    visto = [False] * (n + 1)
+    novas = []
+    for inicio in range(1, n + 1):
+        if visto[inicio]:
+            continue
+        if inicio != 1:
+            novas.append([1, inicio])
+        visto[inicio] = True
+        pilha = [inicio]
+        while pilha:
+            for w in vizinhos[pilha.pop()]:
+                if not visto[w]:
+                    visto[w] = True
+                    pilha.append(w)
+    return novas
+'''
+dicas = ["Encontre os grupos, como em “Quantos grupos”.", "Se você passa pelas cidades em ordem, a primeira que aparece de cada grupo já é a menor dele."]
+testes = [{args = [5, [[1, 2], [3, 4]]], sai = [[1, 3], [1, 5]]}, {args = [2, [[1, 2]]], sai = []}, {args = [4, []], sai = [[1, 2], [1, 3], [1, 4]]}, {args = [6, [[6, 2], [5, 3], [1, 4]]], sai = [[1, 2], [1, 3]]}]
+
+# ---------- Dinâmica ----------
+
+[[exercicio]]
+codigo = "py-dp-1"
+conteudo = "Primeira DP"
+nivel = 1
+titulo = "Jeitos de subir a escada"
+enunciado = "Uma escada tem n degraus. A cada passo, você sobe 1 ou 2 degraus. Devolva de quantos jeitos diferentes dá para chegar ao topo. Com 3 degraus são 3: 1+1+1, 1+2 e 2+1. O n vai até 90."
+modo = "funcao"
+nome = "jeitos"
+parametros = "n"
+solucao = '''
+def jeitos(n):
+    ate = [1, 1]
+    for i in range(2, n + 1):
+        ate.append(ate[i - 1] + ate[i - 2])
+    return ate[n]
+'''
+dicas = ["O último passo veio do degrau n - 1 ou do degrau n - 2. Então jeitos(n) = jeitos(n - 1) + jeitos(n - 2).", "Com recursão pura, a mesma conta é refeita milhões de vezes. Com n = 90, não termina.", "Guarde cada resposta em uma lista, do degrau 0 até o n. Isso é programação dinâmica (DP)."]
+testes = [{args = [3], sai = 3}, {args = [1], sai = 1}, {args = [2], sai = 2}, {args = [10], sai = 89}, {args = [90], sai = 4660046610375530309}]
+
+[[exercicio]]
+codigo = "py-dp-2"
+conteudo = "Primeira DP"
+nivel = 2
+titulo = "Somar n com um dado"
+enunciado = """
+Você joga um dado de 6 lados quantas vezes quiser e soma os resultados. Devolva de quantos jeitos a soma pode dar n. A ordem conta: 1 e depois 2 é diferente de 2 e depois 1.
+
+O número fica enorme, então devolva o resto da divisão dele por 1 000 000 007. O n vai até 100 000."""
+modo = "funcao"
+nome = "jeitos_dado"
+parametros = "n"
+solucao = '''
+def jeitos_dado(n):
+    ate = [1] + [0] * n
+    for soma in range(1, n + 1):
+        for lado in range(1, 7):
+            if soma >= lado:
+                ate[soma] += ate[soma - lado]
+        ate[soma] %= 1_000_000_007
+    return ate[n]
+'''
+dicas = ["É a escada com 6 opções de passo em vez de 2.", "Comece com ate[0] = 1: há um jeito de somar 0, que é não jogar.", "Tire o resto (% 1_000_000_007) a cada soma, para os números não crescerem sem parar."]
+testes = [{args = [3], sai = 4}, {args = [1], sai = 1}, {args = [7], sai = 63}, {args = [10], sai = 492}, {gera = '''args = [100000]'''}]
+
+[[exercicio]]
+codigo = "py-moedas-1"
+conteudo = "Moedas"
+nivel = 2
+titulo = "Menos moedas"
+enunciado = "Devolva o menor número de moedas que somam exatamente o valor. Pode repetir moeda à vontade. Se não der, devolva -1. Com moedas [1, 3, 4] e valor 6, a resposta é 2: 3 + 3."
+modo = "funcao"
+nome = "menos_moedas"
+parametros = "moedas, valor"
+solucao = '''
+def menos_moedas(moedas, valor):
+    muito = float("inf")
+    menos = [0] + [muito] * valor
+    for soma in range(1, valor + 1):
+        for moeda in moedas:
+            if moeda <= soma and menos[soma - moeda] + 1 < menos[soma]:
+                menos[soma] = menos[soma - moeda] + 1
+    return menos[valor] if menos[valor] != muito else -1
+'''
+dicas = ["Pegar sempre a maior não serve: com [1, 3, 4] e valor 6, daria 4 + 1 + 1, que são 3 moedas.", "Calcule a resposta para 1, depois para 2, e assim até o valor.", "Para a soma s, tente terminar com cada moeda m: a resposta é 1 + a melhor de s - m. Fique com a menor."]
+testes = [{args = [[1, 3, 4], 6], sai = 2}, {args = [[5, 10], 3], sai = -1}, {args = [[2], 0], sai = 0}, {args = [[1, 5, 7], 11], sai = 3}, {args = [[7, 5], 24], sai = 4}, {gera = '''args = [[1, 5, 12, 25, 60], 50000]'''}]
+
+[[exercicio]]
+codigo = "py-moedas-2"
+conteudo = "Moedas"
+nivel = 3
+titulo = "De quantos jeitos dá para pagar"
+enunciado = "Devolva de quantos jeitos dá para formar o valor com as moedas, que podem repetir. A ordem não importa: 1 + 2 e 2 + 1 são o mesmo jeito. Com [1, 2, 5] e valor 5, são 4."
+modo = "funcao"
+nome = "jeitos_de_pagar"
+parametros = "moedas, valor"
+solucao = '''
+def jeitos_de_pagar(moedas, valor):
+    ate = [1] + [0] * valor
+    for moeda in moedas:
+        for soma in range(moeda, valor + 1):
+            ate[soma] += ate[soma - moeda]
+    return ate[valor]
+'''
+dicas = ["Se o laço das somas ficar por fora, 1 + 2 e 2 + 1 contam como dois jeitos.", "Ponha o laço das moedas por fora: primeiro tudo o que dá para fazer com a moeda 1, depois acrescente a 2, e assim por diante."]
+testes = [{args = [[1, 2, 5], 5], sai = 4}, {args = [[2], 3], sai = 0}, {args = [[3, 7], 0], sai = 1}, {args = [[2, 3, 5], 9], sai = 3}, {args = [[10, 25, 50], 100], sai = 6}]
+
+[[exercicio]]
+codigo = "py-grade-1"
+conteudo = "Grade"
+nivel = 2
+titulo = "Caminhos com obstáculos"
+enunciado = """
+O mapa é uma lista de textos do mesmo tamanho: . é casa livre e # é obstáculo. Você sai do canto de cima à esquerda e vai até o canto de baixo à direita, andando só para a direita ou para baixo.
+
+Devolva quantos caminhos existem."""
+modo = "funcao"
+nome = "caminhos"
+parametros = "mapa"
+solucao = '''
+def caminhos(mapa):
+    altura, largura = len(mapa), len(mapa[0])
+    jeitos = [[0] * largura for _ in range(altura)]
+    for i in range(altura):
+        for j in range(largura):
+            if mapa[i][j] == "#":
+                continue
+            if i == j == 0:
+                jeitos[i][j] = 1
+                continue
+            acima = jeitos[i - 1][j] if i > 0 else 0
+            esquerda = jeitos[i][j - 1] if j > 0 else 0
+            jeitos[i][j] = acima + esquerda
+    return jeitos[-1][-1]
+'''
+dicas = ["Só se chega a uma casa por cima ou pela esquerda. Então os caminhos dela são a soma dos dessas duas.", "Na casa com obstáculo, a conta é 0.", "Cuide das bordas: na primeira linha não há casa em cima. E se a primeira casa for um obstáculo, a resposta é 0."]
+testes = [{args = [["...", ".#.", "..."]], sai = 2}, {args = [["."]], sai = 1}, {args = [["..", ".."]], sai = 2}, {args = [[".#", "#."]], sai = 0}, {args = [["#."]], sai = 0}, {args = [["....", "....", "...."]], sai = 10}, {gera = '''args = [["." * 25] * 25]'''}]
+
+[[exercicio]]
+codigo = "py-grade-2"
+conteudo = "Grade"
+nivel = 2
+titulo = "O caminho mais barato"
+enunciado = "Cada casa da grade tem um custo. Você sai do canto de cima à esquerda e vai até o de baixo à direita, andando só para a direita ou para baixo, e paga o custo de cada casa em que pisa, contando a primeira e a última. Devolva o menor custo total."
+modo = "funcao"
+nome = "mais_barato"
+parametros = "grade"
+solucao = '''
+def mais_barato(grade):
+    custo = [linha[:] for linha in grade]
+    for i in range(len(grade)):
+        for j in range(len(grade[0])):
+            antes = []
+            if i > 0:
+                antes.append(custo[i - 1][j])
+            if j > 0:
+                antes.append(custo[i][j - 1])
+            custo[i][j] += min(antes, default=0)
+    return custo[-1][-1]
+'''
+dicas = ["É a mesma grade de antes, com uma troca: em vez de somar os dois caminhos, fique com o menor.", "Menor custo até a casa = custo dela + o menor entre a de cima e a da esquerda."]
+testes = [{args = [[[1, 3, 1], [1, 5, 1], [4, 2, 1]]], sai = 7}, {args = [[[5]]], sai = 5}, {args = [[[1, 2, 3]]], sai = 6}, {args = [[[1], [2], [3]]], sai = 6}, {args = [[[1, 9], [1, 1]]], sai = 3}, {gera = '''args = [[[(i * j) % 10 + 1 for j in range(200)] for i in range(200)]]'''}]
+
+[[exercicio]]
+codigo = "py-mochila-1"
+conteudo = "Mochila"
+nivel = 2
+titulo = "O que levar na mochila"
+enunciado = """
+Cada item é [peso, valor]. A mochila aguenta até capacidade. Cada item vai inteiro ou não vai, e só existe um de cada.
+
+Devolva o maior valor total que dá para levar."""
+modo = "funcao"
+nome = "mochila"
+parametros = "itens, capacidade"
+solucao = '''
+def mochila(itens, capacidade):
+    melhor = [0] * (capacidade + 1)
+    for peso, valor in itens:
+        for c in range(capacidade, peso - 1, -1):
+            melhor[c] = max(melhor[c], melhor[c - peso] + valor)
+    return melhor[capacidade]
+'''
+dicas = ["Para cada item há duas opções: levar ou deixar. Levando, sobra capacidade - peso para os outros.", "Use melhor[c] = o maior valor com capacidade c, e atualize item por item.", "Percorra as capacidades da maior para a menor. Da menor para a maior, o mesmo item entraria duas vezes."]
+testes = [{args = [[[2, 3], [3, 4], [4, 5]], 5], sai = 7}, {args = [[[5, 10]], 4], sai = 0}, {args = [[], 10], sai = 0}, {args = [[[1, 1], [3, 4], [4, 5], [5, 7]], 7], sai = 9}, {args = [[[2, 10]], 6], sai = 10}, {gera = '''args = [[[i % 23 + 1, (i * 37) % 101 + 1] for i in range(100)], 5000]'''}]
+
+[[exercicio]]
+codigo = "py-mochila-2"
+conteudo = "Mochila"
+nivel = 3
+titulo = "Dá para dividir em partes iguais?"
+enunciado = "Devolva True se dá para separar os números em dois grupos com a mesma soma. Se não dá, devolva False. Para [1, 5, 11, 5], dá: 11 de um lado e 1 + 5 + 5 do outro. Pode haver 100 números, então testar todas as divisões não termina."
+modo = "funcao"
+nome = "divide_igual"
+parametros = "numeros"
+solucao = '''
+def divide_igual(numeros):
+    total = sum(numeros)
+    if total % 2:
+        return False
+    somas = {0}
+    for numero in numeros:
+        somas |= {s + numero for s in somas if s + numero <= total // 2}
+    return total // 2 in somas
+'''
+dicas = ["Se o total for ímpar, não dá. Se for par, cada grupo precisa somar metade.", "É uma mochila com a capacidade igual à metade: dá para enchê-la exatamente?", "Guarde o conjunto de somas possíveis. Cada número novo cria somas novas a partir das antigas."]
+testes = [{args = [[1, 5, 11, 5]], sai = true}, {args = [[1, 2, 5]], sai = false}, {args = [[3, 3]], sai = true}, {args = [[1, 2]], sai = false}, {args = [[2, 2, 2]], sai = false}, {gera = '''args = [[i * 2 + 2 for i in range(99)] + [100]]'''}]
+
+# ---------- Números ----------
+
+[[exercicio]]
+codigo = "py-mdc-1"
+conteudo = "MDC"
+nivel = 1
+titulo = "Maior divisor comum"
+enunciado = "Devolva o maior número que divide a e b ao mesmo tempo. Os dois são positivos e podem ter 18 dígitos. O Python já tem math.gcd, mas aqui a ideia é escrever o seu."
+modo = "funcao"
+nome = "mdc"
+parametros = "a, b"
+solucao = '''
+def mdc(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+'''
+dicas = ["Testar todos os divisores levaria anos com números de 18 dígitos. Use o algoritmo de Euclides.", "O mdc de a e b é igual ao mdc de b e a % b.", "Repita a, b = b, a % b até b virar 0. A resposta é o a."]
+testes = [{args = [48, 18], sai = 6}, {args = [7, 13], sai = 1}, {args = [10, 10], sai = 10}, {args = [5, 100], sai = 5}, {args = [1000000000000000000, 999999999999999999], sai = 1}, {args = [600000000000000000, 400000000000000000], sai = 200000000000000000}]
+
+[[exercicio]]
+codigo = "py-mdc-2"
+conteudo = "MDC"
+nivel = 2
+titulo = "Quando os ônibus se encontram"
+enunciado = "Dois ônibus saem juntos do terminal. Um volta a cada a minutos, e o outro a cada b minutos. Devolva depois de quantos minutos os dois estarão de novo juntos no terminal. Os números podem ter 9 dígitos."
+modo = "funcao"
+nome = "encontro"
+parametros = "a, b"
+solucao = '''
+from math import gcd
+
+
+def encontro(a, b):
+    return a // gcd(a, b) * b
+'''
+dicas = ["Você quer o menor número que é múltiplo de a e de b ao mesmo tempo: o mmc.", "mmc = a × b ÷ mdc. Aqui pode usar from math import gcd.", "Use //, para o resultado continuar inteiro."]
+testes = [{args = [12, 18], sai = 36}, {args = [5, 7], sai = 35}, {args = [10, 10], sai = 10}, {args = [4, 12], sai = 12}, {args = [999999937, 999999929], sai = 999999866000004473}]
+
+[[exercicio]]
+codigo = "py-primos-1"
+conteudo = "Primos"
+nivel = 1
+titulo = "É primo?"
+enunciado = "Devolva True se n for primo e False se não for. Um primo só divide por 1 e por ele mesmo, e o 1 não é primo. O n pode chegar a 1 000 000 000 000."
+modo = "funcao"
+nome = "e_primo"
+parametros = "n"
+solucao = '''
+def e_primo(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+'''
+dicas = ["Teste os divisores a partir do 2. Se algum dividir, não é primo.", "Não precisa ir até n. Se n = a × b, um dos dois é menor ou igual à raiz de n. Pare quando d × d passar de n."]
+testes = [{args = [7], sai = true}, {args = [1], sai = false}, {args = [2], sai = true}, {args = [9], sai = false}, {args = [999999999989], sai = true}, {args = [999999999999], sai = false}, {args = [25], sai = false}]
+
+[[exercicio]]
+codigo = "py-primos-2"
+conteudo = "Primos"
+nivel = 2
+titulo = "Todos os primos até n"
+enunciado = "Devolva a lista de todos os primos de 2 até n, em ordem. O n pode chegar a 1 000 000. Use o crivo: em vez de testar cada número, risque os múltiplos."
+modo = "funcao"
+nome = "primos_ate"
+parametros = "n"
+solucao = '''
+def primos_ate(n):
+    primo = [True] * (n + 1)
+    primos = []
+    for i in range(2, n + 1):
+        if primo[i]:
+            primos.append(i)
+            for multiplo in range(i * i, n + 1, i):
+                primo[multiplo] = False
+    return primos
+'''
+dicas = ["Comece com todos marcados como primos. Ao chegar em um número ainda marcado, ele é primo: risque os múltiplos dele.", "range(i * i, n + 1, i) passa pelos múltiplos de i.", "Pode começar em i × i, porque os múltiplos menores já foram riscados pelos primos anteriores."]
+testes = [{args = [10], sai = [2, 3, 5, 7]}, {args = [2], sai = [2]}, {args = [1], sai = []}, {args = [30], sai = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]}, {gera = '''args = [1000000]'''}]
+
+[[exercicio]]
+codigo = "py-primos-3"
+conteudo = "Primos"
+nivel = 2
+titulo = "Quantos divisores"
+enunciado = "Devolva quantos números dividem n sem deixar resto, contando o 1 e o próprio n. Para 12, são 6: 1, 2, 3, 4, 6 e 12. O n pode chegar a 1 000 000 000 000."
+modo = "funcao"
+nome = "divisores"
+parametros = "n"
+solucao = '''
+def divisores(n):
+    total, d = 0, 1
+    while d * d <= n:
+        if n % d == 0:
+            total += 1 if d * d == n else 2
+        d += 1
+    return total
+'''
+dicas = ["Os divisores andam em pares: se 3 divide 12, então 12 ÷ 3 = 4 também divide.", "Basta ir até a raiz de n e contar 2 de cada vez.", "Quando d × d = n, o par é o mesmo número. Conte 1 só."]
+testes = [{args = [12], sai = 6}, {args = [1], sai = 1}, {args = [16], sai = 5}, {args = [13], sai = 2}, {args = [1000000000000], sai = 169}]
+
+[[exercicio]]
+codigo = "py-modulo-1"
+conteudo = "Módulo"
+nivel = 1
+titulo = "Que horas serão"
+enunciado = "Agora são h horas, de 0 a 23. Devolva que hora será daqui a n horas, também de 0 a 23. O n pode ser enorme, e também pode ser negativo: aí é para trás."
+modo = "funcao"
+nome = "que_horas"
+parametros = "h, n"
+solucao = '''
+def que_horas(h, n):
+    return (h + n) % 24
+'''
+dicas = ["Depois da 23 vem a 0. O resto da divisão por 24 faz essa volta.", "No Python, o resto com número negativo já sai positivo: -1 % 24 é 23."]
+testes = [{args = [22, 5], sai = 3}, {args = [0, 24], sai = 0}, {args = [3, -5], sai = 22}, {args = [10, 1000000000000], sai = 2}, {args = [0, -1], sai = 23}]
+
+[[exercicio]]
+codigo = "py-modulo-2"
+conteudo = "Módulo"
+nivel = 2
+titulo = "Potência gigante"
+enunciado = "Devolva o resto da divisão de a elevado a b por m. O b pode ter 18 dígitos, então multiplicar b vezes não termina. O Python já tem pow(a, b, m), mas aqui a ideia é escrever o seu."
+modo = "funcao"
+nome = "potencia"
+parametros = "a, b, m"
+solucao = '''
+def potencia(a, b, m):
+    resultado = 1 % m
+    a %= m
+    while b > 0:
+        if b % 2 == 1:
+            resultado = resultado * a % m
+        a = a * a % m
+        b //= 2
+    return resultado
+'''
+dicas = ["Elevar ao quadrado dobra o expoente: de a² vai para a⁴, depois a⁸. Em 60 passos você já passa de 18 dígitos.", "Se b é par, aᵇ = (a²)^(b/2). Se é ímpar, separe um a e multiplique no resultado.", "Tire o resto a cada multiplicação. Isso não muda a resposta e mantém os números pequenos."]
+testes = [{args = [3, 4, 5], sai = 1}, {args = [2, 10, 1000], sai = 24}, {args = [7, 0, 13], sai = 1}, {args = [5, 3, 1], sai = 0}, {args = [2, 1000000000000000000, 1000000007], sai = 719476260}, {args = [123456789, 987654321, 1000000007], sai = 652541198}]
+
+[[exercicio]]
+codigo = "py-combinatoria-1"
+conteudo = "Combinatória"
+nivel = 1
+titulo = "Quantas duplas e trios"
+enunciado = "Devolva de quantos jeitos dá para escolher k pessoas em um grupo de n, sem importar a ordem. De 4 pessoas saem 6 duplas. Se k for maior que n, a resposta é 0."
+modo = "funcao"
+nome = "escolhas"
+parametros = "n, k"
+solucao = '''
+def escolhas(n, k):
+    if k > n:
+        return 0
+    resultado = 1
+    for i in range(1, k + 1):
+        resultado = resultado * (n - k + i) // i
+    return resultado
+'''
+dicas = ["Se a ordem importasse, seriam n × (n - 1) × ... com k números. Como não importa, divida por k!.", "Fórmula: n! ÷ (k! × (n - k)!). O Python tem math.factorial e math.comb. Escreva a conta uma vez por conta própria.", "Use // para dividir. Com /, números grandes perdem precisão."]
+testes = [{args = [4, 2], sai = 6}, {args = [5, 0], sai = 1}, {args = [3, 5], sai = 0}, {args = [10, 3], sai = 120}, {args = [60, 30], sai = 118264581564861424}]
+
+[[exercicio]]
+codigo = "py-combinatoria-2"
+conteudo = "Combinatória"
+nivel = 2
+titulo = "Quantos anagramas"
+enunciado = "Devolva quantas ordens diferentes dá para fazer com as letras da palavra. Para “aba”, são 3. A palavra pode ter 100 letras, então não dá para montar todas: é preciso calcular."
+modo = "funcao"
+nome = "anagramas"
+parametros = "palavra"
+solucao = '''
+from collections import Counter
+from math import factorial
+
+
+def anagramas(palavra):
+    total = factorial(len(palavra))
+    for vezes in Counter(palavra).values():
+        total //= factorial(vezes)
+    return total
+'''
+dicas = ["Com todas as letras diferentes, são n! ordens.", "Se uma letra aparece 3 vezes, trocar essas 3 entre si não muda a palavra. Divida por 3!.", "Faça isso para cada letra: n! ÷ (a! × b! × ...), em que a, b... são as quantidades de cada letra."]
+testes = [{args = ["aba"], sai = 3}, {args = ["abc"], sai = 6}, {args = ["aaaa"], sai = 1}, {args = ["banana"], sai = 60}, {args = ["arara"], sai = 10}]
+
+[[exercicio]]
+codigo = "py-combinatoria-3"
+conteudo = "Combinatória"
+nivel = 3
+titulo = "Cem mil combinações"
+enunciado = """
+Cada pergunta é [n, k] e quer saber de quantos jeitos dá para escolher k itens entre n. Devolva uma lista com as respostas, cada uma como resto da divisão por 1 000 000 007.
+
+O n vai até 200 000, e são até 100 000 perguntas. Em todas, k não passa de n."""
+modo = "funcao"
+nome = "combinacoes"
+parametros = "perguntas"
+solucao = '''
+M = 1_000_000_007
+
+
+def combinacoes(perguntas):
+    maior = max((n for n, k in perguntas), default=0)
+    fat = [1] * (maior + 1)
+    for i in range(1, maior + 1):
+        fat[i] = fat[i - 1] * i % M
+    inverso = [1] * (maior + 1)
+    inverso[maior] = pow(fat[maior], M - 2, M)
+    for i in range(maior, 0, -1):
+        inverso[i - 1] = inverso[i] * i % M
+    return [fat[n] * inverso[k] % M * inverso[n - k] % M for n, k in perguntas]
+'''
+dicas = ["Calcule todos os fatoriais uma vez só, já com o resto, e guarde em uma lista.", "Com resto não dá para dividir. No lugar, multiplique pelo inverso: pow(x, M - 2, M), com M = 1 000 000 007, que é primo.", "Calcule o inverso só do maior fatorial e desça: inverso[i - 1] = inverso[i] × i."]
+testes = [{args = [[[4, 2], [5, 0], [10, 3]]], sai = [6, 1, 120]}, {args = [[[1, 1]]], sai = [1]}, {args = [[[40, 20]]], sai = [846527861]}, {gera = '''args = [[[200000 - i % 1000, i % 100000] for i in range(100000)]]'''}]

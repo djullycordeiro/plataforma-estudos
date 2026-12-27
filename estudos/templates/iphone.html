@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, titulo as titulo_grande %}
+{% block nome %}Widget do iPhone{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="folha">
+  {{ titulo_grande('iPhone') }}
+  <p>As tarefas da semana na Tela de Início, para marcar com um toque. O widget roda dentro do Scriptable, um aplicativo gratuito, e precisa do iOS 17 ou mais novo.</p>
+  {% if not casa %}<p class="saida">O iPhone não alcança o site que está só neste computador. Siga estes passos no endereço da internet.</p>{% endif %}
+
+  <ol class="passos">
+    <li>
+      <h2>Instale o Scriptable</h2>
+      <p><a href="https://apps.apple.com/br/app/scriptable/id1405459188" target="_blank" rel="noopener noreferrer">Abrir na App Store</a>. Depois, volte a esta página pelo iPhone.</p>
+    </li>
+    <li>
+      <h2>Copie o código</h2>
+      <p>No Scriptable, toque em <b>+</b>, cole o código e toque em <b>Done</b>. Segure o dedo no script novo, escolha <b>Rename</b> e chame de <b>Estudos</b>.</p>
+      <p class="acoes"><button class="botao" type="button" data-copiar="#script">Copiar o código</button> <span class="dica" role="status"></span></p>
+      <details class="dobra"><summary>Ver o código</summary><div class="campo"><label for="script">O código do widget</label><textarea id="script" readonly rows="12" spellcheck="false">{{ script }}</textarea></div></details>
+    </li>
+    <li>
+      <h2>Crie a chave</h2>
+      {% if chave %}
+      <p>Ela aparece só desta vez. Copie, volte ao Scriptable, toque em <b>Estudos</b> e cole quando ele pedir.</p>
+      <p class="chave" id="chave">{{ chave }}</p>
+      <p class="acoes"><button class="botao" type="button" data-copiar="#chave">Copiar a chave</button> <span class="dica" role="status"></span></p>
+      {% else %}
+      <p>A chave deixa o widget ler a semana e marcar tarefas, e mais nada. Ela não é a sua senha.{% if ligado %} Já existe uma. Se criar outra, a anterior para de funcionar.{% endif %}</p>
+      <div class="acoes">
+        <form method="post" action="{{ url_for('iphone.criar_chave') }}">{{ codigo() }}<button class="botao{% if ligado %} vazado{% endif %}">{{ 'Criar outra chave' if ligado else 'Criar a chave' }}</button></form>
+        {% if ligado %}<form method="post" action="{{ url_for('iphone.desligar') }}">{{ codigo() }}<button class="texto">Cancelar a chave</button></form>{% endif %}
+      </div>
+      {% endif %}
+    </li>
+    <li>
+      <h2>Ponha na Tela de Início</h2>
+      <p>Segure o dedo em um espaço vazio da tela e toque em <b>Editar</b>, <b>Adicionar Widget</b> e <b>Scriptable</b>. Escolha o tamanho: no grande cabem 11 tarefas, e no médio, 4. Depois segure o dedo no widget, toque em <b>Editar Widget</b> e, em <b>Script</b>, escolha <b>Estudos</b>.</p>
+    </li>
+  </ol>
+
+  <section class="grupo">
+    <h2>Como ele funciona</h2>
+    <ul class="itens">
+      <li>Toque na tarefa para marcar ou desmarcar. No site, ela muda na hora. As que não couberem estão no site.</li>
+      <li>O círculo rosa é de prioridade alta. O dia em rosa já passou.</li>
+      <li>O que você muda no site aparece no widget quando o iPhone decide atualizar, em geral em menos de uma hora. Para não esperar, toque na seta.</li>
+      <li>Sem internet, ele mostra a última lista e guarda as suas marcas para enviar depois.</li>
+      <li>Marcar pelo widget não soma tempo de estudo. Para isso, use o cronômetro.</li>
+    </ul>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='copiar.js') }}" defer></script>
+{% endblock %}

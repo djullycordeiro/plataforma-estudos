@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import gato, titulo as titulo_grande %}
+{% block nome %}Cursos{% endblock %}
+{% block corpo %}
+{% set vidro = {'salvo': 'pronta', 'fazendo': 'agora', 'concluido': 'feita'} %}
+<main id="conteudo">
+<div class="com-painel">
+  {{ titulo_grande(*titulo) }}
+
+  <div class="meio">
+    <nav class="abas" aria-label="Situação dos cursos">
+      {% for valor, nome in abas.items() %}<a href="{{ url_for('cursos.lista', ver=valor or None) }}"{% if valor == aba %} aria-current="page"{% endif %}>{{ nome }}{% if contagem[valor] %} <span>{{ contagem[valor] }}</span>{% endif %}</a>{% endfor %}
+
+    </nav>
+    {% for area, da_area in grupos %}
+    <section class="grupo">
+      <h2>{{ area }}</h2>
+      <ul class="linhas">
+        {% for c in da_area %}
+        <li class="linha sem-hora {{ vidro.get(c.situacao, 'depois') }}"><a href="{{ url_for('cursos.ver', codigo=c.codigo) }}">
+          <span class="vidrinho"></span>
+          <span class="o-que"><b>{{ c.nome }}</b> <span>{% if c.seu %}{{ c.plataforma }}{% else %}{{ c.plataforma }}, em {{ c.idioma }}, {{ c.selo }}{% if c.acesso %}, {{ c.acesso }}{% endif %}{% if c.prioridade %}, prioridade {{ PRIORIDADES[c.prioridade] }}{% endif %}{% endif %}</span></span>
+          <span class="estado">{{ situacoes[c.situacao] if c.situacao else c.tamanho }}</span></a></li>
+        {% endfor %}
+      </ul>
+      {% if area == 'AWS e Cloud' and not aba %}<p class="menores"><a href="#aws">O que é grátis e o que é pago na AWS</a></p>{% endif %}
+
+    </section>
+    {% else %}
+    <p class="nada">Nenhum curso aqui ainda. Abra um curso em “Todos” e escolha Salvar, Fazendo ou Concluído.</p>
+    {% endfor %}
+  </div>
+
+  <aside class="painel">
+    {{ gato('pausa' if vez else 'ciclo') }}
+    {% if vez %}
+    <h2>{{ vez.nome }}{% if vez.tamanho and not vez.situacao %}, {{ vez.tamanho }}{% endif %}</h2>
+    <p>{% if vez.situacao == 'fazendo' %}Você está fazendo este.{% elif vez.situacao == 'salvo' %}Você salvou este para depois.{% else %}Sugestão para começar: {{ vez.motivo }}.{% endif %}</p>
+    <div class="opcoes">
+      <a href="{{ url_for('cursos.ver', codigo=vez.codigo) }}"><b>{{ 'Continuar' if vez.situacao == 'fazendo' else 'Ver o curso' }}</b> <span>{{ 'abrir o curso ou marcar como concluído' if vez.situacao == 'fazendo' else 'o que ensina e o que pede' }}</span></a>
+      <a href="{{ url_for('cursos.novo') }}"><b>Acrescentar um curso</b> <span>que não está na lista</span></a>
+    </div>
+    {% else %}
+    <h2>As sugestões para começar já estão marcadas.</h2>
+    <p>Escolha o próximo na lista, pela prioridade.</p>
+    <div class="opcoes"><a href="{{ url_for('cursos.novo') }}"><b>Acrescentar um curso</b> <span>que não está na lista</span></a></div>
+    {% endif %}
+  </aside>
+
+  <footer class="parapeito">
+    <p>Os cursos recomendados são grátis, menos os que dizem “na assinatura” ou “só no plano anual”: esses pedem a assinatura do Skill Builder, da AWS. Vidro rosa-claro é concluído; rosa choque, fazendo; lavanda, salvo. Páginas oficiais lidas em {{ datas.longa(conferido) }} de {{ conferido.year }}.</p>
+  </footer>
+</div>
+
+{% if not aba %}
+<section class="sobre">
+  <h2 id="aws">O que é grátis e o que é pago na AWS</h2>
+  <dl>
+    {% for a in arquivo.aws %}<div><dt><a href="{{ a.link }}" target="_blank" rel="noopener noreferrer">{{ a.nome }}</a></dt><dd>{{ a.texto }}</dd></div>{% endfor %}
+
+  </dl>
+</section>
+<section class="sobre">
+  <h2>Conferidos e deixados de fora</h2>
+  <dl class="tres">
+    {% for f in arquivo.fora %}<div><dt><a href="{{ f.link }}" target="_blank" rel="noopener noreferrer">{{ f.nome }}</a></dt><dd>{{ f.texto }}</dd></div>{% endfor %}
+
+  </dl>
+</section>
+{% endif %}
+</main>
+{% endblock %}

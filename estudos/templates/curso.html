@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo %}
+{% block nome %}{{ c.nome }}{% endblock %}
+{% block corpo %}
+{% set botoes = {'salvo': 'Salvar', 'fazendo': 'Fazendo', 'concluido': 'Concluído'} %}
+{% set marcado = datas.ler_dia(c.marcado_em) %}
+<main id="conteudo" class="ficha">
+  <div class="principal">
+    <h1 class="nome">{{ c.nome }}</h1>
+    <p class="quando">
+      <a href="{{ url_for('cursos.lista') }}">Cursos</a>{% if not c.seu %}, {{ c.area }}{% endif %}{% if c.plataforma %}, {{ c.plataforma }}{% endif %}
+      {%- if marcado %}, <span class="{{ 'pede' if c.situacao == 'fazendo' else 'luz' }}">{{ situacoes[c.situacao] }}</span>, marcado em {{ datas.curta(marcado) }}/{{ marcado.year }}{% endif -%}
+    </p>
+    {% if c.resumo %}<p class="no-fim">{{ c.resumo }}</p>{% endif %}
+
+    <div class="acoes">
+      {% if c.link %}<a class="botao" href="{{ c.link }}" target="_blank" rel="noopener noreferrer">Abrir o curso</a>{% endif %}
+
+      <form method="post" action="{{ url_for('cursos.situacao', codigo=c.codigo) }}" class="escolha" aria-label="Situação do curso">
+        {{ codigo() }}
+        {% for valor, nome in botoes.items() %}<button name="situacao" value="{{ valor }}"{% if valor == c.situacao %} aria-pressed="true"{% endif %}>{{ 'Salvo' if valor == 'salvo' and c.situacao == 'salvo' else nome }}</button>{% endfor %}
+
+      </form>
+    </div>
+    <div class="menores">
+      {% if c.situacao != 'concluido' %}<a href="{{ url_for('tarefas.nova', curso=c.codigo) }}">Planejar</a>{% endif %}
+
+      {% if c.seu %}<a href="{{ url_for('cursos.remover', codigo=c.codigo) }}">Remover</a>
+      {% elif c.situacao %}<form method="post" action="{{ url_for('cursos.situacao', codigo=c.codigo) }}">{{ codigo() }}<button class="texto" name="situacao" value="nenhuma">Tirar da lista</button></form>{% endif %}
+
+    </div>
+
+    {% if not c.seu %}
+    <section>
+      <h2>Por que este curso</h2>
+      <p>{{ c.por_que }}</p>
+      <p class="dica">{% if c.prioridade %}Na sua ordem de estudo: {{ c.por_causa_de }}, prioridade {{ PRIORIDADES[c.prioridade] }}.{% else %}Fora da sua ordem de estudo. Entra pelo interesse em {{ c.por_causa_de }}.{% endif %}</p>
+    </section>
+    <section>
+      <h2>O que você vai aprender</h2>
+      <ul class="itens">{% for item in c.aprende %}<li>{{ item }}</li>{% endfor %}</ul>
+    </section>
+    <section>
+      <h2>Antes de começar</h2>
+      <p>{{ c.antes }}</p>
+      {% for a in antes %}<p class="dica">Antes deste, vale fazer <a href="{{ url_for('cursos.ver', codigo=a.codigo) }}">{{ a.nome }}</a>.</p>{% endfor %}
+
+    </section>
+    <section>
+      <h2>Certificado</h2>
+      <p>{{ c.certificado }}</p>
+    </section>
+    <p class="dica">Dados lidos na página oficial em {{ datas.longa(conferido) }} de {{ conferido.year }}. Preço, prazo e certificado podem mudar: confira lá antes de se inscrever.</p>
+    {% endif %}
+
+  </div>
+  {% if not c.seu %}
+  <aside class="dados">
+    <dl>
+      <div><dt>Preço</dt><dd>{{ c.preco }}</dd></div>
+      <div><dt>Duração</dt><dd>{{ c.duracao }}</dd></div>
+      {% if ritmo %}<div><dt>No seu ritmo</dt><dd>
+        {%- if ritmo.mais == 1 %}Cabe em uma semana{% elif ritmo.menos == ritmo.mais %}Umas {{ ritmo.mais }} semanas{% else %}De {{ ritmo.menos }} a {{ ritmo.mais }} semanas{% endif %}, se as {{ datas.horas(ritmo.por_semana) }} por semana que você informou fossem só para ele.</dd></div>{% endif %}
+
+      <div><dt>Idioma</dt><dd>{{ c.idioma|capitalize }}</dd></div>
+      <div><dt>Nível</dt><dd>{{ c.nivel|capitalize }}</dd></div>
+      <div><dt>Plataforma</dt><dd>{{ c.plataforma }}</dd></div>
+    </dl>
+  </aside>
+  {% endif %}
+
+</main>
+{% endblock %}

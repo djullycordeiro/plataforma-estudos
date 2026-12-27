@@ -1,0 +1,163 @@
+{
+  "nome": "SQL",
+  "apelido": "SQL",
+  "prioridade": 1,
+  "serve_para": ["estagio"],
+  "objetivo": "Escrever SELECT, JOIN, GROUP BY, subconsultas e modelagem básica sem consultar.",
+  "motivo": "Serve para dados, desenvolvimento e QA.",
+  "requisitos": "Nenhum.",
+  "criterio": "Você escreve a consulta sem olhar e explica cada parte dela.",
+  "etapas": [
+    {
+      "nome": "Consultar",
+      "conteudos": [
+        {
+          "titulo": "SELECT",
+          "no_fim": "No fim, você escolhe as colunas de uma tabela e explica o que é linha e o que é coluna.",
+          "material": ["SQLBolt, lição 1 | https://sqlbolt.com/lesson/select_queries_introduction"],
+          "exercicios": ["Tarefas da lição 1 | https://sqlbolt.com/lesson/select_queries_introduction"]
+        },
+        {
+          "titulo": "WHERE",
+          "no_fim": "No fim, você filtra números e textos com AND, OR, BETWEEN, IN e LIKE.",
+          "material": ["SQLBolt, lição 2 | https://sqlbolt.com/lesson/select_queries_with_constraints", "SQLBolt, lição 3 | https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2"],
+          "exercicios": ["Tarefas da lição 2 | https://sqlbolt.com/lesson/select_queries_with_constraints", "Tarefas da lição 3 | https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2"]
+        },
+        {
+          "titulo": "ORDER BY",
+          "no_fim": "No fim, você ordena o resultado, tira repetidos com DISTINCT e pega só os primeiros com LIMIT.",
+          "material": ["SQLBolt, lição 4 | https://sqlbolt.com/lesson/filtering_sorting_query_results"],
+          "exercicios": ["Tarefas da lição 4 | https://sqlbolt.com/lesson/filtering_sorting_query_results"]
+        },
+        {
+          "titulo": "Revisão",
+          "no_fim": "No fim, você resolve as consultas da revisão sem voltar às lições.",
+          "material": [],
+          "exercicios": ["Revisão de SELECT | https://sqlbolt.com/lesson/select_queries_review"]
+        }
+      ]
+    },
+    {
+      "nome": "Juntar",
+      "conteudos": [
+        {
+          "titulo": "INNER JOIN",
+          "no_fim": "No fim, você junta duas tabelas pela chave e diz quais linhas ficam de fora.",
+          "material": ["SQLBolt, lição 6 | https://sqlbolt.com/lesson/select_queries_with_joins"],
+          "exercicios": ["Tarefas da lição 6 | https://sqlbolt.com/lesson/select_queries_with_joins"]
+        },
+        {
+          "titulo": "LEFT JOIN",
+          "no_fim": "No fim, você escolhe entre INNER e LEFT JOIN e explica a diferença no resultado.",
+          "material": ["SQLBolt, lição 7 | https://sqlbolt.com/lesson/select_queries_with_outer_joins"],
+          "exercicios": ["Tarefas da lição 7 | https://sqlbolt.com/lesson/select_queries_with_outer_joins"]
+        },
+        {
+          "titulo": "NULL",
+          "no_fim": "No fim, você encontra valores vazios com IS NULL e explica por que = NULL não funciona.",
+          "material": ["SQLBolt, lição 8 | https://sqlbolt.com/lesson/select_queries_with_nulls"],
+          "exercicios": ["Tarefas da lição 8 | https://sqlbolt.com/lesson/select_queries_with_nulls"]
+        }
+      ]
+    },
+    {
+      "nome": "Resumir",
+      "conteudos": [
+        {
+          "titulo": "Expressões",
+          "no_fim": "No fim, você calcula colunas novas e dá nome a elas com AS.",
+          "material": ["SQLBolt, lição 9 | https://sqlbolt.com/lesson/select_queries_with_expressions"],
+          "exercicios": ["Tarefas da lição 9 | https://sqlbolt.com/lesson/select_queries_with_expressions"]
+        },
+        {
+          "titulo": "GROUP BY",
+          "no_fim": "No fim, você usa COUNT, SUM, AVG, MIN e MAX em cada grupo de linhas.",
+          "material": ["SQLBolt, lição 10 | https://sqlbolt.com/lesson/select_queries_with_aggregates"],
+          "exercicios": ["Tarefas da lição 10 | https://sqlbolt.com/lesson/select_queries_with_aggregates"]
+        },
+        {
+          "titulo": "HAVING",
+          "no_fim": "No fim, você filtra grupos com HAVING e explica por que WHERE não serve para isso.",
+          "material": ["SQLBolt, lição 11 | https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2"],
+          "exercicios": ["Tarefas da lição 11 | https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2"]
+        },
+        {
+          "titulo": "Ordem de execução",
+          "no_fim": "No fim, você põe as partes de uma consulta na ordem em que o banco executa.",
+          "material": ["SQLBolt, lição 12 | https://sqlbolt.com/lesson/select_queries_order_of_execution"],
+          "exercicios": ["Tarefas da lição 12 | https://sqlbolt.com/lesson/select_queries_order_of_execution"]
+        }
+      ]
+    },
+    {
+      "nome": "Aninhar",
+      "conteudos": [
+        {
+          "titulo": "Subconsulta",
+          "no_fim": "No fim, você usa o resultado de uma consulta dentro de outra.",
+          "material": ["SQLBolt, subconsultas | https://sqlbolt.com/topic/subqueries"],
+          "exercicios": ["Criado: refaça dois exercícios de JOIN usando subconsulta e compare os resultados"]
+        },
+        {
+          "titulo": "UNION",
+          "no_fim": "No fim, você junta e compara resultados com UNION, INTERSECT e EXCEPT.",
+          "material": ["SQLBolt, operações de conjunto | https://sqlbolt.com/topic/set_operations"],
+          "exercicios": ["Criado: escreva a mesma lista com UNION e com OR e diga quando elas diferem"]
+        }
+      ]
+    },
+    {
+      "nome": "Modelar",
+      "conteudos": [
+        {
+          "titulo": "Criar tabelas",
+          "no_fim": "No fim, você cria uma tabela com tipos, chave primária e restrições.",
+          "material": ["SQLBolt, lição 16 | https://sqlbolt.com/lesson/creating_tables"],
+          "exercicios": ["Tarefas da lição 16 | https://sqlbolt.com/lesson/creating_tables"]
+        },
+        {
+          "titulo": "Mudar linhas",
+          "no_fim": "No fim, você insere, corrige e apaga linhas sem atingir as erradas.",
+          "material": ["SQLBolt, lição 13 | https://sqlbolt.com/lesson/inserting_rows", "SQLBolt, lição 14 | https://sqlbolt.com/lesson/updating_rows", "SQLBolt, lição 15 | https://sqlbolt.com/lesson/deleting_rows"],
+          "exercicios": ["Tarefas da lição 13 | https://sqlbolt.com/lesson/inserting_rows", "Tarefas da lição 14 | https://sqlbolt.com/lesson/updating_rows", "Tarefas da lição 15 | https://sqlbolt.com/lesson/deleting_rows"]
+        },
+        {
+          "titulo": "Mudar tabelas",
+          "no_fim": "No fim, você acrescenta uma coluna e diz o que se perde ao apagar uma tabela.",
+          "material": ["SQLBolt, lição 17 | https://sqlbolt.com/lesson/altering_tables", "SQLBolt, lição 18 | https://sqlbolt.com/lesson/dropping_tables"],
+          "exercicios": ["Tarefas da lição 17 | https://sqlbolt.com/lesson/altering_tables", "Tarefas da lição 18 | https://sqlbolt.com/lesson/dropping_tables"]
+        },
+        {
+          "titulo": "Chaves",
+          "no_fim": "No fim, você desenha as tabelas deste site e explica para onde cada chave aponta.",
+          "material": ["O arquivo migracoes/001_inicio.sql deste projeto"],
+          "exercicios": ["Criado: desenhe as tabelas do site no papel, sem olhar, e confira com o arquivo"]
+        }
+      ]
+    },
+    {
+      "nome": "Sem olhar",
+      "conteudos": [
+        {
+          "titulo": "Banco real",
+          "no_fim": "No fim, você consulta uma base grande sem copiar exemplo.",
+          "material": ["Kaggle Learn, Intro to SQL | https://www.kaggle.com/learn/intro-to-sql"],
+          "exercicios": ["Exercícios do curso | https://www.kaggle.com/learn/intro-to-sql"]
+        },
+        {
+          "titulo": "Avançado",
+          "no_fim": "No fim, você usa funções de janela e explica quando elas trocam um GROUP BY.",
+          "material": ["Kaggle Learn, Advanced SQL | https://www.kaggle.com/learn/advanced-sql"],
+          "exercicios": ["Exercícios do curso | https://www.kaggle.com/learn/advanced-sql"]
+        },
+        {
+          "titulo": "Treino de 45 min",
+          "no_fim": "No fim, você escreve cinco consultas em 45 minutos sem consultar nada.",
+          "minutos": 45,
+          "material": [],
+          "exercicios": ["Criado: sorteie cinco tarefas do SQLBolt já feitas e refaça com o cronômetro"]
+        }
+      ]
+    }
+  ]
+}

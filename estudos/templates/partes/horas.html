@@ -1,0 +1,25 @@
+{# Os campos de "quanto tempo você tem": um por dia da semana e a hora de começar. #}
+{% macro horas(campos, erros) %}
+{% set opcoes = [0, 30] + range(60, 601, 30)|list %}
+{% for nome in datas.DIAS %}
+{% set dia = 'dia%d'|format(loop.index0) %}
+{% set atual = '' if campos.get(dia) is none else campos.get(dia)|string %}
+<div class="campo">
+  <label for="{{ dia }}">{{ nome|capitalize }}</label>
+  <select id="{{ dia }}" name="{{ dia }}">
+    <option value="">Não informado</option>
+    {% if atual.isdecimal() and atual|int not in opcoes %}<option value="{{ atual }}" selected>{{ datas.horas(atual|int) }}</option>{% endif %}
+
+    {% for m in opcoes %}<option value="{{ m }}"{% if atual == m|string %} selected{% endif %}>{{ datas.horas(m) if m else 'Nada' }}</option>{% endfor %}
+
+  </select>
+</div>
+{% endfor %}
+{% for nome, rotulo, dica in [('comeco', 'Começa às', 'Opcional'), ('comeco_fds', 'No fim de semana, às', 'Se for diferente')] %}
+<div class="campo">
+  <label for="{{ nome }}">{{ rotulo }}</label>
+  <input id="{{ nome }}" name="{{ nome }}" type="time" value="{{ campos.get(nome) or '' }}" aria-describedby="recado-{{ nome }}">
+  <span class="{{ 'erro' if erros.get(nome) else 'dica' }}" id="recado-{{ nome }}">{{ erros.get(nome) or dica }}</span>
+</div>
+{% endfor %}
+{% endmacro %}

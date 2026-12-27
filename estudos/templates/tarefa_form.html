@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, gato, titulo as titulo_grande %}
+{% from "partes/campos.html" import campo, texto, lista, aviso_de_erros %}
+{% from "partes/assuntos.html" import ideias as lista_de_ideias %}
+{% block nome %}{{ 'Nova tarefa' if nova else 'Editar tarefa' }}{% endblock %}
+{% block corpo %}
+{% set detalhes = ['prioridade', 'categoria', 'prazo', 'descricao', 'no_fim', 'material', 'exercicios'] %}
+<main id="conteudo" class="{{ 'com-painel' if ideias else 'folha' }}">
+  {{ titulo_grande('Nova' if nova else 'Editar', 'tarefa') }}
+  {% if ideias %}<div class="meio">{% endif %}
+
+  {{ aviso_de_erros(erros) }}
+  <form method="post" class="formulario">
+    {{ codigo() }}
+    {% if campos.get('conteudo_id') %}<input type="hidden" name="conteudo_id" value="{{ campos.get('conteudo_id') }}">{% endif %}
+
+    {{ campo('titulo', 'O que você vai estudar?', campos, erros, classe='inteiro', maxlength=120, required=true, autofocus=nova) }}
+    {{ campo('dia', 'Dia', campos, erros, 'date') }}
+    {{ campo('hora', 'Hora', campos, erros, 'time') }}
+    {{ campo('minutos', 'Minutos', campos, erros, 'number', min=5, max=480, step=5, inputmode='numeric') }}
+    {{ lista('de', 'Matéria ou trilha', origens, campos, erros, vazio='Nenhuma') }}
+    <details class="inteiro"{% if not nova or erros.keys()|select('in', detalhes)|list %} open{% endif %}>
+      <summary>Mais detalhes</summary>
+      <div class="formulario">
+        {{ lista('prioridade', 'Prioridade', [('1', 'Alta'), ('2', 'Média'), ('3', 'Baixa')], campos, erros, dica='Se faltar tempo, a baixa sai primeiro.') }}
+        {{ lista('categoria', 'Categoria', categorias.items(), campos, erros) }}
+        {{ campo('prazo', 'Prazo final', campos, erros, 'date', dica='Só se existir uma data limite.') }}
+        <div class="inteiro">{{ texto('no_fim', 'No fim, o que você deve conseguir fazer?', campos, erros, linhas=2) }}</div>
+        <div class="inteiro">{{ texto('descricao', 'Objetivo e observações', campos, erros) }}</div>
+        <div class="inteiro">{{ texto('material', 'Material', campos, erros, dica='Um por linha. Para pôr link: nome | https://...') }}</div>
+        <div class="inteiro">{{ texto('exercicios', 'Exercícios', campos, erros, dica='Um por linha. Diga de onde veio ou escreva “criado”.') }}</div>
+      </div>
+    </details>
+    <div class="acoes inteiro">
+      <button class="botao">{{ 'Pôr no plano' if nova else 'Salvar' }}</button>
+      <a class="botao vazado" href="{{ url_for('semana.ver') if nova else url_for('tarefas.ver', numero=tarefa.id) }}">Voltar</a>
+    </div>
+  </form>
+  {% if ideias %}
+  </div>
+  <aside class="painel">
+    {{ gato('pausa') }}
+    <h2>O que vale mais agora</h2>
+    {{ lista_de_ideias(ideias, dia=campos.get('dia') or None) }}
+  </aside>
+  {% endif %}
+</main>
+{% endblock %}

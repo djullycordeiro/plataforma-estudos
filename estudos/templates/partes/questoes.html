@@ -1,0 +1,51 @@
+{# Peças das telas de exercícios. #}
+
+{# Uma questão em uma linha: o nome, de onde veio e como ela está. A que volta mostra o dia, até ele chegar.
+   com_dono escreve também a matéria, para as listas que misturam várias. "detalhe" troca a linha de baixo. #}
+{% macro linha_questao(q, com_dono=false, detalhe=none) %}
+{% set espera = q.volta and q.volta > dia_de_hoje() %}
+<li class="linha sem-hora {{ {'nova': 'depois', 'certa': 'feita', 'refazer': 'depois' if espera else 'agora'}[q.estado] }}"><a href="{{ url_for('exercicios.ver', numero=q.id) }}">
+  <span class="vidrinho"></span>
+  <span class="o-que"><b>{{ q.titulo }}</b> <span>{{ detalhe or [q.dono if com_dono, NIVEIS.get(q.nivel), q.de if q.tipo == 'papel' or q.fonte]|select|join(', ') }}</span></span>
+  <span class="estado">
+    {%- if q.volta and espera %}volta {{ datas.curta(q.volta) }}
+    {%- elif q.volta %}{{ 'refazer' if q.estado == 'refazer' else 'conferir de novo' }}
+    {%- elif q.estado == 'certa' %}{{ 'aceita' if q.aceita else 'certa' }}
+    {%- elif q.comecada %}começada
+    {%- elif not q.conferida %}a conferir{% endif -%}
+  </span>
+</a></li>
+{% endmacro %}
+
+{# O recorte da prova. A imagem é preta no branco, e o CSS inverte para combinar com o fundo escuro. #}
+{% macro recorte(imagem, descricao) %}
+{% if imagem %}<div class="recorte" tabindex="0" role="group" aria-label="{{ descricao }}"><img src="{{ url_for('exercicios.recorte', nome=imagem.nome) }}" alt="{{ descricao }}" width="{{ (imagem.largura * 0.586)|int }}" height="{{ (imagem.altura * 0.586)|int }}" loading="lazy"></div>
+{% else %}<p class="nada">A imagem desta questão não está neste computador.</p>{% endif %}
+{% endmacro %}
+
+{% macro enunciado(q, imagens) %}
+<div class="enunciado">
+  {% if q.imagem %}{{ recorte(imagens.imagem, 'Enunciado de ' ~ q.titulo) }}{% endif %}
+  {{ q.enunciado|formatar }}
+  {% if q.figura %}{{ recorte(imagens.figura, 'Figura de ' ~ q.titulo) }}{% endif %}
+  {% if not (q.imagem or q.enunciado) %}<p class="nada">Falta o enunciado. Complete em “Editar”.</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro gabarito(q, imagens) %}
+<div class="gabarito">
+  {% if q.aviso %}<div class="alerta">{{ ('**Cuidado.** ' ~ q.aviso)|formatar }}</div>{% endif %}
+  {% if q.resposta %}<h3>Resposta</h3>{{ q.resposta|formatar }}{% endif %}
+  {% if q.resolucao %}<h3>Passo a passo</h3>{{ q.resolucao|formatar }}{% endif %}
+  {% if q.imagem_resolucao %}<h3>Gabarito da prova</h3>{{ recorte(imagens.imagem_resolucao, 'Gabarito de ' ~ q.titulo) }}{% endif %}
+  {% if not (q.resposta or q.resolucao or q.imagem_resolucao) %}<p class="nada">Ainda sem resposta. Complete em “Editar”.</p>{% endif %}
+</div>
+{% endmacro %}
+
+{# Um resultado de SQL ou uma tabela do treino. NULL aparece apagado, para não confundir com texto. #}
+{% macro tabela(colunas, linhas) %}
+<div class="tabela" tabindex="0" role="group" aria-label="Tabela"><table>
+  <thead><tr>{% for c in colunas %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for l in linhas %}<tr>{% for v in l %}<td>{% if v is none %}<i>NULL</i>{% else %}{{ v|round(2) if v is float else v }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% endmacro %}

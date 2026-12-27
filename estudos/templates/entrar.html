@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, vitral %}
+{% from "partes/campos.html" import campo %}
+{% block nome %}{{ 'Crie a sua senha' if primeira else 'Entrar' }}{% endblock %}
+{% block topo %}{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="tela-foco entrada">
+  {{ vitral('pausa' if primeira else 'foco', 0.5 if primeira else 0) }}
+  <section>
+    <h1>{{ 'Crie a sua senha' if primeira else 'Entre para estudar' }}</h1>
+    {% if primeira %}<p>É ela que protege tudo o que está aqui. Deixe o navegador guardar para você.</p>{% endif %}
+    <form method="post" action="{{ url_for('entrada.entrar') }}">
+      {{ codigo() }}
+      <input type="hidden" name="volta" value="{{ volta }}">
+      <input type="text" name="usuario" value="estudos" autocomplete="username" hidden>
+      {% if primeira %}
+      {{ campo('acesso', 'Código do primeiro acesso', {}, erros, required=true, maxlength=20, autocomplete='off', autocapitalize='characters', spellcheck='false') }}
+      {{ campo('senha', 'Senha nova', {}, erros, 'password', dica='Pelo menos 10 caracteres. Uma frase curta serve.', required=true, maxlength=200, autocomplete='new-password') }}
+      {{ campo('repetida', 'A senha de novo', {}, erros, 'password', required=true, maxlength=200, autocomplete='new-password') }}
+      {% else %}
+      {{ campo('senha', 'Senha', {}, erros, 'password', required=true, maxlength=200, autocomplete='current-password', autofocus=true) }}
+      {% endif %}
+      <button class="botao">{{ 'Criar e entrar' if primeira else 'Entrar' }}</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

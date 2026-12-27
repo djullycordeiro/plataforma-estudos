@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, vitral %}
+{% block nome %}Foco: {{ tarefa.titulo }}{% endblock %}
+{% block topo %}{% endblock %}
+{% block corpo %}
+{% set f = fase %}
+{% set frase = {'foco': 'para terminar' if f.ultimo else 'para o intervalo', 'pausa': 'de pausa longa' if f.longa else 'de pausa',
+                'volta': 'a pausa acabou', 'parada': 'em pausa'}[f.nome] %}
+{% set gatinho = {'foco': 'foco', 'pausa': 'ciclo' if f.longa else 'descanso', 'volta': 'pausa', 'parada': 'pausa'}[f.nome] %}
+<main id="conteudo" class="tela-foco" data-fase="{{ f.nome }}" data-restam="{{ f.restam }}" data-contados="{{ f.contados }}" data-meta="{{ sessao.meta }}"
+  data-tarefa="{{ tarefa.titulo }}" data-frase="{{ frase }}" data-gatinho="{{ url_for('static', filename='gatinho/' ~ gatinho ~ '.svg') }}"
+  data-som="{{ pomodoro.som }}" data-avisos="{{ pomodoro.avisos }}">
+  {{ vitral(gatinho, (f.contados / sessao.meta)|round(4)) }}
+  <section>
+    <h1 class="relogio" role="timer" aria-label="Tempo que falta">
+      {%- for c in '%02d:%02d'|format(f.restam // 60, f.restam % 60) %}<span>{{ c }}</span>{% endfor -%}
+    </h1>
+    <p><b>{{ frase }}</b><br><a href="{{ url_for('tarefas.ver', numero=tarefa.id) }}">{{ tarefa.titulo }}{% if f.total > 1 %}, ciclo {{ f.ciclo }} de {{ f.total }}{% else %}, {{ tarefa.minutos }} min{% endif %}</a>
+      {% if aula %}<br><a href="{{ url_for('trilhas.conteudo', numero=tarefa.conteudo_id) }}">Ler a aula{% if exercicios %} e fazer {{ exercicios }} {{ 'exercício' if exercicios == 1 else 'exercícios' }}{% endif %}</a>
+      {% elif exercicios %}<br><a href="{{ url_for('trilhas.conteudo', numero=tarefa.conteudo_id) }}#exercicios">{{ exercicios }} {{ 'exercício' if exercicios == 1 else 'exercícios' }} para resolver</a>{% endif %}</p>
+    <div class="botoes">
+      <form method="post" action="{{ url_for('foco.pausar' if f.nome == 'foco' else 'foco.retomar') }}" data-troca>{{ codigo() }}<button class="botao">{{ {'foco': 'Pausar', 'pausa': 'Pular a pausa', 'volta': 'Voltar ao foco', 'parada': 'Retomar'}[f.nome] }}</button></form>
+      <form method="post" action="{{ url_for('foco.pausar') }}" data-troca>{{ codigo() }}<input type="hidden" name="depois" value="fim"><button class="botao vazado">Encerrar</button></form>
+    </div>
+    <button class="texto minimizar" type="button" hidden>Minimizar</button>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='foco.js') }}" defer data-relogio="{{ url_for('static', filename='segundos.js') }}"></script>
+{% endblock %}

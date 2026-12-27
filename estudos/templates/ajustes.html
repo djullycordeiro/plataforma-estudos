@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, titulo as titulo_grande %}
+{% from "partes/campos.html" import campo, caixa %}
+{% block nome %}Ajustes{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="folha">
+  {{ titulo_grande('Ajustes') }}
+
+  <section class="grupo" id="ciclos-do-foco">
+    <h2>Foco e pausas</h2>
+    <p class="dica">O tempo de foco conta como estudo, e o das pausas não. Depois de alguns ciclos, a pausa é longa. Na tela de foco, o botão Minimizar abre uma janelinha que fica por cima dos outros programas. Ele aparece no Chrome e no Edge, no computador.</p>
+    <form method="post" action="{{ url_for('ajustes.foco') }}" class="formulario">
+      {{ codigo() }}
+      <div class="inteiro">{{ caixa('ligado', 'Dividir a sessão em ciclos', campos) }}</div>
+      {{ campo('foco', 'Foco, em minutos', campos, erros, 'number', min=5, max=120, inputmode='numeric') }}
+      {{ campo('ciclos', 'Ciclos até a pausa longa', campos, erros, 'number', min=2, max=12, inputmode='numeric') }}
+      {{ campo('pausa', 'Pausa curta, em minutos', campos, erros, 'number', min=1, max=60, inputmode='numeric') }}
+      {{ campo('pausa_longa', 'Pausa longa, em minutos', campos, erros, 'number', min=1, max=120, inputmode='numeric') }}
+      <div class="inteiro">
+        {{ caixa('som', 'Tocar um som quando o foco ou a pausa acabar', campos) }}
+        {{ caixa('avisos', 'Mostrar um aviso do navegador', campos, dica='O navegador vai pedir a sua permissão. No celular, só o som funciona.') }}
+      </div>
+      <div class="acoes inteiro"><button class="botao vazado">Guardar</button></div>
+    </form>
+  </section>
+
+  <section class="grupo" id="codeforces">
+    <h2>Codeforces</h2>
+    <p class="dica">Com o seu usuário, o site vê quais envios passaram e marca aqui. Ele só lê o que já é público e não usa a sua senha. Os envios feitos no grupo da MFP não aparecem para ele: esses você marca na página da questão.</p>
+    <form method="post" action="{{ url_for('ajustes.codeforces') }}" class="mini em-linha">
+      {{ codigo() }}
+      {{ campo('usuario', 'Seu usuário', campos, erros, maxlength=24, autocomplete='off', spellcheck='false') }}
+      <button class="botao vazado">Guardar</button>
+    </form>
+  </section>
+
+  <section class="grupo" id="iphone">
+    <h2>iPhone</h2>
+    <p class="dica">As tarefas da semana em um widget na Tela de Início, para marcar com um toque.{% if ligado %} A chave dele já foi criada.{% endif %}</p>
+    <p><a class="botao vazado" href="{{ url_for('iphone.ver') }}">{{ 'Ver os passos' if ligado else 'Pôr no iPhone' }}</a></p>
+  </section>
+
+  <section class="grupo" id="copia">
+    <h2>Seus dados</h2>
+    <p class="dica">Baixa um arquivo com as suas tarefas, tentativas, notas e provas. Guarde um de vez em quando. O site também faz uma cópia por dia, mas ela fica no mesmo lugar que ele.</p>
+    <form method="post" action="{{ url_for('ajustes.copia') }}">{{ codigo() }}<button class="botao vazado">Baixar uma cópia</button></form>
+  </section>
+
+  {% if config.ENDERECO %}
+  <section class="grupo" id="senha-do-site">
+    <h2>Senha</h2>
+    <p class="dica">Ao trocar, os outros aparelhos saem do site e pedem a senha nova.</p>
+    <form method="post" action="{{ url_for('ajustes.trocar_senha') }}" class="formulario">
+      {{ codigo() }}
+      <input type="text" name="usuario_do_site" value="estudos" autocomplete="username" hidden>
+      {{ campo('atual', 'Senha de agora', {}, erros, 'password', required=true, maxlength=200, autocomplete='current-password', classe='inteiro') }}
+      {{ campo('nova', 'Senha nova', {}, erros, 'password', required=true, maxlength=200, autocomplete='new-password') }}
+      {{ campo('repetida', 'A senha nova de novo', {}, erros, 'password', required=true, maxlength=200, autocomplete='new-password') }}
+      <div class="acoes inteiro"><button class="botao vazado">Trocar a senha</button></div>
+    </form>
+    <form method="post" action="{{ url_for('entrada.sair') }}">{{ codigo() }}<button class="texto">Sair deste aparelho</button></form>
+  </section>
+  {% endif %}
+</main>
+<script src="{{ url_for('static', filename='ajustes.js') }}" defer></script>
+{% endblock %}

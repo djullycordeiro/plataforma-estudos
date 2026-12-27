@@ -1,0 +1,81 @@
+{# Peças pequenas usadas em várias telas. #}
+
+{# O campo escondido que prova que o formulário saiu deste site (veja seguranca.py). #}
+{% macro codigo() %}<input type="hidden" name="codigo" value="{{ codigo_do_formulario() }}">{% endmacro %}
+
+{# Título grande de uma linha no computador e duas no celular. "cor" vale para a segunda parte. #}
+{% macro titulo(um, dois='', cor='luz') %}
+{% set junto = largura((um ~ ' ' ~ dois)|trim|upper) %}
+{% set maior = [largura(um|upper), largura(dois|upper)]|max %}
+<div class="cabeca"><h1 class="titulo{% if junto > 13 %} dupla{% endif %}" style="--junto: {{ junto }}; --maior: {{ maior }}">
+  <span>{{ um }}</span>{% if dois %} <span class="{{ cor }}">{{ dois }}</span>{% endif %}
+
+</h1></div>
+{% endmacro %}
+
+{# Duas linhas com a mesma largura, como "Faltam 2h10". Se a segunda for palavra, também fica em maiúsculas. #}
+{% macro placar(um, dois, palavra=false) %}
+<div class="cabeca"><h1 class="placar" style="--um: {{ largura(um|upper) }}; --dois: {{ largura(dois|upper if palavra else dois) }}">
+  <span class="um">{{ um }}</span> <span class="dois{% if palavra %} palavra{% endif %}">{{ dois }}</span>
+</h1></div>
+{% endmacro %}
+
+{# O gatinho é enfeite: quem usa leitor de tela não precisa ouvir falar dele. #}
+{% macro gato(estado, classe='') %}
+<img class="gato {{ classe }}" src="{{ url_for('static', filename='gatinho/' ~ estado ~ '.svg') }}" alt="" width="300" height="300">
+{% endmacro %}
+
+{# A janela grande do Foco. "luz" vai de 0 a 1 e diz até onde ela está acesa. #}
+{% macro vitral(estado, luz=0) %}
+<div class="vitral {{ estado }}" style="--luz: {{ luz }}">
+  <svg viewBox="-3 -3 290 448" aria-hidden="true">
+    <defs>
+      <path id="arco" d="M0 442V246A284 284 0 0 1 142 0A284 284 0 0 1 284 246V442Z"/>
+      <clipPath id="dentro-do-arco"><use href="#arco"/></clipPath>
+    </defs>
+    <use href="#arco" class="vidro-de-fundo"/>
+    <g clip-path="url(#dentro-do-arco)">
+      <rect class="luz" width="284" height="442"/>
+      {% if estado == 'ciclo' %}
+      {% for fila in range(6) %}{% for q in range(4) %}<rect class="quadro t{{ (q * 2 + fila * 3 + (q > 1)|int) % 4 }}" x="{{ q * 71 }}" y="{{ fila * 74 - 2 }}" width="71" height="74"/>{% endfor %}{% endfor %}
+
+      {% endif %}
+      {% if estado == 'descanso' %}
+      <rect class="barra" y="96" width="284" height="12"/>
+      {% else %}
+      <path class="linhas" d="M71 0V442M142 0V442M213 0V442M0 72H284M0 146H284M0 220H284M0 294H284M0 368H284"/>
+      {% endif %}
+    </g>
+    <use href="#arco" class="moldura"/>
+  </svg>
+  {{ gato(estado) }}
+</div>
+{% endmacro %}
+
+{# As saídas para uma tarefa que não foi feita. A primeira é a recomendada. #}
+{% macro decidir(t, opcoes) %}
+<form class="opcoes" method="post" action="{{ url_for('semana.decidir', numero=t.id) }}">
+  {{ codigo() }}
+  {% for o in opcoes %}
+  <button name="acao" value="{{ o.acao }}"><b>{{ o.nome }}</b> <span>{{ o.frase }}</span></button>
+  {% endfor %}
+</form>
+{% endmacro %}
+
+{# Título de um material ou exercício, com o link de onde ele veio. #}
+{% macro referencia(titulo, link) %}
+{% if link %}<a href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ titulo }}</a>{% else %}{{ titulo }}{% endif %}
+{% endmacro %}
+
+{# Uma tarefa em uma linha: hora, nome, duração e estado. #}
+{% macro linha(t, vez=None) %}
+{% set estado = 'feita' if t.situacao == 'feita' else 'cortada' if t.situacao == 'cortada' else 'atrasada' if t.atrasada
+                else 'agora' if vez and vez.id == t.id else 'depois' %}
+{% set nome = {'feita': 'feita', 'cortada': 'cortada', 'atrasada': 'não feita', 'agora': 'agora'}.get(estado, 'em andamento' if t.situacao == 'andamento' else '') %}
+<li class="linha {{ estado }}"><a href="{{ url_for('tarefas.ver', numero=t.id) }}">
+  <span class="vidrinho"></span>
+  <time>{{ t.hora or '' }}</time>
+  <span class="o-que"><b>{{ t.titulo }}</b> <span>{{ t.minutos }} min{% if t.origem and t.origem != t.titulo %}, {{ t.origem }}{% endif %}</span></span>
+  <span class="estado">{{ nome }}</span>
+</a></li>
+{% endmacro %}

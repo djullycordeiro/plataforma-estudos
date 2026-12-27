@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, decidir, referencia %}
+{% from "partes/questoes.html" import linha_questao %}
+{% block nome %}{{ t.titulo }}{% endblock %}
+{% block corpo %}
+{% set aberta = t.situacao in ('pendente', 'andamento') %}
+<main id="conteudo" class="ficha">
+  <div class="principal">
+    <h1 class="nome">{{ t.titulo }}</h1>
+    <p class="quando">
+      {%- if t.data %}{{ datas.completa(t.data) }}{% if t.hora %}, às {{ t.hora }}{% endif %}{% else %}Ainda sem dia{% endif %}, {{ t.minutos }} min
+      {%- if t.situacao == 'feita' %}, <span class="luz">feita</span>{% elif t.situacao == 'cortada' %}, fora do plano{% elif t.atrasada %}, <span class="pede">não feita</span>{% elif t.situacao == 'andamento' %}, em andamento{% endif -%}
+    </p>
+    {% if t.no_fim %}<p class="no-fim">{{ t.no_fim }}</p>{% endif %}
+
+    {% if aberta %}
+    <div class="acoes">
+      {% if em_foco %}<a class="botao" href="{{ url_for('foco.ver') }}">Voltar ao foco</a>
+      {% else %}<form method="post" action="{{ url_for('foco.comecar', numero=t.id) }}">{{ codigo() }}<button class="botao">{{ 'Continuar' if t.estudados else 'Começar' }}</button></form>{% endif %}
+
+      <form method="post" action="{{ url_for('tarefas.situacao', numero=t.id) }}" class="ja-fiz">
+        {{ codigo() }}
+        {% if not em_foco %}<label for="minutos">Já estudei</label> <input id="minutos" name="minutos" type="number" min="0" max="960" value="{{ t.falta }}" inputmode="numeric"> <span>min</span>{% endif %}
+
+        <button class="botao vazado" name="situacao" value="feita">Marcar como feita</button>
+      </form>
+    </div>
+    {% if conteudo and conteudo.aula %}<p class="menores"><a href="{{ url_for('trilhas.conteudo', numero=conteudo.id) }}">Ler a aula de {{ conteudo.titulo }}</a></p>{% endif %}
+
+    {% if opcoes %}
+    <section>
+      <h2>Ela não foi feita no dia. O que fazer?</h2>
+      {{ decidir(t, opcoes) }}
+    </section>
+    {% endif %}
+    {% else %}
+    <form method="post" action="{{ url_for('tarefas.situacao', numero=t.id) }}" class="acoes">
+      {{ codigo() }}
+      <button class="botao vazado" name="situacao" value="pendente">{{ 'Marcar como pendente' if t.situacao == 'feita' else 'Voltar para o plano' }}</button>
+    </form>
+    {% endif %}
+
+    {% if questoes %}
+    <section>
+      <h2>Exercícios</h2>
+      <ul class="linhas">{% for q in questoes[:5] %}{{ linha_questao(q) }}{% endfor %}</ul>
+      {% if questoes|length > 5 %}<p class="menores"><a href="{{ url_for('trilhas.conteudo', numero=t.conteudo_id) }}#exercicios">Ver todos, com {{ questoes|length }}</a></p>{% endif %}
+
+    </section>
+    {% endif %}
+    {% if t.descricao %}<section><h2>Objetivo e observações</h2><p class="escrito">{{ t.descricao }}</p></section>{% endif %}
+    {% if material %}<section><h2>Material</h2><ul class="itens">{% for nome, link in material %}<li>{{ referencia(nome, link) }}</li>{% endfor %}</ul></section>{% endif %}
+    {% if exercicios %}<section><h2>{{ 'Mais, fora daqui' if questoes else 'Exercícios' }}</h2><ul class="itens">{% for nome, link in exercicios %}<li>{{ referencia(nome, link) }}</li>{% endfor %}</ul></section>{% endif %}
+
+  </div>
+  <aside class="dados">
+    <dl>
+      <div><dt>Estudado</dt><dd>{{ datas.horas(t.estudados) }} de {{ datas.horas(t.minutos) }}</dd></div>
+      <div><dt>Prioridade</dt><dd>{{ PRIORIDADES[t.prioridade] }}</dd></div>
+      <div><dt>Categoria</dt><dd>{{ categorias[t.categoria]|lower }}</dd></div>
+      {% if t.trilha_id %}<div><dt>Trilha</dt><dd><a href="{{ url_for('trilhas.ver', numero=t.trilha_id) }}">{{ t.origem }}</a></dd></div>{% endif %}
+      {% if t.disciplina_id %}<div><dt>Matéria</dt><dd><a href="{{ url_for('materias.ver', numero=t.disciplina_id) }}">{{ t.origem }}</a></dd></div>{% endif %}
+      {% if conteudo %}<div><dt>Conteúdo</dt><dd><a href="{{ url_for('trilhas.conteudo', numero=conteudo.id) }}">{{ conteudo.titulo }}</a></dd></div>{% endif %}
+      {% if t.prazo %}<div><dt>Prazo final</dt><dd>{{ datas.longa(datas.ler_dia(t.prazo)) }}</dd></div>{% endif %}
+    </dl>
+    <p class="menores"><a href="{{ url_for('tarefas.editar', numero=t.id) }}">Editar</a> <a href="{{ url_for('tarefas.remover', numero=t.id) }}">Remover</a></p>
+  </aside>
+</main>
+{% endblock %}

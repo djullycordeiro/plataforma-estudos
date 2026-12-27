@@ -1,0 +1,32 @@
+{# A rosácea do dia. As posições vêm de vitral.py; as cores, do estilo.css, pelo estado de cada pétala. #}
+<div class="rosacea q{{ [rosacea.quantas, 8]|min }}">
+  <svg viewBox="-344 -344 688 688" aria-hidden="true">
+    <defs>
+      <radialGradient id="brilho"><stop offset="0" stop-color="#FF9CC8" stop-opacity=".3"/><stop offset="1" stop-color="#FF9CC8" stop-opacity="0"/></radialGradient>
+      <g id="petala">
+        {% for caco in rosacea.forma.cacos %}<path class="caco c{{ loop.index0 % 4 }}" d="{{ caco }}"/>{% endfor %}
+
+        <path class="miolo" d="{{ rosacea.forma.miolo }}"/><path class="contorno" d="{{ rosacea.forma.contorno }}"/>
+      </g>
+    </defs>
+    <circle class="parede" r="330"/><circle class="aro" r="342"/><circle class="aro fino" r="318"/>
+    {% for x, y in rosacea.bolinhas %}<circle class="bolinha" cx="{{ x }}" cy="{{ y }}" r="24"/>{% endfor %}
+
+    {% for p in rosacea.petalas if p.estado == 'feita' %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="176" fill="url(#brilho)"/>{% endfor %}
+
+    {% for p in rosacea.petalas %}
+    {% if p.tarefa %}<a href="{{ url_for('tarefas.ver', numero=p.tarefa.id) }}" tabindex="-1">{% endif %}
+    <use class="petala {{ p.estado }}" href="#petala" transform="rotate({{ p.giro }})"/>
+    {% if p.tarefa %}</a>{% endif %}
+
+    {% endfor %}
+    <circle class="centro" r="76"/>
+  </svg>
+  <p class="conta"><span aria-hidden="true">{{ feitas }}/{{ tarefas|length }}</span><span class="so-leitor">{{ feitas }} de {{ tarefas|length }} sessões feitas</span></p>
+  <ol class="nomes">
+    {% for p in rosacea.petalas if p.tarefa %}
+    <li class="{{ p.estado }}" style="left: {{ p.esquerda }}%; top: {{ p.topo }}%"><a href="{{ url_for('tarefas.ver', numero=p.tarefa.id) }}" title="{{ p.tarefa.titulo }}">
+      <b>{{ p.tarefa.titulo }}</b> <span>{{ 'agora' if p.estado == 'agora' else p.tarefa.minutos ~ ' min' }}</span></a></li>
+    {% endfor %}
+  </ol>
+</div>

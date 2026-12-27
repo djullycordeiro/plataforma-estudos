@@ -1,0 +1,1 @@
+"""Uma tela por arquivo. Cada um junta os dados e escolhe o template; as regras ficam em plano.py."""

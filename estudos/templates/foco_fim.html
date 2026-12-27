@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, vitral %}
+{% block nome %}Terminou {{ tarefa.titulo }}?{% endblock %}
+{% block topo %}{% endblock %}
+{% block corpo %}
+{% set completa = contados >= sessao.meta %}
+{% set ciclos = sessao.ciclos + completa|int %}
+<main id="conteudo" class="tela-foco" data-fase="fim" data-restam="0" data-contados="{{ contados }}" data-meta="{{ sessao.meta }}"
+  data-tarefa="{{ tarefa.titulo }}" data-frase="Você terminou a tarefa?" data-gatinho="{{ url_for('static', filename='gatinho/' ~ ('ciclo' if completa else 'pausa') ~ '.svg') }}"
+  data-som="{{ pomodoro.som }}" data-avisos="{{ pomodoro.avisos }}">
+  {{ vitral('ciclo' if completa else 'pausa', 1 if completa else (contados / sessao.meta)|round(4)) }}
+  <section>
+    <h1 class="relogio">{% for c in datas.placar(contados // 60) %}<span>{{ c }}</span>{% endfor %}</h1>
+    <p><b>de {{ tarefa.titulo }}{% if ciclos > 1 %}, em {{ ciclos }} ciclos{% endif %}</b><br>Você terminou a tarefa?</p>
+    <form class="botoes" method="post" action="{{ url_for('foco.encerrar') }}">
+      {{ codigo() }}
+      <button class="botao" name="terminou" value="sim">Terminei</button>
+      <button class="botao vazado" name="terminou" value="nao">Continuo depois</button>
+    </form>
+    {% if not completa %}
+    <form method="post" action="{{ url_for('foco.retomar') }}" data-troca>{{ codigo() }}<button class="texto">Voltar ao foco</button></form>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

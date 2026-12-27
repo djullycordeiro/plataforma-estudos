@@ -1,0 +1,2131 @@
+# Questões do LeetCode (https://leetcode.com/problemset), escolhidas para treinar cada assunto da trilha.
+#
+# Os enunciados aqui são resumos com outras palavras, e os testes e as soluções foram feitos para este
+# site. O original está no link que a página da questão mostra: "endereco" é o fim do endereço dele.
+# A função tem o mesmo nome e recebe os mesmos parâmetros que lá, então o código serve nos dois lugares.
+#
+# Os campos são os mesmos de 02_algoritmos.toml, com estes a mais:
+# numero  o número da questão no LeetCode
+# juiz    código que decide se a resposta está certa, quando há mais de uma possível
+
+trilha = "Algoritmos"
+tipo = "python"
+fonte = "leetcode"
+
+[[exercicio]]
+codigo = "lc-412"
+conteudo = "Laços"
+nivel = 1
+titulo = "Fizz Buzz"
+numero = 412
+endereco = "fizz-buzz"
+enunciado = '''
+Devolva uma lista de textos com os números de 1 até n, com três trocas: os múltiplos de 3 viram `Fizz`, os múltiplos de 5 viram `Buzz`, e os múltiplos dos dois viram `FizzBuzz`.
+
+**Recebe:** n, até 10 mil.
+
+**Devolve:** a lista. Os números também vão como texto: `"1"`, e não `1`.'''
+modo = "funcao"
+nome = "fizzBuzz"
+parametros = "n"
+solucao = '''
+def fizzBuzz(n):
+    lista = []
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            lista.append("FizzBuzz")
+        elif i % 3 == 0:
+            lista.append("Fizz")
+        elif i % 5 == 0:
+            lista.append("Buzz")
+        else:
+            lista.append(str(i))
+    return lista
+'''
+dicas = [
+  "O resto da divisão diz se é múltiplo: i % 3 == 0.",
+  "Teste primeiro o caso dos dois juntos. Se ele vier depois, o 15 já terá caído no if do 3.",
+]
+testes = [
+  {args = [6], sai = ["1", "2", "Fizz", "4", "Buzz", "Fizz"]},
+  {args = [1], sai = ["1"]},
+  {args = [15], sai = ["1", "2", "Fizz", "4", "Buzz", "Fizz", "7", "8", "Fizz", "Buzz", "11", "Fizz", "13", "14", "FizzBuzz"]},
+  {args = [30], sai = ["1", "2", "Fizz", "4", "Buzz", "Fizz", "7", "8", "Fizz", "Buzz", "11", "Fizz", "13", "14", "FizzBuzz", "16", "17", "Fizz", "19", "Buzz", "Fizz", "22", "23", "Fizz", "Buzz", "26", "Fizz", "28", "29", "FizzBuzz"]},
+]
+
+[[exercicio]]
+codigo = "lc-13"
+conteudo = "Strings"
+nivel = 1
+titulo = "Roman to Integer"
+numero = 13
+endereco = "roman-to-integer"
+enunciado = '''
+Transforme um número romano em um número inteiro. As letras valem I = 1, V = 5, X = 10, L = 50, C = 100, D = 500 e M = 1000.
+
+As letras vêm da maior para a menor e somam. Quando uma letra menor vem antes de uma maior, ela é tirada: IV é 4, e XC é 90.
+
+**Recebe:** s, um número romano válido, de 1 a 3999.
+
+**Devolve:** o número inteiro.'''
+modo = "funcao"
+nome = "romanToInt"
+parametros = "s"
+solucao = '''
+def romanToInt(s):
+    valor = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+    total = 0
+    for i, letra in enumerate(s):
+        if i + 1 < len(s) and valor[letra] < valor[s[i + 1]]:
+            total -= valor[letra]
+        else:
+            total += valor[letra]
+    return total
+'''
+dicas = [
+  "Um dicionário guarda o valor de cada letra.",
+  "Percorra as letras comparando cada uma com a seguinte. Se ela vale menos que a seguinte, tire. Se não, some.",
+]
+testes = [
+  {args = ["XIV"], sai = 14},
+  {args = ["CDXLIV"], sai = 444},
+  {args = ["MMXXVI"], sai = 2026},
+  {args = ["IX"], sai = 9},
+  {args = ["M"], sai = 1000},
+]
+
+[[exercicio]]
+codigo = "lc-14"
+conteudo = "Strings"
+nivel = 1
+titulo = "Longest Common Prefix"
+numero = 14
+endereco = "longest-common-prefix"
+enunciado = '''
+Ache o maior começo que todas as palavras de uma lista têm em comum.
+
+**Recebe:** strs, uma lista com até 200 palavras. Uma delas pode ser vazia.
+
+**Devolve:** o começo em comum, ou `""` se não houver.'''
+modo = "funcao"
+nome = "longestCommonPrefix"
+parametros = "strs"
+solucao = '''
+def longestCommonPrefix(strs):
+    comeco = strs[0]
+    for palavra in strs:
+        while not palavra.startswith(comeco):
+            comeco = comeco[:-1]  # tira a última letra e tenta de novo
+    return comeco
+'''
+dicas = [
+  "Comece supondo que a resposta é a primeira palavra inteira.",
+  "Para cada palavra, encurte a resposta até a palavra começar com ela. Todo texto começa com \"\", então o laço sempre para.",
+]
+testes = [
+  {args = [["casa", "casaco", "caso"]], sai = "cas"},
+  {args = [["sol", "lua"]], sai = ""},
+  {args = [["programa"]], sai = "programa"},
+  {args = [["ab", "a", "abc"]], sai = "a"},
+  {args = [["", "x"]], sai = ""},
+]
+
+[[exercicio]]
+codigo = "lc-268"
+conteudo = "Matemática"
+nivel = 1
+titulo = "Missing Number"
+numero = 268
+endereco = "missing-number"
+enunciado = '''
+Uma lista tem n números diferentes, tirados de 0 até n. Como são n + 1 possíveis, falta um. Qual?
+
+**Recebe:** nums, com n até 10 mil.
+
+**Devolve:** o número que falta.'''
+modo = "funcao"
+nome = "missingNumber"
+parametros = "nums"
+solucao = '''
+def missingNumber(nums):
+    n = len(nums)
+    return n * (n + 1) // 2 - sum(nums)
+'''
+dicas = [
+  "Quanto daria a soma se não faltasse ninguém?",
+  "De 0 até n, a soma é n × (n + 1) / 2. A diferença para a soma da lista é o número que falta.",
+]
+testes = [
+  {args = [[1, 0, 3]], sai = 2},
+  {args = [[0]], sai = 1},
+  {args = [[1]], sai = 0},
+  {args = [[4, 2, 1, 0, 5]], sai = 3},
+  {gera = 'args = [[i for i in range(60000) if i != 41234]]'},
+]
+
+[[exercicio]]
+codigo = "lc-121"
+conteudo = "Complexidade"
+nivel = 1
+titulo = "Best Time to Buy and Sell Stock"
+numero = 121
+endereco = "best-time-to-buy-and-sell-stock"
+enunciado = '''
+Você tem o preço de uma ação em cada dia. Escolhe um dia para comprar e um dia depois dele para vender. Qual é o maior lucro possível?
+
+**Recebe:** prices, os preços em ordem de dia, até 100 mil.
+
+**Devolve:** o maior lucro, ou 0 se não der para lucrar.'''
+modo = "funcao"
+nome = "maxProfit"
+parametros = "prices"
+solucao = '''
+def maxProfit(prices):
+    menor = prices[0]
+    lucro = 0
+    for preco in prices:
+        menor = min(menor, preco)
+        lucro = max(lucro, preco - menor)
+    return lucro
+'''
+dicas = [
+  "Testar todos os pares de dias funciona, mas com 100 mil dias são 5 bilhões de pares.",
+  "Se você vender hoje, qual é o melhor dia para ter comprado? O de menor preço até agora.",
+  "Guarde o menor preço visto enquanto percorre a lista. Uma passada só basta.",
+]
+testes = [
+  {args = [[4, 2, 7, 1, 5]], sai = 5},
+  {args = [[9, 6, 3]], sai = 0},
+  {args = [[5]], sai = 0},
+  {args = [[1, 2, 3, 4]], sai = 3},
+  {args = [[3, 3, 3]], sai = 0},
+  {gera = 'args = [[(i * 7919) % 10007 for i in range(50000)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-56"
+conteudo = "Ordenação"
+nivel = 2
+titulo = "Merge Intervals"
+numero = 56
+endereco = "merge-intervals"
+enunciado = '''
+Junte os intervalos que se encostam ou se sobrepõem. O intervalo `[1, 4]` vai de 1 até 4, e `[1, 4]` com `[4, 6]` viram `[1, 6]`.
+
+**Recebe:** intervals, uma lista com até 10 mil intervalos `[começo, fim]`.
+
+**Devolve:** a lista de intervalos já juntos, em qualquer ordem.'''
+modo = "funcao"
+nome = "merge"
+parametros = "intervals"
+solucao = '''
+def merge(intervals):
+    juntos = []
+    for comeco, fim in sorted(intervals):
+        if juntos and comeco <= juntos[-1][1]:
+            juntos[-1][1] = max(juntos[-1][1], fim)  # encosta no anterior: estica
+        else:
+            juntos.append([comeco, fim])
+    return juntos
+'''
+juiz = '''
+def aceita(args, saida, certa):
+    """A ordem das listas não importa, mas a ordem dentro de cada uma, sim."""
+    return sorted(saida) == sorted(certa)
+'''
+dicas = [
+  "Fora de ordem, um intervalo pode encostar em qualquer outro. E se eles estiverem em ordem de começo?",
+  "Aí cada um só pode encostar no último da resposta. Se encosta, estique o fim. Se não, ele entra como novo.",
+  "Ao esticar, use o maior dos dois fins: um intervalo pode estar inteiro dentro do outro.",
+]
+testes = [
+  {args = [[[5, 7], [1, 3], [2, 4]]], sai = [[1, 4], [5, 7]]},
+  {args = [[[1, 10], [2, 3], [4, 5]]], sai = [[1, 10]]},
+  {args = [[[0, 0]]], sai = [[0, 0]]},
+  {args = [[[1, 2], [3, 4]]], sai = [[1, 2], [3, 4]]},
+  {args = [[[6, 8], [1, 9], [2, 4], [10, 11]]], sai = [[1, 9], [10, 11]]},
+  {gera = 'args = [[[i * 7919 % 100003 * 3, i * 7919 % 100003 * 3 + i % 5] for i in range(30000)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-704"
+conteudo = "Busca binária"
+nivel = 1
+titulo = "Binary Search"
+numero = 704
+endereco = "binary-search"
+enunciado = '''
+Ache um número em uma lista em ordem crescente, sem olhar todos.
+
+**Recebe:** nums, uma lista em ordem, sem repetidos, com até 10 mil números, e target, o número procurado.
+
+**Devolve:** a posição dele, contando de 0, ou -1 se não estiver lá.'''
+modo = "funcao"
+nome = "search"
+parametros = "nums, target"
+solucao = '''
+def search(nums, target):
+    comeco, fim = 0, len(nums) - 1
+    while comeco <= fim:
+        meio = (comeco + fim) // 2
+        if nums[meio] == target:
+            return meio
+        if nums[meio] < target:
+            comeco = meio + 1
+        else:
+            fim = meio - 1
+    return -1
+'''
+dicas = [
+  "Olhe o número do meio. Se ele é menor que o procurado, toda a metade da esquerda pode ser jogada fora.",
+  "Guarde o começo e o fim do pedaço que ainda interessa. Ele diminui pela metade a cada passo.",
+  "O laço continua enquanto começo <= fim. Com < no lugar, você deixaria de olhar um pedaço de um número só.",
+]
+testes = [
+  {args = [[2, 4, 7, 11], 7], sai = 2},
+  {args = [[2, 4, 7, 11], 5], sai = -1},
+  {args = [[1], 1], sai = 0},
+  {args = [[1], 0], sai = -1},
+  {args = [[1, 3, 5, 7, 9], 9], sai = 4},
+]
+
+[[exercicio]]
+codigo = "lc-33"
+conteudo = "Busca binária"
+nivel = 2
+titulo = "Search in Rotated Sorted Array"
+numero = 33
+endereco = "search-in-rotated-sorted-array"
+enunciado = '''
+Uma lista estava em ordem crescente, sem repetidos, mas foi girada: um pedaço do começo pode ter ido para o fim. Por exemplo, `[1, 2, 4, 6, 8]` pode virar `[6, 8, 1, 2, 4]`.
+
+Ache um número nela com poucas comparações, como em uma busca binária.
+
+**Recebe:** nums, com até 5000 números, e target.
+
+**Devolve:** a posição, contando de 0, ou -1 se não estiver lá.'''
+modo = "funcao"
+nome = "search"
+parametros = "nums, target"
+solucao = '''
+def search(nums, target):
+    comeco, fim = 0, len(nums) - 1
+    while comeco <= fim:
+        meio = (comeco + fim) // 2
+        if nums[meio] == target:
+            return meio
+        if nums[comeco] <= nums[meio]:               # a metade da esquerda está em ordem
+            if nums[comeco] <= target < nums[meio]:
+                fim = meio - 1
+            else:
+                comeco = meio + 1
+        else:                                        # então a da direita está em ordem
+            if nums[meio] < target <= nums[fim]:
+                comeco = meio + 1
+            else:
+                fim = meio - 1
+    return -1
+'''
+dicas = [
+  "Corte a lista no meio. Pelo menos uma das duas metades está toda em ordem. Como saber qual?",
+  "Se o primeiro número é menor ou igual ao do meio, a metade da esquerda está em ordem.",
+  "Na metade em ordem, dá para saber na hora se o número pode estar lá: basta comparar com as pontas. Se não pode, vá para a outra.",
+]
+testes = [
+  {args = [[6, 8, 1, 2, 4], 2], sai = 3},
+  {args = [[6, 8, 1, 2, 4], 7], sai = -1},
+  {args = [[3, 1], 1], sai = 1},
+  {args = [[1, 2, 3], 3], sai = 2},
+  {args = [[5], 5], sai = 0},
+  {args = [[4, 5, 1, 2, 3], 5], sai = 1},
+]
+
+[[exercicio]]
+codigo = "lc-875"
+conteudo = "Busca binária"
+nivel = 2
+titulo = "Koko Eating Bananas"
+numero = 875
+endereco = "koko-eating-bananas"
+enunciado = '''
+Koko tem vários montes de bananas e h horas para comer tudo. Ela escolhe uma velocidade k, em bananas por hora. A cada hora, escolhe um monte e come k bananas dele. Se o monte tem menos que k, ela come o que há e espera a hora acabar.
+
+Qual é a menor velocidade que dá tempo?
+
+**Recebe:** piles, o tamanho de cada monte, até 1 bilhão, e h, que nunca é menor que o número de montes.
+
+**Devolve:** a menor velocidade k.'''
+modo = "funcao"
+nome = "minEatingSpeed"
+parametros = "piles, h"
+solucao = '''
+def minEatingSpeed(piles, h):
+    comeco, fim = 1, max(piles)
+    while comeco < fim:
+        k = (comeco + fim) // 2
+        horas = sum((monte + k - 1) // k for monte in piles)
+        if horas <= h:
+            fim = k
+        else:
+            comeco = k + 1
+    return comeco
+'''
+dicas = [
+  "Com a velocidade k, quantas horas leva um monte? A divisão dele por k, arredondada para cima.",
+  "Quanto maior a velocidade, menos horas. Então dá para fazer busca binária na velocidade.",
+  "A menor possível é 1. Mais que o maior monte nunca ajuda, porque cada hora serve para um monte só.",
+]
+testes = [
+  {args = [[5, 9, 4], 6], sai = 4},
+  {args = [[10], 10], sai = 1},
+  {args = [[10], 1], sai = 10},
+  {args = [[1, 1, 1], 5], sai = 1},
+  {args = [[1000000000, 999999999], 2], sai = 1000000000},
+  {gera = 'args = [[i * 7919 % 10**9 + 1 for i in range(8000)], 20000]'},
+]
+
+[[exercicio]]
+codigo = "lc-125"
+conteudo = "Dois ponteiros"
+nivel = 1
+titulo = "Valid Palindrome"
+numero = 125
+endereco = "valid-palindrome"
+enunciado = '''
+Diga se um texto é um palíndromo, ou seja, se é igual de trás para a frente. Só contam letras e números. Espaços e pontuação são ignorados, e maiúscula e minúscula são iguais.
+
+**Recebe:** s, com até 200 mil caracteres comuns do teclado.
+
+**Devolve:** `True` ou `False`. Um texto sem nenhuma letra nem número conta como palíndromo.'''
+modo = "funcao"
+nome = "isPalindrome"
+parametros = "s"
+solucao = '''
+def isPalindrome(s):
+    i, j = 0, len(s) - 1
+    while i < j:
+        if not s[i].isalnum():
+            i += 1
+        elif not s[j].isalnum():
+            j -= 1
+        elif s[i].lower() != s[j].lower():
+            return False
+        else:
+            i += 1
+            j -= 1
+    return True
+'''
+dicas = [
+  "Use dois índices, um em cada ponta, andando para o meio.",
+  "Se um deles está em algo que não é letra nem número, ande só com ele. isalnum() responde isso.",
+  "Quando os dois estão em letras ou números, compare em minúsculas. Se forem diferentes, já é False.",
+]
+testes = [
+  {args = ["Ame o poema!"], sai = true},
+  {args = ["Python"], sai = false},
+  {args = ["..."], sai = true},
+  {args = ["a1b1A"], sai = true},
+  {args = ["0P"], sai = false},
+  {gera = 'args = ["ab, " * 25000 + "c" + " ,ba" * 25000]'},
+]
+
+[[exercicio]]
+codigo = "lc-11"
+conteudo = "Dois ponteiros"
+nivel = 2
+titulo = "Container With Most Water"
+numero = 11
+endereco = "container-with-most-water"
+enunciado = '''
+Há várias paredes em linha, uma em cada posição, e você sabe a altura de cada uma. Escolha duas para formar um reservatório. A água vai de uma até a outra e sobe até a altura da mais baixa. Qual é a maior área possível?
+
+**Recebe:** height, as alturas, até 100 mil paredes.
+
+**Devolve:** a maior área, que é a distância entre as duas vezes a menor altura.'''
+modo = "funcao"
+nome = "maxArea"
+parametros = "height"
+solucao = '''
+def maxArea(height):
+    i, j = 0, len(height) - 1
+    maior = 0
+    while i < j:
+        maior = max(maior, (j - i) * min(height[i], height[j]))
+        if height[i] < height[j]:
+            i += 1
+        else:
+            j -= 1
+    return maior
+'''
+dicas = [
+  "Comece com as duas paredes das pontas: é a maior largura. Daqui para a frente, a largura só diminui.",
+  "Se você mover a parede mais alta, a água continua limitada pela mais baixa, com menos largura. Só vale a pena mover a mais baixa.",
+  "Cada passo joga fora uma parede. Com n paredes, são n passos.",
+]
+testes = [
+  {args = [[2, 5, 4, 3]], sai = 6},
+  {args = [[1, 1]], sai = 1},
+  {args = [[9, 1, 1, 9]], sai = 27},
+  {args = [[1, 2, 4, 3]], sai = 4},
+  {args = [[0, 0, 5]], sai = 0},
+  {gera = 'args = [[(i * 7919) % 10007 for i in range(50000)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-3"
+conteudo = "Dois ponteiros"
+nivel = 2
+titulo = "Longest Substring Without Repeating Characters"
+numero = 3
+endereco = "longest-substring-without-repeating-characters"
+enunciado = '''
+Ache o tamanho do maior pedaço seguido de um texto em que nenhum caractere se repete.
+
+**Recebe:** s, com até 50 mil caracteres. Pode ser vazio.
+
+**Devolve:** o tamanho do maior pedaço.'''
+modo = "funcao"
+nome = "lengthOfLongestSubstring"
+parametros = "s"
+solucao = '''
+def lengthOfLongestSubstring(s):
+    ultima = {}  # a última posição em que cada caractere apareceu
+    inicio, maior = 0, 0
+    for i, c in enumerate(s):
+        if c in ultima and ultima[c] >= inicio:
+            inicio = ultima[c] + 1  # o pedaço passa a começar depois da repetição
+        ultima[c] = i
+        maior = max(maior, i - inicio + 1)
+    return maior
+'''
+dicas = [
+  "Imagine uma janela sem repetidos que cresce para a direita. O que fazer quando entra um caractere que já está nela?",
+  "O começo da janela pula para logo depois da aparição anterior dele.",
+  "Guarde em um dicionário a última posição de cada caractere. Só conta como repetido se ela estiver dentro da janela.",
+]
+testes = [
+  {args = ["abcad"], sai = 4},
+  {args = [""], sai = 0},
+  {args = ["zzzz"], sai = 1},
+  {args = ["abba"], sai = 2},
+  {args = ["a b c"], sai = 3},
+  {gera = 'args = ["".join(chr(33 + i * 7 % 90) for i in range(50000))]'},
+]
+
+[[exercicio]]
+codigo = "lc-15"
+conteudo = "Dois ponteiros"
+nivel = 3
+titulo = "3Sum"
+numero = 15
+endereco = "3sum"
+enunciado = '''
+Ache todos os trios de números de uma lista com soma zero. Cada trio usa três posições diferentes, e a resposta não pode ter trios repetidos.
+
+**Recebe:** nums, com 3 a 3000 números.
+
+**Devolve:** a lista de trios. A ordem dos trios, e dos números dentro deles, não importa.'''
+modo = "funcao"
+nome = "threeSum"
+parametros = "nums"
+solucao = '''
+def threeSum(nums):
+    nums = sorted(nums)
+    trios = []
+    for i in range(len(nums) - 2):
+        if i > 0 and nums[i] == nums[i - 1]:
+            continue                               # este primeiro número já foi tentado
+        esquerda, direita = i + 1, len(nums) - 1
+        while esquerda < direita:
+            soma = nums[i] + nums[esquerda] + nums[direita]
+            if soma < 0:
+                esquerda += 1
+            elif soma > 0:
+                direita -= 1
+            else:
+                trios.append([nums[i], nums[esquerda], nums[direita]])
+                esquerda += 1
+                while esquerda < direita and nums[esquerda] == nums[esquerda - 1]:
+                    esquerda += 1                  # pula os iguais, para não repetir o trio
+    return trios
+'''
+juiz = '''
+def aceita(args, saida, certa):
+    """A ordem dos grupos, e a ordem dentro de cada grupo, não importam."""
+    return sorted(sorted(g) for g in saida) == sorted(sorted(g) for g in certa)
+'''
+dicas = [
+  "Escolha o primeiro número. Agora falta achar dois que somem o contrário dele.",
+  "Com a lista em ordem, use dois índices no resto: um no começo e um no fim. Se a soma é pequena, ande o da esquerda. Se é grande, ande o da direita.",
+  "Para não repetir trios, pule os números iguais ao anterior, tanto no primeiro quanto no segundo.",
+]
+testes = [
+  {args = [[-2, 0, 1, 1, 2]], sai = [[-2, 0, 2], [-2, 1, 1]]},
+  {args = [[1, 2, 3]], sai = []},
+  {args = [[0, 0, 0, 0]], sai = [[0, 0, 0]]},
+  {args = [[-4, 2, 2, 2, 3, 1]], sai = [[-4, 1, 3], [-4, 2, 2]]},
+  {args = [[-1, -1, 2, 2, 0]], sai = [[-1, -1, 2]]},
+  {gera = 'args = [[(i * 7919) % 100003 - 50000 for i in range(900)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-238"
+conteudo = "Soma de prefixos"
+nivel = 2
+titulo = "Product of Array Except Self"
+numero = 238
+endereco = "product-of-array-except-self"
+enunciado = '''
+Para cada posição de uma lista, calcule o produto de todos os outros números. Não use divisão.
+
+**Recebe:** nums, com 2 a 100 mil números inteiros.
+
+**Devolve:** a lista de produtos, na mesma ordem.'''
+modo = "funcao"
+nome = "productExceptSelf"
+parametros = "nums"
+solucao = '''
+def productExceptSelf(nums):
+    n = len(nums)
+    produtos = [1] * n
+    antes = 1
+    for i in range(n):               # o produto de tudo que vem antes
+        produtos[i] = antes
+        antes *= nums[i]
+    depois = 1
+    for i in range(n - 1, -1, -1):   # vezes o produto de tudo que vem depois
+        produtos[i] *= depois
+        depois *= nums[i]
+    return produtos
+'''
+dicas = [
+  "Dividir o produto total pelo número falharia se houvesse um zero. Além disso, a divisão é proibida.",
+  "O produto dos outros é (tudo que vem antes) × (tudo que vem depois).",
+  "Faça uma passada da esquerda para a direita guardando o produto acumulado, e outra da direita para a esquerda. É a ideia da soma de prefixos com vezes.",
+]
+testes = [
+  {args = [[2, 3, 5]], sai = [15, 10, 6]},
+  {args = [[1, 0, 4]], sai = [0, 4, 0]},
+  {args = [[0, 0, 3]], sai = [0, 0, 0]},
+  {args = [[-1, 7]], sai = [7, -1]},
+  {args = [[1, 1, 1, 1]], sai = [1, 1, 1, 1]},
+  {gera = 'args = [[1 if i % 9 else -1 for i in range(50000)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-560"
+conteudo = "Soma de prefixos"
+nivel = 2
+titulo = "Subarray Sum Equals K"
+numero = 560
+endereco = "subarray-sum-equals-k"
+enunciado = '''
+Conte quantos pedaços seguidos de uma lista têm soma k. Os números podem ser negativos.
+
+**Recebe:** nums, com até 20 mil números, e k.
+
+**Devolve:** a quantidade de pedaços.'''
+modo = "funcao"
+nome = "subarraySum"
+parametros = "nums, k"
+solucao = '''
+def subarraySum(nums, k):
+    vistas = {0: 1}  # quantas vezes cada soma acumulada já apareceu
+    soma, total = 0, 0
+    for x in nums:
+        soma += x
+        total += vistas.get(soma - k, 0)
+        vistas[soma] = vistas.get(soma, 0) + 1
+    return total
+'''
+dicas = [
+  "Com as somas acumuladas, a soma de um pedaço é a diferença entre duas delas.",
+  "Um pedaço que termina aqui tem soma k quando a soma acumulada até antes dele é a de agora menos k. Quantas vezes ela já apareceu?",
+  "Guarde a contagem em um dicionário e comece com a soma 0 já vista uma vez: é o pedaço que começa na primeira posição.",
+]
+testes = [
+  {args = [[2, 1, 3, -1, 1], 3], sai = 4},
+  {args = [[0, 0, 0], 0], sai = 6},
+  {args = [[5], 5], sai = 1},
+  {args = [[1, 2], 7], sai = 0},
+  {args = [[-1, -1, 1], 0], sai = 1},
+  {gera = 'args = [[(i * 7919) % 7 - 3 for i in range(20000)], 4]'},
+]
+
+[[exercicio]]
+codigo = "lc-20"
+conteudo = "Pilha e fila"
+nivel = 1
+titulo = "Valid Parentheses"
+numero = 20
+endereco = "valid-parentheses"
+enunciado = '''
+Um texto só tem os caracteres `()[]{}`. Diga se está tudo bem fechado: cada um que abre é fechado por outro do mesmo tipo, e na ordem certa.
+
+**Recebe:** s, com até 10 mil caracteres.
+
+**Devolve:** `True` ou `False`.'''
+modo = "funcao"
+nome = "isValid"
+parametros = "s"
+solucao = '''
+def isValid(s):
+    par = {")": "(", "]": "[", "}": "{"}
+    pilha = []
+    for c in s:
+        if c in par:
+            if not pilha or pilha.pop() != par[c]:
+                return False
+        else:
+            pilha.append(c)
+    return not pilha
+'''
+dicas = [
+  "O último que abriu é o primeiro que precisa fechar. Que estrutura funciona assim?",
+  "Ponha na pilha cada um que abre. Quando vier um que fecha, o do topo tem de ser o par dele.",
+  "No fim, a pilha precisa estar vazia: não pode sobrar nenhum aberto.",
+]
+testes = [
+  {args = ["{[]()}"], sai = true},
+  {args = ["([)]"], sai = false},
+  {args = ["(("], sai = false},
+  {args = ["]"], sai = false},
+  {args = ["{}[]()"], sai = true},
+]
+
+[[exercicio]]
+codigo = "lc-739"
+conteudo = "Pilha e fila"
+nivel = 2
+titulo = "Daily Temperatures"
+numero = 739
+endereco = "daily-temperatures"
+enunciado = '''
+Você tem a temperatura de cada dia. Para cada dia, quantos dias é preciso esperar por um mais quente? Se nenhum dia seguinte for mais quente, a resposta dele é 0.
+
+**Recebe:** temperatures, com até 100 mil dias.
+
+**Devolve:** a lista de esperas, na mesma ordem.'''
+modo = "funcao"
+nome = "dailyTemperatures"
+parametros = "temperatures"
+solucao = '''
+def dailyTemperatures(temperatures):
+    espera = [0] * len(temperatures)
+    pilha = []  # dias que ainda não acharam um mais quente
+    for dia, t in enumerate(temperatures):
+        while pilha and temperatures[pilha[-1]] < t:
+            anterior = pilha.pop()
+            espera[anterior] = dia - anterior
+        pilha.append(dia)
+    return espera
+'''
+dicas = [
+  "Procurar o próximo mais quente a partir de cada dia é lento quando as temperaturas só caem.",
+  "Guarde em uma pilha os dias que ainda esperam. Quando chega um dia quente, ele resolve de uma vez todos os que estão no topo com temperatura menor.",
+  "Na pilha, guarde o número do dia, e não a temperatura: a resposta é a diferença entre os dias.",
+]
+testes = [
+  {args = [[20, 25, 18, 19, 30]], sai = [1, 3, 1, 1, 0]},
+  {args = [[30, 30, 31]], sai = [2, 1, 0]},
+  {args = [[40, 35, 30]], sai = [0, 0, 0]},
+  {args = [[50]], sai = [0]},
+  {gera = 'args = [[60000 - i for i in range(50000)] + [99999]]'},
+]
+
+[[exercicio]]
+codigo = "lc-217"
+conteudo = "Conjunto"
+nivel = 1
+titulo = "Contains Duplicate"
+numero = 217
+endereco = "contains-duplicate"
+enunciado = '''
+Diga se algum número aparece mais de uma vez em uma lista.
+
+**Recebe:** nums, com até 100 mil números.
+
+**Devolve:** `True` se houver repetido, `False` se todos forem diferentes.'''
+modo = "funcao"
+nome = "containsDuplicate"
+parametros = "nums"
+solucao = '''
+def containsDuplicate(nums):
+    vistos = set()
+    for x in nums:
+        if x in vistos:
+            return True
+        vistos.add(x)
+    return False
+'''
+dicas = [
+  "Procurar cada número no resto da lista é lento. Onde a procura é rápida?",
+  "Em um conjunto. Guarde nele os números que já passaram. Se o próximo já está lá, achou um repetido.",
+]
+testes = [
+  {args = [[4, 8, 4]], sai = true},
+  {args = [[1, 2, 3]], sai = false},
+  {args = [[7]], sai = false},
+  {args = [[5, 5]], sai = true},
+  {gera = 'args = [list(range(80000))]'},
+]
+
+[[exercicio]]
+codigo = "lc-1"
+conteudo = "Dicionário"
+nivel = 1
+titulo = "Two Sum"
+numero = 1
+endereco = "two-sum"
+enunciado = '''
+Ache dois números de uma lista com soma igual a target. Eles ficam em posições diferentes, e sempre existe exatamente uma resposta.
+
+**Recebe:** nums, com até 10 mil números, e target.
+
+**Devolve:** uma lista com as duas posições, contando de 0, em qualquer ordem.'''
+modo = "funcao"
+nome = "twoSum"
+parametros = "nums, target"
+solucao = '''
+def twoSum(nums, target):
+    onde = {}  # número -> posição em que apareceu
+    for i, x in enumerate(nums):
+        if target - x in onde:
+            return [onde[target - x], i]
+        onde[x] = i
+'''
+juiz = '''
+def aceita(args, saida, certa):
+    return sorted(saida) == sorted(certa)
+'''
+dicas = [
+  "Para cada número x, você procura target - x. Percorrer a lista inteira para isso é lento.",
+  "Guarde os números que já passaram em um dicionário, com a posição de cada um. A procura fica imediata.",
+  "Procure antes de guardar o número atual. Assim ele não forma par com ele mesmo.",
+]
+testes = [
+  {args = [[4, 9, 1, 6], 10], sai = [1, 2]},
+  {args = [[5, 5], 10], sai = [0, 1]},
+  {args = [[-3, 8, 3, 1], 0], sai = [0, 2]},
+  {args = [[1, 2, 3, 4], 7], sai = [2, 3]},
+  {gera = 'args = [[i * 3 + 1 for i in range(30000)], 179993]'},
+]
+
+[[exercicio]]
+codigo = "lc-242"
+conteudo = "Dicionário"
+nivel = 1
+titulo = "Valid Anagram"
+numero = 242
+endereco = "valid-anagram"
+enunciado = '''
+Diga se a palavra t tem exatamente as mesmas letras de s, na mesma quantidade, em qualquer ordem.
+
+**Recebe:** s e t, com até 50 mil letras minúsculas cada.
+
+**Devolve:** `True` ou `False`.'''
+modo = "funcao"
+nome = "isAnagram"
+parametros = "s, t"
+solucao = '''
+def isAnagram(s, t):
+    def contar(palavra):
+        quantas = {}
+        for letra in palavra:
+            quantas[letra] = quantas.get(letra, 0) + 1
+        return quantas
+
+    return contar(s) == contar(t)
+'''
+dicas = [
+  "Não basta ter as mesmas letras: a quantidade de cada uma também precisa ser igual.",
+  "Conte as letras de cada palavra em um dicionário. Dois dicionários podem ser comparados com ==.",
+]
+testes = [
+  {args = ["roma", "amor"], sai = true},
+  {args = ["aab", "abb"], sai = false},
+  {args = ["a", "aa"], sai = false},
+  {args = ["listen", "silent"], sai = true},
+  {gera = 'args = ["abcde" * 10000, "edcba" * 10000]'},
+]
+
+[[exercicio]]
+codigo = "lc-169"
+conteudo = "Dicionário"
+nivel = 1
+titulo = "Majority Element"
+numero = 169
+endereco = "majority-element"
+enunciado = '''
+Em uma lista com n números, um deles aparece mais de n / 2 vezes. Qual?
+
+**Recebe:** nums, com até 50 mil números. Sempre existe esse número.
+
+**Devolve:** o número.'''
+modo = "funcao"
+nome = "majorityElement"
+parametros = "nums"
+solucao = '''
+def majorityElement(nums):
+    vezes = {}
+    for x in nums:
+        vezes[x] = vezes.get(x, 0) + 1
+        if vezes[x] > len(nums) // 2:
+            return x
+'''
+dicas = [
+  "Conte quantas vezes cada número aparece com um dicionário.",
+  "Assim que uma contagem passar da metade do tamanho da lista, você já tem a resposta.",
+  "Outro caminho, sem contar: com a lista em ordem, quem ocupa mais da metade está sempre no meio.",
+]
+testes = [
+  {args = [[5, 1, 5]], sai = 5},
+  {args = [[8]], sai = 8},
+  {args = [[2, 2, 9, 2, 9]], sai = 2},
+  {args = [[-1, -1]], sai = -1},
+  {gera = 'args = [[i if i % 2 else -7 for i in range(50000)] + [-7]]'},
+]
+
+[[exercicio]]
+codigo = "lc-49"
+conteudo = "Dicionário"
+nivel = 2
+titulo = "Group Anagrams"
+numero = 49
+endereco = "group-anagrams"
+enunciado = '''
+Agrupe as palavras que têm as mesmas letras, na mesma quantidade, em qualquer ordem. `roma` e `amor` ficam no mesmo grupo.
+
+**Recebe:** strs, com até 10 mil palavras de letras minúsculas. Uma palavra pode ser vazia.
+
+**Devolve:** a lista de grupos, em qualquer ordem.'''
+modo = "funcao"
+nome = "groupAnagrams"
+parametros = "strs"
+solucao = '''
+def groupAnagrams(strs):
+    grupos = {}
+    for palavra in strs:
+        chave = "".join(sorted(palavra))  # igual para todas do mesmo grupo
+        grupos.setdefault(chave, []).append(palavra)
+    return list(grupos.values())
+'''
+juiz = '''
+def aceita(args, saida, certa):
+    """A ordem dos grupos, e a ordem dentro de cada grupo, não importam."""
+    return sorted(sorted(g) for g in saida) == sorted(sorted(g) for g in certa)
+'''
+dicas = [
+  "O que duas palavras do mesmo grupo têm de igual? Se você puser as letras em ordem, elas ficam idênticas.",
+  "Use essa versão em ordem como chave de um dicionário, e a lista de palavras como valor.",
+]
+testes = [
+  {args = [["roma", "sol", "amor", "los", "mar"]], sai = [["roma", "amor"], ["sol", "los"], ["mar"]]},
+  {args = [["aa", "a"]], sai = [["aa"], ["a"]]},
+  {args = [["", ""]], sai = [["", ""]]},
+  {args = [["x"]], sai = [["x"]]},
+  {gera = 'args = [["".join(chr(97 + i * k % 26) for k in (1, 3, 5, 7)) for i in range(12000)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-1046"
+conteudo = "Heap"
+nivel = 1
+titulo = "Last Stone Weight"
+numero = 1046
+endereco = "last-stone-weight"
+enunciado = '''
+Você tem várias pedras. Em cada rodada, pega as duas mais pesadas, x e y, e bate uma na outra. Se forem iguais, as duas somem. Se não, sobra uma pedra com a diferença. Isso se repete até sobrar no máximo uma.
+
+**Recebe:** stones, o peso de até 30 pedras.
+
+**Devolve:** o peso da pedra que sobrou, ou 0 se não sobrar nenhuma.'''
+modo = "funcao"
+nome = "lastStoneWeight"
+parametros = "stones"
+solucao = '''
+import heapq
+
+
+def lastStoneWeight(stones):
+    heap = [-peso for peso in stones]  # negativo: o menor do heap é a pedra mais pesada
+    heapq.heapify(heap)
+    while len(heap) > 1:
+        x = -heapq.heappop(heap)
+        y = -heapq.heappop(heap)
+        if x != y:
+            heapq.heappush(heap, -(x - y))
+    return -heap[0] if heap else 0
+'''
+dicas = [
+  "Você precisa da maior pedra muitas vezes, e a lista muda o tempo todo. É o trabalho de um heap.",
+  "O heapq do Python entrega o menor. Guarde os pesos com o sinal trocado para ele entregar o maior.",
+  "No fim, o heap pode estar vazio. Aí a resposta é 0.",
+]
+testes = [
+  {args = [[5, 9, 3]], sai = 1},
+  {args = [[4, 4]], sai = 0},
+  {args = [[10]], sai = 10},
+  {args = [[1, 1, 1, 1, 1]], sai = 1},
+  {args = [[8, 3, 5, 2]], sai = 2},
+]
+
+[[exercicio]]
+codigo = "lc-215"
+conteudo = "Heap"
+nivel = 2
+titulo = "Kth Largest Element in an Array"
+numero = 215
+endereco = "kth-largest-element-in-an-array"
+enunciado = '''
+Ache o k-ésimo maior número de uma lista. Os repetidos contam: em `[5, 5, 3]`, o segundo maior é 5.
+
+**Recebe:** nums, com até 100 mil números, e k.
+
+**Devolve:** o k-ésimo maior.'''
+modo = "funcao"
+nome = "findKthLargest"
+parametros = "nums, k"
+solucao = '''
+import heapq
+
+
+def findKthLargest(nums, k):
+    maiores = []  # um heap com os k maiores até agora: o menor deles fica no topo
+    for x in nums:
+        heapq.heappush(maiores, x)
+        if len(maiores) > k:
+            heapq.heappop(maiores)
+    return maiores[0]
+'''
+dicas = [
+  "Pôr tudo em ordem e pegar o de número k funciona. O desafio é fazer sem ordenar.",
+  "Guarde só os k maiores vistos até agora. Quando entra mais um, sai o menor deles.",
+  "Um heap de tamanho k faz isso. No fim, o topo dele é a resposta.",
+]
+testes = [
+  {args = [[7, 2, 9, 4], 2], sai = 7},
+  {args = [[5, 5, 3], 2], sai = 5},
+  {args = [[1], 1], sai = 1},
+  {args = [[3, 1, 2], 3], sai = 1},
+  {gera = 'args = [[(i * 7919) % 100003 for i in range(60000)], 30000]'},
+]
+
+[[exercicio]]
+codigo = "lc-347"
+conteudo = "Heap"
+nivel = 2
+titulo = "Top K Frequent Elements"
+numero = 347
+endereco = "top-k-frequent-elements"
+enunciado = '''
+Ache os k números que mais aparecem em uma lista. Não há empate na última vaga: a resposta é sempre uma só.
+
+**Recebe:** nums, com até 100 mil números, e k.
+
+**Devolve:** a lista com os k números, em qualquer ordem.'''
+modo = "funcao"
+nome = "topKFrequent"
+parametros = "nums, k"
+solucao = '''
+import heapq
+
+
+def topKFrequent(nums, k):
+    vezes = {}
+    for x in nums:
+        vezes[x] = vezes.get(x, 0) + 1
+    return heapq.nlargest(k, vezes, key=vezes.get)
+'''
+juiz = '''
+def aceita(args, saida, certa):
+    return sorted(saida) == sorted(certa)
+'''
+dicas = [
+  "São duas partes. Primeiro, conte quantas vezes cada número aparece, com um dicionário.",
+  "Depois, ache os k de maior contagem. heapq.nlargest(k, lista, key=...) faz isso sem ordenar tudo.",
+  "O key diz o que comparar. Com vezes.get, cada número é comparado pela contagem dele.",
+]
+testes = [
+  {args = [[4, 4, 7, 7, 7, 1], 2], sai = [7, 4]},
+  {args = [[9], 1], sai = [9]},
+  {args = [[2, 2, 3, 3, 5], 2], sai = [2, 3]},
+  {args = [[-1, -1, 0], 1], sai = [-1]},
+  {gera = 'args = [[x for x in range(1, 400) for _ in range(x)], 50]'},
+]
+
+[[exercicio]]
+codigo = "lc-46"
+conteudo = "Força bruta"
+nivel = 2
+titulo = "Permutations"
+numero = 46
+endereco = "permutations"
+enunciado = '''
+Devolva todas as ordens possíveis de uma lista de números diferentes.
+
+**Recebe:** nums, com 1 a 6 números.
+
+**Devolve:** a lista com todas as ordens, uma lista para cada. Elas podem vir em qualquer sequência.'''
+modo = "funcao"
+nome = "permute"
+parametros = "nums"
+solucao = '''
+def permute(nums):
+    if len(nums) == 1:
+        return [nums[:]]
+    todas = []
+    for i, x in enumerate(nums):
+        for resto in permute(nums[:i] + nums[i + 1:]):
+            todas.append([x] + resto)
+    return todas
+'''
+juiz = '''
+def aceita(args, saida, certa):
+    """A ordem das listas não importa, mas a ordem dentro de cada uma, sim."""
+    return sorted(saida) == sorted(certa)
+'''
+dicas = [
+  "Escolha quem vem primeiro. O que falta é a mesma pergunta, com um número a menos.",
+  "Para cada número x, ache todas as ordens dos outros e ponha x na frente de cada uma.",
+  "Com 6 números são 720 ordens. itertools.permutations faz o mesmo, mas tente escrever a sua.",
+]
+testes = [
+  {args = [[4, 7]], sai = [[4, 7], [7, 4]]},
+  {args = [[1]], sai = [[1]]},
+  {args = [[0, -1, 5]], sai = [[0, -1, 5], [0, 5, -1], [-1, 0, 5], [-1, 5, 0], [5, 0, -1], [5, -1, 0]]},
+  {args = [[1, 2, 3, 4]], sai = [[1, 2, 3, 4], [1, 2, 4, 3], [1, 3, 2, 4], [1, 3, 4, 2], [1, 4, 2, 3], [1, 4, 3, 2], [2, 1, 3, 4], [2, 1, 4, 3], [2, 3, 1, 4], [2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]},
+]
+
+[[exercicio]]
+codigo = "lc-78"
+conteudo = "Força bruta"
+nivel = 2
+titulo = "Subsets"
+numero = 78
+endereco = "subsets"
+enunciado = '''
+Devolva todos os grupos que dá para formar com os números de uma lista, do grupo vazio até o que tem todos.
+
+**Recebe:** nums, com 1 a 10 números diferentes.
+
+**Devolve:** a lista de grupos, em qualquer ordem e sem repetir.'''
+modo = "funcao"
+nome = "subsets"
+parametros = "nums"
+solucao = '''
+def subsets(nums):
+    grupos = [[]]
+    for x in nums:
+        grupos += [grupo + [x] for grupo in grupos]  # cada grupo de antes, com e sem o x
+    return grupos
+'''
+juiz = '''
+def aceita(args, saida, certa):
+    """A ordem dos grupos, e a ordem dentro de cada grupo, não importam."""
+    return sorted(sorted(g) for g in saida) == sorted(sorted(g) for g in certa)
+'''
+dicas = [
+  "Cada número entra ou não entra. Com n números, são 2 elevado a n grupos.",
+  "Comece só com o grupo vazio. Para cada número, copie todos os grupos que já existem e ponha o número nas cópias.",
+]
+testes = [
+  {args = [[4, 7]], sai = [[], [4], [7], [4, 7]]},
+  {args = [[9]], sai = [[], [9]]},
+  {args = [[1, 2, 3, 4]], sai = [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3], [4], [1, 4], [2, 4], [1, 2, 4], [3, 4], [1, 3, 4], [2, 3, 4], [1, 2, 3, 4]]},
+  {args = [[-1, 0, 1]], sai = [[], [-1], [0], [-1, 0], [1], [-1, 1], [0, 1], [-1, 0, 1]]},
+  {gera = 'args = [list(range(10))]'},
+]
+
+[[exercicio]]
+codigo = "lc-509"
+conteudo = "Recursão"
+nivel = 1
+titulo = "Fibonacci Number"
+numero = 509
+endereco = "fibonacci-number"
+enunciado = '''
+Na sequência de Fibonacci, os dois primeiros números são F(0) = 0 e F(1) = 1, e cada um dos outros é a soma dos dois anteriores. Calcule F(n).
+
+**Recebe:** n, de 0 a 30.
+
+**Devolve:** F(n).'''
+modo = "funcao"
+nome = "fib"
+parametros = "n"
+solucao = '''
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+'''
+dicas = [
+  "Uma função recursiva precisa de um caso que para. Aqui são dois: n = 0 e n = 1.",
+  "Nos outros casos, some fib(n - 1) com fib(n - 2). Para n até 30, isso basta. Para n maior, seria preciso guardar as respostas.",
+]
+testes = [
+  {args = [6], sai = 8},
+  {args = [0], sai = 0},
+  {args = [1], sai = 1},
+  {args = [10], sai = 55},
+  {args = [22], sai = 17711},
+]
+
+[[exercicio]]
+codigo = "lc-50"
+conteudo = "Recursão"
+nivel = 2
+titulo = "Pow(x, n)"
+numero = 50
+endereco = "powx-n"
+enunciado = '''
+Calcule x elevado a n sem usar ** nem pow(). O expoente pode ser negativo: x elevado a -2 é 1 dividido por x elevado a 2.
+
+**Recebe:** x, um número com casas decimais, e n, um inteiro que pode passar de 2 bilhões.
+
+**Devolve:** o resultado. Uma diferença muito pequena é aceita.'''
+modo = "funcao"
+nome = "myPow"
+parametros = "x, n"
+solucao = '''
+def myPow(x, n):
+    if n < 0:
+        return 1 / myPow(x, -n)
+    if n == 0:
+        return 1.0
+    metade = myPow(x, n // 2)
+    if n % 2 == 0:
+        return metade * metade
+    return metade * metade * x
+'''
+dicas = [
+  "Multiplicar n vezes demora demais quando n tem bilhões. Dá para chegar a x elevado a 100 a partir de x elevado a 50?",
+  "Sim, com uma multiplicação: metade × metade. Se n é ímpar, multiplique por x mais uma vez.",
+  "Calcule a metade uma vez só e guarde em uma variável. Chamar a função duas vezes estraga o ganho.",
+]
+testes = [
+  {args = [3.0, 4], sai = 81.0},
+  {args = [0.5, 3], sai = 0.125},
+  {args = [2.0, -3], sai = 0.125},
+  {args = [7.0, 0], sai = 1.0},
+  {args = [-2.0, 5], sai = -32.0},
+  {args = [1.0, 2147483647], sai = 1.0},
+  {args = [1.0000001, 100000000], sai = 22026.454868060577},
+]
+
+[[exercicio]]
+codigo = "lc-455"
+conteudo = "Gulosos"
+nivel = 1
+titulo = "Assign Cookies"
+numero = 455
+endereco = "assign-cookies"
+enunciado = '''
+Você tem algumas crianças e alguns biscoitos. Cada criança recebe no máximo um biscoito, e só fica contente se o tamanho dele for pelo menos o que ela quer.
+
+Quantas crianças dá para deixar contentes?
+
+**Recebe:** g, o tamanho que cada criança quer, e s, o tamanho de cada biscoito. A lista s pode ser vazia.
+
+**Devolve:** o maior número de crianças contentes.'''
+modo = "funcao"
+nome = "findContentChildren"
+parametros = "g, s"
+solucao = '''
+def findContentChildren(g, s):
+    querem = sorted(g)
+    contentes = 0
+    for biscoito in sorted(s):
+        if contentes < len(querem) and biscoito >= querem[contentes]:
+            contentes += 1
+    return contentes
+'''
+dicas = [
+  "Dar um biscoito grande para quem quer pouco é desperdício.",
+  "Ponha as duas listas em ordem. Ofereça cada biscoito, do menor para o maior, à criança menos exigente que ainda não tem um.",
+]
+testes = [
+  {args = [[3, 1, 2], [2, 2]], sai = 2},
+  {args = [[5], []], sai = 0},
+  {args = [[1, 1, 1], [1, 1, 1, 1]], sai = 3},
+  {args = [[10, 9, 8], [7, 8, 9]], sai = 2},
+  {gera = 'args = [[i * 7919 % 30011 for i in range(20000)], [i * 31 % 30011 for i in range(20000)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-55"
+conteudo = "Gulosos"
+nivel = 2
+titulo = "Jump Game"
+numero = 55
+endereco = "jump-game"
+enunciado = '''
+Você está na primeira posição de uma lista. Cada número diz o maior pulo que dá para fazer dali para a frente, e você pode pular menos. Dá para chegar à última posição?
+
+**Recebe:** nums, com até 10 mil números, de 0 para cima.
+
+**Devolve:** `True` ou `False`.'''
+modo = "funcao"
+nome = "canJump"
+parametros = "nums"
+solucao = '''
+def canJump(nums):
+    alcance = 0  # a posição mais distante a que já dá para chegar
+    for i, pulo in enumerate(nums):
+        if i > alcance:
+            return False
+        alcance = max(alcance, i + pulo)
+    return True
+'''
+dicas = [
+  "Você não precisa decidir os pulos. Basta saber até onde dá para chegar.",
+  "Se dá para chegar a uma posição, dá para chegar a todas antes dela. Então um número só guarda tudo: a mais distante.",
+  "Percorra a lista atualizando esse número. Se você passar dele, ficou presa.",
+]
+testes = [
+  {args = [[1, 0, 2]], sai = false},
+  {args = [[2, 0, 1]], sai = true},
+  {args = [[0]], sai = true},
+  {args = [[3, 0, 0, 0, 1]], sai = false},
+  {args = [[1, 1, 1, 1]], sai = true},
+  {gera = 'args = [[10000 - i for i in range(10000)] + [0, 1]]'},
+]
+
+[[exercicio]]
+codigo = "lc-997"
+conteudo = "Representar"
+nivel = 1
+titulo = "Find the Town Judge"
+numero = 997
+endereco = "find-the-town-judge"
+enunciado = '''
+Em uma cidade com n pessoas, numeradas de 1 a n, talvez uma delas seja a juíza. Se existe, ela não confia em ninguém, e todas as outras confiam nela.
+
+**Recebe:** n, até 1000, e trust, uma lista de pares `[a, b]` que dizem que a confia em b, sem repetir par.
+
+**Devolve:** o número da juíza, ou -1 se não houver.'''
+modo = "funcao"
+nome = "findJudge"
+parametros = "n, trust"
+solucao = '''
+def findJudge(n, trust):
+    saldo = [0] * (n + 1)  # quantos confiam na pessoa, menos em quantos ela confia
+    for a, b in trust:
+        saldo[a] -= 1
+        saldo[b] += 1
+    for pessoa in range(1, n + 1):
+        if saldo[pessoa] == n - 1:
+            return pessoa
+    return -1
+'''
+dicas = [
+  "Cada par é uma seta de a para b. Quantas setas chegam na juíza e quantas saem dela?",
+  "Chegam n - 1 e não sai nenhuma. Conte as que chegam menos as que saem: só a juíza pode ter n - 1.",
+]
+testes = [
+  {args = [4, [[1, 3], [2, 3], [4, 3], [1, 2]]], sai = 3},
+  {args = [3, [[1, 2], [2, 3]]], sai = -1},
+  {args = [1, []], sai = 1},
+  {args = [2, [[1, 2], [2, 1]]], sai = -1},
+]
+
+[[exercicio]]
+codigo = "lc-994"
+conteudo = "BFS"
+nivel = 2
+titulo = "Rotting Oranges"
+numero = 994
+endereco = "rotting-oranges"
+enunciado = '''
+Em uma grade, 0 é uma célula vazia, 1 é uma laranja boa e 2 é uma laranja podre. A cada minuto, toda laranja boa ao lado de uma podre (em cima, embaixo, à esquerda ou à direita) apodrece.
+
+Em quantos minutos não sobra nenhuma boa?
+
+**Recebe:** grid, uma lista de linhas. Aqui, a grade vai até 60 por 60.
+
+**Devolve:** o número de minutos, ou -1 se alguma nunca apodrecer.'''
+modo = "funcao"
+nome = "orangesRotting"
+parametros = "grid"
+solucao = '''
+from collections import deque
+
+
+def orangesRotting(grid):
+    linhas, colunas = len(grid), len(grid[0])
+    fila = deque()
+    boas = 0
+    for i in range(linhas):
+        for j in range(colunas):
+            if grid[i][j] == 2:
+                fila.append((i, j, 0))  # todas as podres começam na fila, no minuto 0
+            elif grid[i][j] == 1:
+                boas += 1
+
+    minutos = 0
+    while fila:
+        i, j, minutos = fila.popleft()
+        for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if 0 <= a < linhas and 0 <= b < colunas and grid[a][b] == 1:
+                grid[a][b] = 2
+                boas -= 1
+                fila.append((a, b, minutos + 1))
+    return minutos if boas == 0 else -1
+'''
+dicas = [
+  "O podre se espalha em camadas, uma por minuto. É assim que uma busca em largura anda.",
+  "A busca pode começar de vários pontos: ponha todas as podres na fila antes de começar.",
+  "Conte as boas no início e desconte a cada uma que apodrece. Se sobrar alguma no fim, a resposta é -1.",
+]
+testes = [
+  {args = [[[2, 1, 1], [0, 1, 1]]], sai = 3},
+  {args = [[[1]]], sai = -1},
+  {args = [[[2, 0, 1]]], sai = -1},
+  {args = [[[0, 0]]], sai = 0},
+  {args = [[[2, 1, 1, 1, 2]]], sai = 2},
+  {gera = 'args = [[[2] + [1] * 59] + [[1] * 60 for _ in range(59)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-1091"
+conteudo = "BFS"
+nivel = 2
+titulo = "Shortest Path in Binary Matrix"
+numero = 1091
+endereco = "shortest-path-in-binary-matrix"
+enunciado = '''
+Uma grade quadrada tem 0 onde dá para passar e 1 onde não dá. Você vai do canto de cima à esquerda ao de baixo à direita e pode andar nas oito direções, inclusive na diagonal.
+
+Quantas células tem o caminho mais curto, contando a primeira e a última?
+
+**Recebe:** grid, uma lista de linhas, de até 100 por 100.
+
+**Devolve:** o número de células, ou -1 se não houver caminho.'''
+modo = "funcao"
+nome = "shortestPathBinaryMatrix"
+parametros = "grid"
+solucao = '''
+from collections import deque
+
+
+def shortestPathBinaryMatrix(grid):
+    n = len(grid)
+    if grid[0][0] == 1 or grid[n - 1][n - 1] == 1:
+        return -1
+    fila = deque([(0, 0, 1)])
+    grid[0][0] = 1  # marca como visitada
+    while fila:
+        i, j, passos = fila.popleft()
+        if i == n - 1 and j == n - 1:
+            return passos
+        for a in (i - 1, i, i + 1):
+            for b in (j - 1, j, j + 1):
+                if 0 <= a < n and 0 <= b < n and grid[a][b] == 0:
+                    grid[a][b] = 1
+                    fila.append((a, b, passos + 1))
+    return -1
+'''
+dicas = [
+  "Caminho mais curto com passos iguais é busca em largura.",
+  "A primeira célula ou a última pode estar bloqueada. Teste isso antes de começar.",
+  "Marque a célula como visitada quando ela entra na fila, e não quando sai. Senão, ela entra várias vezes.",
+]
+testes = [
+  {args = [[[0, 0], [1, 0]]], sai = 2},
+  {args = [[[0]]], sai = 1},
+  {args = [[[1]]], sai = -1},
+  {args = [[[0, 1, 0], [1, 1, 0], [0, 0, 0]]], sai = -1},
+  {args = [[[0, 1, 1], [1, 0, 1], [1, 1, 0]]], sai = 3},
+  {gera = 'args = [[[0] * 100 for _ in range(100)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-733"
+conteudo = "DFS"
+nivel = 1
+titulo = "Flood Fill"
+numero = 733
+endereco = "flood-fill"
+enunciado = '''
+Uma imagem é uma grade em que cada número é uma cor. Faça como o balde de tinta de um programa de desenho: a partir da linha sr e da coluna sc, pinte com a cor nova a célula, as vizinhas da mesma cor (em cima, embaixo, à esquerda e à direita), as vizinhas delas e assim por diante.
+
+**Recebe:** image, uma lista de linhas, de até 50 por 50, sr e sc, contando de 0, e color.
+
+**Devolve:** a imagem pintada.'''
+modo = "funcao"
+nome = "floodFill"
+parametros = "image, sr, sc, color"
+solucao = '''
+def floodFill(image, sr, sc, color):
+    antiga = image[sr][sc]
+    if antiga == color:
+        return image  # nada muda, e sem este teste a busca não acabaria
+    pilha = [(sr, sc)]
+    while pilha:
+        i, j = pilha.pop()
+        if 0 <= i < len(image) and 0 <= j < len(image[0]) and image[i][j] == antiga:
+            image[i][j] = color
+            pilha += [(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)]
+    return image
+'''
+dicas = [
+  "Pinte a célula e repita com as quatro vizinhas, mas só com as que ainda têm a cor antiga.",
+  "Se a cor nova é igual à antiga, uma célula pintada parece não visitada, e a busca nunca acaba. Trate esse caso antes.",
+]
+testes = [
+  {args = [[[1, 1, 0], [0, 1, 2]], 0, 0, 5], sai = [[5, 5, 0], [0, 5, 2]]},
+  {args = [[[3]], 0, 0, 3], sai = [[3]]},
+  {args = [[[1, 2], [2, 1]], 1, 1, 9], sai = [[1, 2], [2, 9]]},
+  {args = [[[4, 4], [4, 4]], 0, 1, 0], sai = [[0, 0], [0, 0]]},
+  {gera = 'args = [[[7] * 50 for _ in range(50)], 25, 25, 1]'},
+]
+
+[[exercicio]]
+codigo = "lc-207"
+conteudo = "DFS"
+nivel = 2
+titulo = "Course Schedule"
+numero = 207
+endereco = "course-schedule"
+enunciado = '''
+Um curso tem várias matérias, numeradas de 0 em diante. O par `[a, b]` diz que é preciso fazer b antes de a. Dá para fazer todas em alguma ordem?
+
+**Recebe:** numCourses, até 2000, e prerequisites, a lista de pares, até 5000.
+
+**Devolve:** `True` ou `False`.'''
+modo = "funcao"
+nome = "canFinish"
+parametros = "numCourses, prerequisites"
+solucao = '''
+def canFinish(numCourses, prerequisites):
+    libera = [[] for _ in range(numCourses)]
+    faltam = [0] * numCourses  # quantos pré-requisitos ainda faltam para cada matéria
+    for a, b in prerequisites:
+        libera[b].append(a)
+        faltam[a] += 1
+
+    prontas = [m for m in range(numCourses) if faltam[m] == 0]
+    for materia in prontas:                # a lista cresce enquanto é percorrida
+        for seguinte in libera[materia]:
+            faltam[seguinte] -= 1
+            if faltam[seguinte] == 0:
+                prontas.append(seguinte)
+    return len(prontas) == numCourses
+'''
+dicas = [
+  "Só não dá quando há uma volta: a depende de b, que depende de c, que depende de a.",
+  "Um jeito é fazer uma busca em profundidade e ver se ela encontra uma matéria que ainda está aberta no caminho.",
+  "Outro é imitar a vida real: comece pelas matérias sem pré-requisito. Cada uma feita desconta um das que dependem dela. Se todas acabarem feitas, dá.",
+]
+testes = [
+  {args = [3, [[1, 0], [2, 1]]], sai = true},
+  {args = [3, [[0, 1], [1, 2], [2, 0]]], sai = false},
+  {args = [1, []], sai = true},
+  {args = [4, [[1, 0], [2, 0], [3, 1], [3, 2]]], sai = true},
+  {args = [2, [[0, 0]]], sai = false},
+  {gera = 'args = [2000, [[i + 1, i] for i in range(1999)] + [[i + 7, i] for i in range(1990)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-200"
+conteudo = "Componentes"
+nivel = 2
+titulo = "Number of Islands"
+numero = 200
+endereco = "number-of-islands"
+enunciado = '''
+Em um mapa, `"1"` é terra e `"0"` é água. Uma ilha é um grupo de terras ligadas pelos lados (em cima, embaixo, à esquerda ou à direita). Quantas ilhas há?
+
+**Recebe:** grid, uma lista de linhas, e cada linha é uma lista de textos `"0"` ou `"1"`. Até 300 por 300.
+
+**Devolve:** o número de ilhas.'''
+modo = "funcao"
+nome = "numIslands"
+parametros = "grid"
+solucao = '''
+def numIslands(grid):
+    linhas, colunas = len(grid), len(grid[0])
+    ilhas = 0
+    for i in range(linhas):
+        for j in range(colunas):
+            if grid[i][j] != "1":
+                continue
+            ilhas += 1
+            grid[i][j] = "0"          # afunda a ilha inteira para não contar de novo
+            pilha = [(i, j)]
+            while pilha:
+                a, b = pilha.pop()
+                for x, y in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                    if 0 <= x < linhas and 0 <= y < colunas and grid[x][y] == "1":
+                        grid[x][y] = "0"
+                        pilha.append((x, y))
+    return ilhas
+'''
+dicas = [
+  "Cada ilha é um grupo ligado. Percorra o mapa: ao achar uma terra ainda não vista, conte uma ilha nova.",
+  "A partir dela, faça uma busca e marque todas as terras da mesma ilha. Trocar por \"0\" serve de marca.",
+  "Os valores são textos: compare com \"1\", e não com 1.",
+]
+testes = [
+  {args = [[["1", "0", "1"], ["1", "0", "0"], ["0", "0", "1"]]], sai = 3},
+  {args = [[["0"]]], sai = 0},
+  {args = [[["1", "1"], ["1", "1"]]], sai = 1},
+  {args = [[["1", "0"], ["0", "1"]]], sai = 2},
+  {gera = 'args = [[["1"] * 200 for _ in range(200)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-547"
+conteudo = "Componentes"
+nivel = 2
+titulo = "Number of Provinces"
+numero = 547
+endereco = "number-of-provinces"
+enunciado = '''
+Há n cidades, e algumas são ligadas por uma estrada direta. Uma província é um grupo de cidades ligadas entre si, direta ou indiretamente. Quantas províncias há?
+
+**Recebe:** isConnected, uma matriz de até 200 por 200. O número da linha i e coluna j é 1 se as cidades i e j são ligadas, e 0 se não são.
+
+**Devolve:** o número de províncias.'''
+modo = "funcao"
+nome = "findCircleNum"
+parametros = "isConnected"
+solucao = '''
+def findCircleNum(isConnected):
+    n = len(isConnected)
+    vista = [False] * n
+    provincias = 0
+    for inicio in range(n):
+        if vista[inicio]:
+            continue
+        provincias += 1
+        vista[inicio] = True
+        pilha = [inicio]
+        while pilha:
+            cidade = pilha.pop()
+            for outra in range(n):
+                if isConnected[cidade][outra] and not vista[outra]:
+                    vista[outra] = True
+                    pilha.append(outra)
+    return provincias
+'''
+dicas = [
+  "Esta é a representação por matriz: os vizinhos da cidade i são as colunas com 1 na linha i.",
+  "Para cada cidade ainda não vista, conte uma província e faça uma busca que marque todas as que dá para alcançar.",
+]
+testes = [
+  {args = [[[1, 0, 1], [0, 1, 0], [1, 0, 1]]], sai = 2},
+  {args = [[[1]]], sai = 1},
+  {args = [[[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]], sai = 2},
+  {gera = 'args = [[[1 if abs(i - j) in (0, 2) else 0 for j in range(200)] for i in range(200)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-70"
+conteudo = "Primeira DP"
+nivel = 1
+titulo = "Climbing Stairs"
+numero = 70
+endereco = "climbing-stairs"
+enunciado = '''
+Uma escada tem n degraus. A cada passo, você sobe 1 ou 2. De quantos jeitos diferentes dá para chegar ao topo?
+
+**Recebe:** n, de 1 a 45.
+
+**Devolve:** o número de jeitos.'''
+modo = "funcao"
+nome = "climbStairs"
+parametros = "n"
+solucao = '''
+def climbStairs(n):
+    anterior, atual = 1, 1  # jeitos de chegar aos degraus 0 e 1
+    for _ in range(n - 1):
+        anterior, atual = atual, anterior + atual
+    return atual
+'''
+dicas = [
+  "O último passo foi de 1 ou de 2. De que degraus você pode ter vindo?",
+  "jeitos(n) = jeitos(n - 1) + jeitos(n - 2). Com uma função recursiva simples, n = 45 demora demais, porque ela repete as mesmas contas.",
+  "Calcule do degrau 1 para cima, guardando só os dois últimos resultados.",
+]
+testes = [
+  {args = [4], sai = 5},
+  {args = [1], sai = 1},
+  {args = [10], sai = 89},
+  {args = [45], sai = 1836311903},
+]
+
+[[exercicio]]
+codigo = "lc-198"
+conteudo = "Primeira DP"
+nivel = 2
+titulo = "House Robber"
+numero = 198
+endereco = "house-robber"
+enunciado = '''
+Você tem uma lista de números e escolhe alguns, mas não pode escolher dois vizinhos. Qual é a maior soma possível? No original, são casas em uma rua, e duas vizinhas roubadas na mesma noite disparam o alarme.
+
+**Recebe:** nums, com até 100 números, de 0 para cima.
+
+**Devolve:** a maior soma.'''
+modo = "funcao"
+nome = "rob"
+parametros = "nums"
+solucao = '''
+def rob(nums):
+    antes, agora = 0, 0  # melhor soma até duas casas atrás e até a casa anterior
+    for valor in nums:
+        antes, agora = agora, max(agora, antes + valor)
+    return agora
+'''
+dicas = [
+  "Pegar um sim e um não nem sempre é o melhor: em [2, 1, 1, 2], vale pegar os dois das pontas.",
+  "Para cada casa há duas opções: pular, e fica o melhor até a anterior, ou pegar, e soma com o melhor até duas atrás.",
+  "Só os dois últimos resultados importam.",
+]
+testes = [
+  {args = [[2, 1, 1, 2]], sai = 4},
+  {args = [[5]], sai = 5},
+  {args = [[4, 9, 4]], sai = 9},
+  {args = [[0, 0, 0]], sai = 0},
+  {args = [[3, 8, 5, 1, 9, 2]], sai = 17},
+  {gera = 'args = [[i * 7919 % 400 for i in range(100)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-53"
+conteudo = "Primeira DP"
+nivel = 2
+titulo = "Maximum Subarray"
+numero = 53
+endereco = "maximum-subarray"
+enunciado = '''
+Ache a maior soma de um pedaço seguido de uma lista. O pedaço tem pelo menos um número, e os números podem ser negativos.
+
+**Recebe:** nums, com até 100 mil números.
+
+**Devolve:** a maior soma.'''
+modo = "funcao"
+nome = "maxSubArray"
+parametros = "nums"
+solucao = '''
+def maxSubArray(nums):
+    aqui = melhor = nums[0]
+    for x in nums[1:]:
+        aqui = max(x, aqui + x)  # continua o pedaço de antes ou começa um novo em x
+        melhor = max(melhor, aqui)
+    return melhor
+'''
+dicas = [
+  "Pense no melhor pedaço que termina exatamente em cada posição.",
+  "Ele é o melhor que terminava na posição anterior mais o número de agora, ou só o número de agora, se o anterior era negativo.",
+  "A resposta é o maior de todos eles. Se todos os números são negativos, é o menos negativo.",
+]
+testes = [
+  {args = [[3, -5, 4, 2]], sai = 6},
+  {args = [[-3, -1, -2]], sai = -1},
+  {args = [[7]], sai = 7},
+  {args = [[1, 2, 3]], sai = 6},
+  {args = [[5, -1, 5, -9, 8]], sai = 9},
+  {gera = 'args = [[(i * 7919) % 2001 - 1000 for i in range(60000)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-322"
+conteudo = "Moedas"
+nivel = 2
+titulo = "Coin Change"
+numero = 322
+endereco = "coin-change"
+enunciado = '''
+Você tem moedas de alguns valores, quantas quiser de cada. Qual é o menor número de moedas que soma exatamente um valor?
+
+**Recebe:** coins, até 12 valores diferentes, e amount, de 0 a 10 mil.
+
+**Devolve:** o menor número de moedas, ou -1 se não houver jeito.'''
+modo = "funcao"
+nome = "coinChange"
+parametros = "coins, amount"
+solucao = '''
+def coinChange(coins, amount):
+    INFINITO = amount + 1
+    menos = [0] + [INFINITO] * amount  # menos[v]: o menor número de moedas que soma v
+    for v in range(1, amount + 1):
+        for moeda in coins:
+            if moeda <= v:
+                menos[v] = min(menos[v], menos[v - moeda] + 1)
+    return menos[amount] if menos[amount] <= amount else -1
+'''
+dicas = [
+  "Pegar sempre a maior moeda falha: com 1, 3 e 4, o 6 sai melhor com 3 + 3 do que com 4 + 1 + 1.",
+  "Se a última moeda vale m, as outras somam v - m. Então menos(v) é 1 mais o menor entre menos(v - m) para cada moeda m.",
+  "Calcule de 1 até o valor pedido. Comece todos com um número impossível de tão grande, menos o 0.",
+]
+testes = [
+  {args = [[1, 3, 4], 6], sai = 2},
+  {args = [[5, 10], 3], sai = -1},
+  {args = [[7], 0], sai = 0},
+  {args = [[2, 5], 11], sai = 4},
+  {args = [[9, 6, 1], 13], sai = 3},
+  {gera = 'args = [[186, 419, 83, 408, 57], 6249]'},
+]
+
+[[exercicio]]
+codigo = "lc-518"
+conteudo = "Moedas"
+nivel = 2
+titulo = "Coin Change II"
+numero = 518
+endereco = "coin-change-ii"
+enunciado = '''
+Você tem moedas de alguns valores, quantas quiser de cada. De quantos jeitos dá para somar exatamente um valor? Trocar a ordem das moedas não cria um jeito novo: 1 + 2 e 2 + 1 são o mesmo.
+
+**Recebe:** amount, de 0 a 5000, e coins, até 300 valores diferentes.
+
+**Devolve:** o número de jeitos.'''
+modo = "funcao"
+nome = "change"
+parametros = "amount, coins"
+solucao = '''
+def change(amount, coins):
+    jeitos = [1] + [0] * amount  # só há um jeito de somar 0: nenhuma moeda
+    for moeda in coins:
+        for v in range(moeda, amount + 1):
+            jeitos[v] += jeitos[v - moeda]
+    return jeitos[amount]
+'''
+dicas = [
+  "jeitos(v) soma jeitos(v - moeda) para cada moeda. Mas cuidado com a ordem dos laços.",
+  "Se o laço de fora for o valor, 1 + 2 e 2 + 1 contam como dois. Ponha a moeda no laço de fora: cada jeito passa a ter as moedas em uma ordem só.",
+]
+testes = [
+  {args = [4, [1, 2]], sai = 3},
+  {args = [0, [7]], sai = 1},
+  {args = [3, [2]], sai = 0},
+  {args = [10, [5, 2, 3]], sai = 4},
+  {args = [12, [4, 6]], sai = 2},
+  {gera = 'args = [5000, list(range(3, 60, 2))]'},
+]
+
+[[exercicio]]
+codigo = "lc-62"
+conteudo = "Grade"
+nivel = 1
+titulo = "Unique Paths"
+numero = 62
+endereco = "unique-paths"
+enunciado = '''
+Uma grade tem m linhas e n colunas. Você sai do canto de cima à esquerda e vai até o de baixo à direita, andando só para baixo ou para a direita. Quantos caminhos diferentes existem?
+
+**Recebe:** m e n, de 1 a 100.
+
+**Devolve:** o número de caminhos.'''
+modo = "funcao"
+nome = "uniquePaths"
+parametros = "m, n"
+solucao = '''
+def uniquePaths(m, n):
+    caminhos = [[1] * n for _ in range(m)]  # na primeira linha e na primeira coluna só há um
+    for i in range(1, m):
+        for j in range(1, n):
+            caminhos[i][j] = caminhos[i - 1][j] + caminhos[i][j - 1]
+    return caminhos[m - 1][n - 1]
+'''
+dicas = [
+  "Para chegar a uma célula, o último passo veio de cima ou da esquerda.",
+  "Então caminhos(i, j) = caminhos(i - 1, j) + caminhos(i, j - 1). Na primeira linha e na primeira coluna só há um caminho.",
+]
+testes = [
+  {args = [3, 3], sai = 6},
+  {args = [1, 5], sai = 1},
+  {args = [2, 2], sai = 2},
+  {args = [10, 12], sai = 167960},
+  {gera = 'args = [60, 60]'},
+]
+
+[[exercicio]]
+codigo = "lc-64"
+conteudo = "Grade"
+nivel = 2
+titulo = "Minimum Path Sum"
+numero = 64
+endereco = "minimum-path-sum"
+enunciado = '''
+Cada célula de uma grade tem um custo. Você sai do canto de cima à esquerda e vai até o de baixo à direita, andando só para baixo ou para a direita. Qual é a menor soma de custos, contando a primeira e a última célula?
+
+**Recebe:** grid, uma lista de linhas, de até 200 por 200, com números de 0 para cima.
+
+**Devolve:** a menor soma.'''
+modo = "funcao"
+nome = "minPathSum"
+parametros = "grid"
+solucao = '''
+def minPathSum(grid):
+    linhas, colunas = len(grid), len(grid[0])
+    for i in range(linhas):
+        for j in range(colunas):
+            if i == 0 and j == 0:
+                continue
+            de_cima = grid[i - 1][j] if i > 0 else float("inf")
+            da_esquerda = grid[i][j - 1] if j > 0 else float("inf")
+            grid[i][j] += min(de_cima, da_esquerda)  # vira o menor custo até aqui
+    return grid[-1][-1]
+'''
+dicas = [
+  "Ir sempre para a célula vizinha mais barata pode levar a um caminho caro depois.",
+  "O menor custo até uma célula é o custo dela mais o menor entre o de cima e o da esquerda.",
+  "Nas bordas, um dos dois não existe. Use infinito no lugar dele.",
+]
+testes = [
+  {args = [[[1, 9], [2, 3]]], sai = 6},
+  {args = [[[7]]], sai = 7},
+  {args = [[[1, 2, 3]]], sai = 6},
+  {args = [[[1], [4], [2]]], sai = 7},
+  {args = [[[1, 1, 9], [9, 1, 9], [9, 1, 1]]], sai = 5},
+  {gera = 'args = [[[(i * 7919 + j * 31) % 101 for j in range(150)] for i in range(150)]]'},
+]
+
+[[exercicio]]
+codigo = "lc-1143"
+conteudo = "Grade"
+nivel = 2
+titulo = "Longest Common Subsequence"
+numero = 1143
+endereco = "longest-common-subsequence"
+enunciado = '''
+Uma subsequência de um texto é o que sobra quando você apaga algumas letras, sem mudar a ordem das outras. `ace` é uma subsequência de `abcde`.
+
+Qual é o tamanho da maior subsequência que dois textos têm em comum?
+
+**Recebe:** text1 e text2, com até 1000 letras minúsculas. Aqui, até 500.
+
+**Devolve:** o tamanho, ou 0 se não houver nenhuma.'''
+modo = "funcao"
+nome = "longestCommonSubsequence"
+parametros = "text1, text2"
+solucao = '''
+def longestCommonSubsequence(text1, text2):
+    anterior = [0] * (len(text2) + 1)
+    for a in text1:
+        atual = [0]
+        for j, b in enumerate(text2, 1):
+            if a == b:
+                atual.append(anterior[j - 1] + 1)
+            else:
+                atual.append(max(anterior[j], atual[j - 1]))
+        anterior = atual
+    return anterior[-1]
+'''
+dicas = [
+  "Monte uma grade: a linha i é o começo do primeiro texto até a letra i, e a coluna j, o começo do segundo até a letra j.",
+  "Se as duas últimas letras são iguais, elas entram: é a resposta da diagonal mais 1. Se não, uma das duas sobra: é o maior entre a célula de cima e a da esquerda.",
+  "Cada linha só depende da anterior, então dá para guardar só duas.",
+]
+testes = [
+  {args = ["casaco", "saco"], sai = 4},
+  {args = ["abc", "xyz"], sai = 0},
+  {args = ["a", "a"], sai = 1},
+  {args = ["programa", "gramatica"], sai = 5},
+  {args = ["abab", "baba"], sai = 3},
+  {gera = 'args = ["abcde" * 100, "edcab" * 100]'},
+]
+
+[[exercicio]]
+codigo = "lc-416"
+conteudo = "Mochila"
+nivel = 2
+titulo = "Partition Equal Subset Sum"
+numero = 416
+endereco = "partition-equal-subset-sum"
+enunciado = '''
+Dá para separar os números de uma lista em dois grupos com a mesma soma?
+
+**Recebe:** nums, com até 200 números, de 1 a 100.
+
+**Devolve:** `True` ou `False`.'''
+modo = "funcao"
+nome = "canPartition"
+parametros = "nums"
+solucao = '''
+def canPartition(nums):
+    total = sum(nums)
+    if total % 2 == 1:
+        return False
+    metade = total // 2
+    possivel = [True] + [False] * metade  # possivel[s]: algum grupo tem soma s
+    for x in nums:
+        for s in range(metade, x - 1, -1):  # da maior para a menor: cada número entra uma vez só
+            if possivel[s - x]:
+                possivel[s] = True
+    return possivel[metade]
+'''
+dicas = [
+  "Se a soma de tudo é ímpar, não dá. Se é par, cada grupo precisa somar a metade.",
+  "Então a pergunta é: existe um grupo com soma igual à metade? É uma mochila em que só interessa sim ou não.",
+  "Para cada número, atualize as somas possíveis da maior para a menor. Ao contrário, o mesmo número entraria duas vezes.",
+]
+testes = [
+  {args = [[3, 1, 2]], sai = true},
+  {args = [[1, 1, 1]], sai = false},
+  {args = [[4, 4]], sai = true},
+  {args = [[2, 2, 3, 5]], sai = false},
+  {args = [[7]], sai = false},
+  {gera = 'args = [[100] * 101 + [99, 97] * 20 + [98] * 20]'},
+]
+
+[[exercicio]]
+codigo = "lc-494"
+conteudo = "Mochila"
+nivel = 2
+titulo = "Target Sum"
+numero = 494
+endereco = "target-sum"
+enunciado = '''
+Ponha um sinal de mais ou de menos na frente de cada número de uma lista e some tudo. De quantos jeitos dá para chegar a um resultado?
+
+**Recebe:** nums, com até 20 números, de 0 a 1000, e target, o resultado, que pode ser negativo. A soma de nums vai até 1000.
+
+**Devolve:** o número de jeitos.'''
+modo = "funcao"
+nome = "findTargetSumWays"
+parametros = "nums, target"
+solucao = '''
+def findTargetSumWays(nums, target):
+    jeitos = {0: 1}  # soma -> de quantos jeitos se chega a ela
+    for x in nums:
+        novos = {}
+        for soma, quantos in jeitos.items():
+            novos[soma + x] = novos.get(soma + x, 0) + quantos
+            novos[soma - x] = novos.get(soma - x, 0) + quantos
+        jeitos = novos
+    return jeitos.get(target, 0)
+'''
+dicas = [
+  "Testar todas as combinações de sinais é possível: com 20 números, são cerca de 1 milhão. Mas muitas chegam à mesma soma.",
+  "Guarde só de quantos jeitos se chega a cada soma. Cada número novo leva cada soma a duas: mais ele e menos ele.",
+  "Um dicionário resolve as somas negativas, que não servem como posição de uma lista.",
+]
+testes = [
+  {args = [[1, 2, 3], 0], sai = 2},
+  {args = [[5], -5], sai = 1},
+  {args = [[0, 0], 0], sai = 4},
+  {args = [[2, 2, 2], 2], sai = 3},
+  {args = [[1], 3], sai = 0},
+  {gera = 'args = [[i % 7 + 40 for i in range(20)], 4]'},
+]
+
+[[exercicio]]
+codigo = "lc-1071"
+conteudo = "MDC"
+nivel = 1
+titulo = "Greatest Common Divisor of Strings"
+numero = 1071
+endereco = "greatest-common-divisor-of-strings"
+enunciado = '''
+Um texto t divide um texto s quando s é t repetido uma ou mais vezes. `ab` divide `ababab`. Ache o maior texto que divide os dois dados.
+
+**Recebe:** str1 e str2, com até 1000 letras maiúsculas.
+
+**Devolve:** o maior texto que divide os dois, ou `""` se não houver.'''
+modo = "funcao"
+nome = "gcdOfStrings"
+parametros = "str1, str2"
+solucao = '''
+from math import gcd
+
+
+def gcdOfStrings(str1, str2):
+    if str1 + str2 != str2 + str1:
+        return ""  # não são repetições de um mesmo pedaço
+    return str1[:gcd(len(str1), len(str2))]
+'''
+dicas = [
+  "Se os dois são repetições do mesmo pedaço, juntar em uma ordem ou na outra dá o mesmo texto. Se não são, dá diferente.",
+  "Quando existe um pedaço em comum, o tamanho do maior é o MDC dos dois tamanhos.",
+]
+testes = [
+  {args = ["ABAB", "AB"], sai = "AB"},
+  {args = ["AAAA", "AA"], sai = "AA"},
+  {args = ["ABC", "AB"], sai = ""},
+  {args = ["XYZXYZ", "XYZXYZXYZ"], sai = "XYZ"},
+  {args = ["Q", "Q"], sai = "Q"},
+]
+
+[[exercicio]]
+codigo = "lc-204"
+conteudo = "Primos"
+nivel = 2
+titulo = "Count Primes"
+numero = 204
+endereco = "count-primes"
+enunciado = '''
+Quantos números primos são menores que n?
+
+**Recebe:** n, de 0 a 5 milhões. Aqui, até 1 milhão.
+
+**Devolve:** a quantidade. O próprio n não conta.'''
+modo = "funcao"
+nome = "countPrimes"
+parametros = "n"
+solucao = '''
+def countPrimes(n):
+    if n < 3:
+        return 0
+    primo = [True] * n
+    primo[0] = primo[1] = False
+    for p in range(2, int(n ** 0.5) + 1):
+        if primo[p]:
+            for multiplo in range(p * p, n, p):
+                primo[multiplo] = False
+    return sum(primo)
+'''
+dicas = [
+  "Testar cada número, um por um, fica lento perto de 1 milhão.",
+  "Use o crivo: comece com todos marcados como primos e risque os múltiplos de cada primo.",
+  "Basta riscar a partir de p × p, e só para p até a raiz de n. Cuidado com n igual a 0, 1 ou 2.",
+]
+testes = [
+  {args = [20], sai = 8},
+  {args = [2], sai = 0},
+  {args = [3], sai = 1},
+  {args = [100], sai = 25},
+  {args = [0], sai = 0},
+  {gera = 'args = [700000]'},
+]
+
+[[exercicio]]
+codigo = "lc-118"
+conteudo = "Combinatória"
+nivel = 1
+titulo = "Pascal's Triangle"
+numero = 118
+endereco = "pascals-triangle"
+enunciado = '''
+Monte as primeiras linhas do triângulo de Pascal. Cada linha começa e termina com 1, e cada número do meio é a soma dos dois que estão acima dele.
+
+**Recebe:** numRows, o número de linhas, de 1 a 30.
+
+**Devolve:** a lista de linhas.'''
+modo = "funcao"
+nome = "generate"
+parametros = "numRows"
+solucao = '''
+def generate(numRows):
+    linhas = [[1]]
+    while len(linhas) < numRows:
+        acima = linhas[-1]
+        meio = [acima[i] + acima[i + 1] for i in range(len(acima) - 1)]
+        linhas.append([1] + meio + [1])
+    return linhas
+'''
+dicas = [
+  "Escreva as cinco primeiras linhas no papel e veja como cada uma sai da anterior.",
+  "O meio da linha nova são as somas de vizinhos da linha de cima. Ponha um 1 de cada lado.",
+  "O número da linha n e posição k, contando de 0, é de quantos jeitos se escolhem k coisas entre n.",
+]
+testes = [
+  {args = [4], sai = [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]},
+  {args = [1], sai = [[1]]},
+  {args = [2], sai = [[1], [1, 1]]},
+  {args = [9], sai = [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1], [1, 5, 10, 10, 5, 1], [1, 6, 15, 20, 15, 6, 1], [1, 7, 21, 35, 35, 21, 7, 1], [1, 8, 28, 56, 70, 56, 28, 8, 1]]},
+]

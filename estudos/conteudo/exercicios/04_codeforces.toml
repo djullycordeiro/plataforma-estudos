@@ -1,0 +1,2559 @@
+# Questões do Codeforces (https://codeforces.com/problemset), escolhidas para treinar cada assunto da trilha.
+#
+# Os enunciados aqui são resumos com outras palavras, e os testes e as soluções foram feitos para este
+# site. O original está no link que a página da questão mostra: "contest" e "letra" formam o endereço.
+#
+# Os campos são os mesmos de 02_algoritmos.toml, com estes a mais:
+# nota    a dificuldade que o Codeforces dá à questão. 800 é a mais fácil que existe
+# folga   o quanto um número da resposta pode diferir do certo
+# juiz    código que decide se a resposta está certa, quando há mais de uma possível
+
+trilha = "Algoritmos"
+tipo = "python"
+fonte = "codeforces"
+
+[[exercicio]]
+codigo = "cf-4a"
+conteudo = "Entrada e saída"
+nivel = 1
+titulo = "Watermelon"
+contest = 4
+letra = "A"
+nota = 800
+enunciado = '''
+Uma melancia pesa w quilos. Você quer cortá-la em duas partes, e as duas precisam ter um peso par, maior que zero. As partes não precisam ser iguais. Dá para fazer isso?
+
+**Entrada:** w, de 1 a 100.
+
+**Saída:** `YES` se der, `NO` se não der.'''
+modo = "programa"
+solucao = '''
+w = int(input())
+if w % 2 == 0 and w > 2:
+    print("YES")
+else:
+    print("NO")
+'''
+dicas = [
+  "Dois números pares somados dão sempre um número par.",
+  "Teste à mão os pesos pequenos. O 2 é par, mas só dá para cortar em 1 e 1.",
+]
+testes = [
+  {entra = "10", sai = "YES"},
+  {entra = "2", sai = "NO"},
+  {entra = "7", sai = "NO"},
+  {entra = "4", sai = "YES"},
+  {entra = "1", sai = "NO"},
+  {entra = "100", sai = "YES"},
+]
+
+[[exercicio]]
+codigo = "cf-1a"
+conteudo = "Matemática"
+nivel = 1
+titulo = "Theatre Square"
+contest = 1
+letra = "A"
+nota = 1000
+enunciado = '''
+Uma praça retangular mede n por m metros. Você vai cobrir o chão com pedras quadradas de lado a. As pedras não podem ser quebradas, mas podem passar da borda da praça.
+
+Quantas pedras são necessárias, no mínimo?
+
+**Entrada:** n, m e a na mesma linha, até 1 bilhão.
+
+**Saída:** o número de pedras.'''
+modo = "programa"
+solucao = '''
+n, m, a = map(int, input().split())
+no_comprimento = (n + a - 1) // a  # divisão arredondada para cima
+na_largura = (m + a - 1) // a
+print(no_comprimento * na_largura)
+'''
+dicas = [
+  "Pense em um lado só. Para cobrir 10 metros com pedras de 4, são quantas?",
+  "É a divisão arredondada para cima. Com inteiros, ela é (n + a - 1) // a. Depois multiplique as duas medidas.",
+]
+testes = [
+  {entra = "10 7 4", sai = "6"},
+  {entra = "1 1 1", sai = "1"},
+  {entra = "5 5 10", sai = "1"},
+  {entra = "1000000000 1000000000 1", sai = "1000000000000000000"},
+  {entra = "9 9 3", sai = "9"},
+]
+
+[[exercicio]]
+codigo = "cf-546a"
+conteudo = "Laços"
+nivel = 1
+titulo = "Soldier and Bananas"
+contest = 546
+letra = "A"
+nota = 800
+enunciado = '''
+Em uma loja, a primeira banana custa k, a segunda custa 2k, a terceira custa 3k e assim por diante. Você tem n reais e quer w bananas. Quanto precisa pedir emprestado?
+
+**Entrada:** k, n e w na mesma linha. k e w vão até 1000, e n até 1 bilhão.
+
+**Saída:** o valor que falta, ou 0 se o dinheiro já dá.'''
+modo = "programa"
+solucao = '''
+k, n, w = map(int, input().split())
+total = 0
+for i in range(1, w + 1):
+    total += i * k
+print(max(0, total - n))
+'''
+dicas = [
+  "Some o preço das w bananas com um for. A i-ésima custa i * k.",
+  "Se o dinheiro sobra, a conta total - n fica negativa. max(0, ...) resolve.",
+]
+testes = [
+  {entra = "2 5 3", sai = "7"},
+  {entra = "1 100 4", sai = "0"},
+  {entra = "1000 0 1000", sai = "500500000"},
+  {entra = "5 5 1", sai = "0"},
+]
+
+[[exercicio]]
+codigo = "cf-231a"
+conteudo = "Laços"
+nivel = 1
+titulo = "Team"
+contest = 231
+letra = "A"
+nota = 800
+enunciado = '''
+Três amigas vão a uma competição. Para cada questão, você sabe quem tem certeza da solução. Elas só escrevem as questões em que pelo menos duas têm certeza. Quantas são?
+
+**Entrada:** n, até 1000. Depois, n linhas com três números: 1 se a amiga tem certeza, 0 se não.
+
+**Saída:** quantas questões elas escrevem.'''
+modo = "programa"
+solucao = '''
+quantas = 0
+for _ in range(int(input())):
+    certezas = sum(map(int, input().split()))
+    if certezas >= 2:
+        quantas += 1
+print(quantas)
+'''
+dicas = [
+  "Some os três números da linha. O que a soma diz?",
+  "A soma é quantas têm certeza. Conte as linhas em que ela é 2 ou 3.",
+]
+testes = [
+  {entra = "4\n1 0 1\n0 0 0\n1 1 1\n0 0 1", sai = "2"},
+  {entra = "1\n1 1 0", sai = "1"},
+  {entra = "3\n1 0 0\n0 1 0\n0 0 1", sai = "0"},
+]
+
+[[exercicio]]
+codigo = "cf-977a"
+conteudo = "Laços"
+nivel = 1
+titulo = "Wrong Subtraction"
+contest = 977
+letra = "A"
+nota = 800
+enunciado = '''
+Uma pessoa subtrai 1 de um jeito errado. Se o número termina em 0, ela apaga esse 0. Se não, ela tira 1 do último algarismo.
+
+Ela repete isso k vezes, começando em n. Que número sobra?
+
+**Entrada:** n e k na mesma linha. n vai até 1 bilhão, e k até 50.
+
+**Saída:** o número final, que é sempre maior que 0.'''
+modo = "programa"
+solucao = '''
+n, k = map(int, input().split())
+for _ in range(k):
+    if n % 10 == 0:
+        n //= 10
+    else:
+        n -= 1
+print(n)
+'''
+dicas = [
+  "n % 10 é o último algarismo de n.",
+  "Apagar o último algarismo é dividir por 10 com //.",
+]
+testes = [
+  {entra = "203 4", sai = "20"},
+  {entra = "100 2", sai = "1"},
+  {entra = "999 9", sai = "990"},
+  {entra = "1000000000 5", sai = "10000"},
+  {entra = "57 1", sai = "56"},
+]
+
+[[exercicio]]
+codigo = "cf-158a"
+conteudo = "Laços"
+nivel = 1
+titulo = "Next Round"
+contest = 158
+letra = "A"
+nota = 800
+enunciado = '''
+Você tem as notas de n participantes, da maior para a menor. Passa de fase quem tirou uma nota maior ou igual à de quem ficou em k-ésimo lugar, desde que a nota seja maior que zero. Quantos passam?
+
+**Entrada:** n e k na primeira linha, até 50. Na segunda, as n notas, de 0 a 100, da maior para a menor.
+
+**Saída:** quantos passam de fase.'''
+modo = "programa"
+solucao = '''
+n, k = map(int, input().split())
+notas = list(map(int, input().split()))
+corte = notas[k - 1]  # a lista começa em 0
+passam = 0
+for nota in notas:
+    if nota >= corte and nota > 0:
+        passam += 1
+print(passam)
+'''
+dicas = [
+  "A nota do k-ésimo lugar está em notas[k - 1], porque a lista começa em 0.",
+  "São duas condições juntas: nota >= corte e nota > 0. Quem empata com o k-ésimo também passa.",
+]
+testes = [
+  {entra = "5 2\n9 8 8 3 0", sai = "3"},
+  {entra = "3 3\n5 0 0", sai = "1"},
+  {entra = "4 1\n7 7 7 7", sai = "4"},
+  {entra = "1 1\n0", sai = "0"},
+  {entra = "6 4\n10 9 9 1 1 1", sai = "6"},
+]
+
+[[exercicio]]
+codigo = "cf-266b"
+conteudo = "Laços"
+nivel = 1
+titulo = "Queue at the School"
+contest = 266
+letra = "B"
+nota = 800
+enunciado = '''
+Uma fila tem meninos (B) e meninas (G). A cada segundo, todo menino que está logo à frente de uma menina troca de lugar com ela. As trocas de um mesmo segundo acontecem todas ao mesmo tempo.
+
+Como fica a fila depois de t segundos?
+
+**Entrada:** n e t na primeira linha, até 50. Na segunda, a fila, com n letras.
+
+**Saída:** a fila depois de t segundos.'''
+modo = "programa"
+solucao = '''
+n, t = map(int, input().split())
+fila = list(input())
+for _ in range(t):
+    i = 0
+    while i < n - 1:
+        if fila[i] == "B" and fila[i + 1] == "G":
+            fila[i], fila[i + 1] = "G", "B"
+            i += 2  # quem acabou de trocar não troca de novo neste segundo
+        else:
+            i += 1
+print("".join(fila))
+'''
+dicas = [
+  "Simule: um laço para os segundos e, dentro dele, um laço que percorre a fila.",
+  "Cuidado com a troca dupla: em BGG, o menino anda uma casa só por segundo. Depois de trocar nas posições i e i + 1, pule para i + 2.",
+  "Outro jeito: em Python, fila.replace(\"BG\", \"GB\") faz todas as trocas de um segundo de uma vez.",
+]
+testes = [
+  {entra = "3 1\nBGG", sai = "GBG"},
+  {entra = "3 2\nBGG", sai = "GGB"},
+  {entra = "6 2\nBBGGBG", sai = "GBGBGB"},
+  {entra = "1 50\nB", sai = "B"},
+  {entra = "5 50\nBGBGB", sai = "GGBBB"},
+]
+
+[[exercicio]]
+codigo = "cf-71a"
+conteudo = "Strings"
+nivel = 1
+titulo = "Way Too Long Words"
+contest = 71
+letra = "A"
+nota = 800
+enunciado = '''
+Uma palavra com mais de 10 letras é longa demais e vira uma abreviação: a primeira letra, a quantidade de letras entre a primeira e a última, e a última letra. As outras ficam como estão.
+
+**Entrada:** n, até 100. Depois, n palavras, uma por linha.
+
+**Saída:** cada palavra, abreviada se for longa demais.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    palavra = input()
+    if len(palavra) > 10:
+        palavra = palavra[0] + str(len(palavra) - 2) + palavra[-1]
+    print(palavra)
+'''
+dicas = [
+  "palavra[0] é a primeira letra, e palavra[-1] é a última.",
+  "A quantidade do meio é len(palavra) - 2. Para juntar com as letras, transforme em texto com str().",
+]
+testes = [
+  {entra = "3\nabcdefghij\nabcdefghijk\nsol", sai = "abcdefghij\na9k\nsol"},
+  {entra = "2\nparalelepipedo\nprogramacao", sai = "p12o\np9o"},
+  {entra = "1\na", sai = "a"},
+]
+
+[[exercicio]]
+codigo = "cf-112a"
+conteudo = "Strings"
+nivel = 1
+titulo = "Petya and Strings"
+contest = 112
+letra = "A"
+nota = 800
+enunciado = '''
+Compare duas palavras do mesmo tamanho na ordem do dicionário, sem diferenciar maiúsculas de minúsculas.
+
+**Entrada:** as duas palavras, uma por linha, com até 100 letras.
+
+**Saída:** `-1` se a primeira vem antes, `1` se a segunda vem antes e `0` se são iguais.'''
+modo = "programa"
+solucao = '''
+a = input().lower()
+b = input().lower()
+if a < b:
+    print(-1)
+elif a > b:
+    print(1)
+else:
+    print(0)
+'''
+dicas = [
+  "Passe as duas para minúsculas com lower().",
+  "Em Python, < e > entre textos já comparam na ordem do dicionário.",
+]
+testes = [
+  {entra = "Casa\ncasA", sai = "0"},
+  {entra = "bola\nBela", sai = "1"},
+  {entra = "abc\nABD", sai = "-1"},
+  {entra = "Z\na", sai = "1"},
+]
+
+[[exercicio]]
+codigo = "cf-118a"
+conteudo = "Strings"
+nivel = 1
+titulo = "String Task"
+contest = 118
+letra = "A"
+nota = 1000
+enunciado = '''
+Transforme uma palavra seguindo três regras:
+
+Apague as vogais. Aqui, o Y também conta como vogal, junto com A, E, I, O e U. Ponha um ponto antes de cada consoante. Deixe tudo em minúsculas.
+
+**Entrada:** uma palavra com letras maiúsculas e minúsculas, até 100.
+
+**Saída:** a palavra transformada.'''
+modo = "programa"
+solucao = '''
+palavra = input().lower()
+saida = ""
+for letra in palavra:
+    if letra not in "aeiouy":
+        saida += "." + letra
+print(saida)
+'''
+dicas = [
+  "Passe tudo para minúsculas antes. Assim há menos casos para testar.",
+  "Percorra letra por letra. Se ela não está em \"aeiouy\", acrescente um ponto e a letra.",
+]
+testes = [
+  {entra = "Programar", sai = ".p.r.g.r.m.r"},
+  {entra = "BRr", sai = ".b.r.r"},
+  {entra = "yYxA", sai = ".x"},
+  {entra = "algoritmo", sai = ".l.g.r.t.m"},
+]
+
+[[exercicio]]
+codigo = "cf-96a"
+conteudo = "Strings"
+nivel = 1
+titulo = "Football"
+contest = 96
+letra = "A"
+nota = 900
+enunciado = '''
+Os jogadores de dois times estão em fila, e cada um é marcado com 0 ou 1, o número do time. A situação é perigosa se houver pelo menos 7 jogadores seguidos do mesmo time.
+
+**Entrada:** a fila, com até 100 caracteres 0 ou 1.
+
+**Saída:** `YES` se for perigosa, `NO` se não for.'''
+modo = "programa"
+solucao = '''
+fila = input()
+if "0000000" in fila or "1111111" in fila:
+    print("YES")
+else:
+    print("NO")
+'''
+dicas = [
+  "Sete ou mais seguidos quer dizer que há um pedaço com exatamente sete iguais.",
+  "O operador in procura um pedaço dentro de um texto.",
+]
+testes = [
+  {entra = "1010000000", sai = "YES"},
+  {entra = "111111011111", sai = "NO"},
+  {entra = "0", sai = "NO"},
+  {entra = "11111111", sai = "YES"},
+  {entra = "0000001000000", sai = "NO"},
+]
+
+[[exercicio]]
+codigo = "cf-110a"
+conteudo = "Strings"
+nivel = 1
+titulo = "Nearly Lucky Number"
+contest = 110
+letra = "A"
+nota = 800
+enunciado = '''
+Um número é da sorte quando só tem os algarismos 4 e 7. Um número é quase da sorte quando a quantidade de algarismos 4 e 7 dele é um número da sorte.
+
+O número dado é quase da sorte?
+
+**Entrada:** n, até 10 elevado a 18.
+
+**Saída:** `YES` ou `NO`.'''
+modo = "programa"
+solucao = '''
+n = input()
+quantos = n.count("4") + n.count("7")
+if quantos == 4 or quantos == 7:
+    print("YES")
+else:
+    print("NO")
+'''
+dicas = [
+  "Leia n como texto e conte os algarismos 4 e 7.",
+  "n tem no máximo 19 algarismos. Que números da sorte vão até 19? Só o 4 e o 7.",
+]
+testes = [
+  {entra = "4477", sai = "YES"},
+  {entra = "47", sai = "NO"},
+  {entra = "4744471", sai = "NO"},
+  {entra = "1234567", sai = "NO"},
+  {entra = "444444444444444444", sai = "NO"},
+  {entra = "70407004", sai = "YES"},
+]
+
+[[exercicio]]
+codigo = "cf-486a"
+conteudo = "Complexidade"
+nivel = 1
+titulo = "Calculating Function"
+contest = 486
+letra = "A"
+nota = 800
+enunciado = '''
+Calcule f(n) = -1 + 2 - 3 + 4 - 5 + …, até o número n. Os ímpares entram com sinal de menos, e os pares, com sinal de mais.
+
+**Entrada:** n, até 10 elevado a 15.
+
+**Saída:** f(n).'''
+modo = "programa"
+solucao = '''
+n = int(input())
+if n % 2 == 0:
+    print(n // 2)          # n/2 pares de números, e cada par vale +1
+else:
+    print(n // 2 - n)      # os pares de antes, menos o n que sobrou
+'''
+dicas = [
+  "Um for até 10 elevado a 15 levaria dias. A conta precisa sair sem laço.",
+  "Junte de dois em dois: (-1 + 2), (-3 + 4), (-5 + 6)… Quanto vale cada par?",
+  "Se n é ímpar, sobra um número sozinho no fim, com sinal de menos.",
+]
+testes = [
+  {entra = "6", sai = "3"},
+  {entra = "7", sai = "-4"},
+  {entra = "1", sai = "-1"},
+  {entra = "1000000000000000", sai = "500000000000000"},
+  {entra = "999999999999999", sai = "-500000000000000"},
+]
+
+[[exercicio]]
+codigo = "cf-339a"
+conteudo = "Ordenação"
+nivel = 1
+titulo = "Helpful Maths"
+contest = 339
+letra = "A"
+nota = 800
+enunciado = '''
+Uma soma só com os números 1, 2 e 3 está escrita fora de ordem, como `3+2+1`. Escreva a mesma soma com os números do menor para o maior.
+
+**Entrada:** a soma, sem espaços, com até 100 caracteres.
+
+**Saída:** a soma em ordem.'''
+modo = "programa"
+solucao = '''
+numeros = input().split("+")
+numeros.sort()
+print("+".join(numeros))
+'''
+dicas = [
+  "split(\"+\") corta o texto nos sinais de mais.",
+  "Depois de ordenar, \"+\".join(lista) junta tudo de novo com o sinal no meio.",
+]
+testes = [
+  {entra = "2+1+3+2", sai = "1+2+2+3"},
+  {entra = "1", sai = "1"},
+  {entra = "3+3+3", sai = "3+3+3"},
+  {entra = "3+1", sai = "1+3"},
+]
+
+[[exercicio]]
+codigo = "cf-160a"
+conteudo = "Ordenação"
+nivel = 1
+titulo = "Twins"
+contest = 160
+letra = "A"
+nota = 900
+enunciado = '''
+Há n moedas na mesa. Você quer pegar algumas, e a soma das suas precisa ser maior que a soma das que ficam. Qual é o menor número de moedas que você precisa pegar?
+
+**Entrada:** n, até 100. Na segunda linha, o valor de cada moeda, até 100.
+
+**Saída:** o número de moedas.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+moedas = sorted(map(int, input().split()), reverse=True)
+minhas, quantas = 0, 0
+while minhas <= sum(moedas) - minhas:
+    minhas += moedas[quantas]
+    quantas += 1
+print(quantas)
+'''
+dicas = [
+  "Para pegar poucas moedas, comece pelas maiores.",
+  "Ordene da maior para a menor e vá pegando até a sua soma passar da metade. Igual não basta.",
+]
+testes = [
+  {entra = "4\n1 5 2 3", sai = "2"},
+  {entra = "1\n7", sai = "1"},
+  {entra = "5\n1 1 1 1 1", sai = "3"},
+  {entra = "3\n10 1 1", sai = "1"},
+]
+
+[[exercicio]]
+codigo = "cf-1399a"
+conteudo = "Ordenação"
+nivel = 1
+titulo = "Remove Smallest"
+contest = 1399
+letra = "A"
+nota = 800
+enunciado = '''
+Você tem uma lista. Em um passo, escolhe dois números que diferem em no máximo 1 e apaga o menor deles. Se forem iguais, apaga um dos dois. Dá para chegar a um número só?
+
+**Entrada:** t, até 1000 testes. Cada teste tem uma linha com n, até 50, e outra com os n números, até 100.
+
+**Saída:** para cada teste, `YES` ou `NO`.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    n = int(input())
+    numeros = sorted(map(int, input().split()))
+    da = True
+    for i in range(n - 1):
+        if numeros[i + 1] - numeros[i] > 1:
+            da = False
+    print("YES" if da else "NO")
+'''
+dicas = [
+  "Para apagar o menor número da lista, com quem ele pode formar par?",
+  "Só com alguém igual ou uma unidade maior. Ordene a lista: todo vizinho precisa estar a no máximo 1 de distância.",
+]
+testes = [
+  {entra = "3\n4\n1 2 3 4\n3\n1 3 4\n1\n50", sai = "YES\nNO\nYES"},
+  {entra = "2\n2\n5 5\n2\n5 7", sai = "YES\nNO"},
+  {entra = "1\n6\n3 1 2 2 5 4", sai = "YES"},
+]
+
+[[exercicio]]
+codigo = "cf-706b"
+conteudo = "Busca binária"
+nivel = 2
+titulo = "Interesting drink"
+contest = 706
+letra = "B"
+nota = 1100
+enunciado = '''
+Uma bebida é vendida em n lojas, cada uma com o seu preço. Em cada um dos próximos q dias, você terá m moedas. Em quantas lojas poderia comprar nesse dia?
+
+**Entrada:** n, até 100 mil. Na segunda linha, os preços. Na terceira, q, até 100 mil. Depois, q linhas com as moedas de cada dia, até 1 bilhão.
+
+**Saída:** q linhas com o número de lojas.'''
+modo = "programa"
+solucao = '''
+from bisect import bisect_right
+import sys
+
+entrada = sys.stdin.readline
+n = int(entrada())
+precos = sorted(map(int, entrada().split()))
+for _ in range(int(entrada())):
+    print(bisect_right(precos, int(entrada())))
+'''
+dicas = [
+  "Olhar todas as lojas em cada dia dá até 10 bilhões de contas. Dá para preparar os preços uma vez só?",
+  "Com os preços em ordem, as lojas em que você pode comprar ficam todas no começo. Falta achar onde elas acabam.",
+  "bisect_right(precos, m) dá quantos preços são menores ou iguais a m, por busca binária.",
+]
+testes = [
+  {entra = "4\n5 2 9 5\n3\n1\n5\n100", sai = "0\n3\n4"},
+  {entra = "1\n1000\n2\n999\n1000", sai = "0\n1"},
+  {entra = "3\n7 7 7\n2\n7\n6", sai = "3\n0"},
+  {gera = 'entra = "30000\n" + " ".join(str(i * 7919 % 100000 + 1) for i in range(30000)) + "\n30000\n" + "\n".join(str(i * 31 % 100000 + 1) for i in range(30000))'},
+]
+
+[[exercicio]]
+codigo = "cf-474b"
+conteudo = "Busca binária"
+nivel = 2
+titulo = "Worms"
+contest = 474
+letra = "B"
+nota = 1200
+enunciado = '''
+Há n montes de minhocas, e todas são numeradas em ordem: se o primeiro monte tem 3, elas são a 1, a 2 e a 3, e o segundo monte começa na 4. Você recebe o número de m minhocas. Em que monte está cada uma?
+
+**Entrada:** n, até 100 mil. Depois, o tamanho de cada monte, m, até 100 mil, e os m números. Cada item fica em uma linha.
+
+**Saída:** m linhas com o número do monte, contando de 1.'''
+modo = "programa"
+solucao = '''
+from bisect import bisect_left
+from itertools import accumulate
+
+input()
+ate = list(accumulate(map(int, input().split())))  # número da última minhoca de cada monte
+input()
+for minhoca in map(int, input().split()):
+    print(bisect_left(ate, minhoca) + 1)
+'''
+dicas = [
+  "Com os montes 3, 5 e 2, qual é o número da última minhoca de cada um? 3, 8 e 10: são as somas acumuladas.",
+  "Uma minhoca está no primeiro monte cuja última é maior ou igual a ela.",
+  "As somas estão em ordem, então dá para achar esse monte com busca binária: bisect_left(somas, minhoca).",
+]
+testes = [
+  {entra = "3\n3 5 2\n4\n3 4 8 9", sai = "1\n2\n2\n3"},
+  {entra = "1\n1\n1\n1", sai = "1"},
+  {entra = "4\n1 1 1 1\n3\n4 1 2", sai = "4\n1\n2"},
+  {gera = 'entra = "30000\n" + " ".join(str(i % 30 + 1) for i in range(30000)) + "\n30000\n" + " ".join(str(i * 7919 % 465000 + 1) for i in range(30000))'},
+]
+
+[[exercicio]]
+codigo = "cf-1873e"
+conteudo = "Busca binária"
+nivel = 2
+titulo = "Building an Aquarium"
+contest = 1873
+letra = "E"
+nota = 1100
+enunciado = '''
+Um coral tem n colunas, cada uma com a sua altura. Você vai fazer um aquário de altura h em volta dele e encher de água até a borda. Em cima de uma coluna de altura a, cabem h - a de água, ou nada se ela for mais alta que o aquário.
+
+Você tem no máximo x de água. Qual é a maior altura h possível?
+
+**Entrada:** t testes. Cada teste tem uma linha com n e x e outra com as alturas. A soma dos n vai até 200 mil, e x e as alturas, até 1 bilhão.
+
+**Saída:** para cada teste, a maior altura, que é pelo menos 1.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    n, x = map(int, input().split())
+    alturas = list(map(int, input().split()))
+    comeco, fim = 1, min(alturas) + x
+    while comeco < fim:
+        h = (comeco + fim + 1) // 2  # arredonda para cima, para não ficar parado
+        agua = sum(h - a for a in alturas if a < h)
+        if agua <= x:
+            comeco = h
+        else:
+            fim = h - 1
+    print(comeco)
+'''
+dicas = [
+  "Para uma altura h fixa, quanta água é preciso? Uma soma responde.",
+  "Aumentar h nunca diminui a água. Então dá para fazer busca binária em h.",
+  "Você quer o maior h que ainda serve. Quando o meio serve, o começo vira o meio. Arredonde o meio para cima, ou o laço pode não acabar.",
+]
+testes = [
+  {entra = "2\n3 5\n2 4 1\n1 3\n10", sai = "4\n13"},
+  {entra = "1\n5 1\n1 1 1 1 1", sai = "1"},
+  {entra = "1\n4 100\n10 20 30 40", sai = "50"},
+  {entra = "1\n2 1000000000\n1 1000000000", sai = "1000000000"},
+  {gera = 'entra = "1\n20000 1000000000\n" + " ".join(str(i * 7919 % 10**9 + 1) for i in range(20000))'},
+]
+
+[[exercicio]]
+codigo = "cf-6c"
+conteudo = "Dois ponteiros"
+nivel = 2
+titulo = "Alice, Bob and Chocolate"
+contest = 6
+letra = "C"
+nota = 1200
+enunciado = '''
+Há n barras de chocolate em fila, e você sabe em quanto tempo cada uma é comida. Alice come da esquerda para a direita, e Bob, da direita para a esquerda. Os dois começam juntos e não param entre uma barra e outra. Uma barra que um começou, o outro não toca.
+
+Se os dois forem começar a mesma barra no mesmo instante, ela fica com Alice. Quantas barras cada um come?
+
+**Entrada:** n, até 100 mil. Na segunda linha, o tempo de cada barra, até 1000.
+
+**Saída:** as barras de Alice e as de Bob, na mesma linha.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+tempo = list(map(int, input().split()))
+esquerda, direita = 0, n - 1
+alice, bob = 0, 0  # quanto tempo cada um já passou comendo
+while esquerda <= direita:
+    if alice <= bob:
+        alice += tempo[esquerda]
+        esquerda += 1
+    else:
+        bob += tempo[direita]
+        direita -= 1
+print(esquerda, n - esquerda)
+'''
+dicas = [
+  "Use dois índices, um em cada ponta. Quem pega a próxima barra?",
+  "Quem terminou antes, ou seja, quem tem o menor tempo gasto até agora. No empate, é a vez de Alice.",
+  "Guarde o tempo total de cada um e avance o índice de quem está com menos, até os índices se cruzarem.",
+]
+testes = [
+  {entra = "4\n1 1 1 1", sai = "2 2"},
+  {entra = "1\n9", sai = "1 0"},
+  {entra = "3\n5 1 1", sai = "1 2"},
+  {entra = "6\n1 2 3 4 5 6", sai = "4 2"},
+  {entra = "3\n2 2 2", sai = "2 1"},
+  {gera = 'entra = "60000\n" + " ".join(str(i * 7919 % 1000 + 1) for i in range(60000))'},
+]
+
+[[exercicio]]
+codigo = "cf-1669f"
+conteudo = "Dois ponteiros"
+nivel = 2
+titulo = "Eating Candies"
+contest = 1669
+letra = "F"
+nota = 1100
+enunciado = '''
+Há n doces em fila, cada um com o seu peso. Alice come alguns a partir da esquerda, e Bob, alguns a partir da direita, sem pular nenhum. Ninguém come um doce que o outro já comeu.
+
+Os dois querem comer o mesmo peso total. Quantos doces, no máximo, eles comem juntos?
+
+**Entrada:** t testes. Cada teste tem uma linha com n e outra com os pesos, até 10 mil. A soma dos n vai até 200 mil.
+
+**Saída:** para cada teste, o número de doces, ou 0 se não houver jeito.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    n = int(input())
+    pesos = list(map(int, input().split()))
+    i, j = 0, n - 1
+    alice, bob = 0, 0
+    melhor = 0
+    while i <= j:
+        if alice <= bob:
+            alice += pesos[i]
+            i += 1
+        else:
+            bob += pesos[j]
+            j -= 1
+        if alice == bob:
+            melhor = i + (n - 1 - j)
+    print(melhor)
+'''
+dicas = [
+  "Quem está com menos peso precisa comer mais um. Assim ninguém dispara na frente.",
+  "Um índice em cada ponta: avance o de quem comeu menos. Sempre que os pesos empatarem, anote quantos doces já foram.",
+]
+testes = [
+  {entra = "3\n4\n3 1 2 6\n2\n5 5\n1\n4", sai = "4\n2\n0"},
+  {entra = "1\n5\n1 1 1 1 1", sai = "4"},
+  {entra = "1\n6\n9 1 1 1 1 5", sai = "6"},
+  {gera = 'entra = "1\n60000\n" + " ".join(str(i * 7919 % 100 + 1) for i in range(60000))'},
+]
+
+[[exercicio]]
+codigo = "cf-279b"
+conteudo = "Dois ponteiros"
+nivel = 2
+titulo = "Books"
+contest = 279
+letra = "B"
+nota = 1400
+enunciado = '''
+Você tem t minutos livres e uma fila de n livros, com o tempo de leitura de cada um. Escolhe um livro para começar e lê os seguintes na ordem, sem pular nenhum. Só vale o livro que der para ler inteiro.
+
+Quantos livros dá para ler, no máximo?
+
+**Entrada:** n e t na primeira linha, com n até 100 mil e t até 1 bilhão. Na segunda, o tempo de cada livro, até 10 mil.
+
+**Saída:** o maior número de livros.'''
+modo = "programa"
+solucao = '''
+n, t = map(int, input().split())
+livros = list(map(int, input().split()))
+inicio, soma, melhor = 0, 0, 0
+for fim in range(n):
+    soma += livros[fim]
+    while soma > t:             # estourou: solta livros do começo
+        soma -= livros[inicio]
+        inicio += 1
+    melhor = max(melhor, fim - inicio + 1)
+print(melhor)
+'''
+dicas = [
+  "Você procura o maior pedaço seguido da fila com soma até t.",
+  "Imagine uma janela sobre a fila. Ela cresce pela direita. Se a soma passa de t, ela encolhe pela esquerda.",
+  "Cada livro entra e sai da janela uma vez só. Por isso não é preciso somar tudo de novo.",
+]
+testes = [
+  {entra = "5 7\n2 3 1 1 9", sai = "4"},
+  {entra = "3 1\n2 2 2", sai = "0"},
+  {entra = "4 100\n5 5 5 5", sai = "4"},
+  {entra = "6 6\n6 1 2 3 1 1", sai = "3"},
+  {gera = 'entra = "60000 5000000\n" + " ".join(str(i * 7919 % 200 + 1) for i in range(60000))'},
+]
+
+[[exercicio]]
+codigo = "cf-313b"
+conteudo = "Soma de prefixos"
+nivel = 2
+titulo = "Ilya and Queries"
+contest = 313
+letra = "B"
+nota = 1100
+enunciado = '''
+Um texto só tem os caracteres `.` e `#`. Cada pergunta dá um pedaço dele, da posição l até a r. Quantas vezes, dentro do pedaço, um caractere é igual ao que vem logo depois?
+
+**Entrada:** o texto, com até 100 mil caracteres. Depois, m, até 100 mil, e m linhas com l e r, contando de 1.
+
+**Saída:** m linhas com as respostas.'''
+modo = "programa"
+solucao = '''
+import sys
+
+entrada = sys.stdin.readline
+texto = entrada().strip()
+iguais = [0]  # iguais[i]: quantos vizinhos iguais há entre as posições 1 e i + 1
+for i in range(len(texto) - 1):
+    iguais.append(iguais[-1] + (texto[i] == texto[i + 1]))
+for _ in range(int(entrada())):
+    l, r = map(int, entrada().split())
+    print(iguais[r - 1] - iguais[l - 1])
+'''
+dicas = [
+  "Contar de novo em cada pergunta é lento demais: são até 100 mil perguntas sobre 100 mil caracteres.",
+  "Faça antes uma lista com 1 onde o caractere é igual ao seguinte e 0 onde não é. Cada pergunta vira a soma de um pedaço dela.",
+  "Com as somas acumuladas, a soma de um pedaço é uma subtração. Cuidado com a borda: o último caractere do pedaço não olha para o que está fora.",
+]
+testes = [
+  {entra = "##..#\n3\n1 5\n2 3\n3 4", sai = "2\n0\n1"},
+  {entra = ".#\n1\n1 2", sai = "0"},
+  {entra = "####\n2\n1 4\n2 4", sai = "3\n2"},
+  {gera = 'entra = "#.##..###" * 4000 + "\n30000\n" + "\n".join(f"{i % 1000 + 1} {i % 30000 + 2000}" for i in range(30000))'},
+]
+
+[[exercicio]]
+codigo = "cf-433b"
+conteudo = "Soma de prefixos"
+nivel = 2
+titulo = "Kuriyama Mirai's Stones"
+contest = 433
+letra = "B"
+nota = 1200
+enunciado = '''
+Há n pedras em fila, cada uma com o seu preço. Vêm m perguntas de dois tipos. No tipo 1, você soma os preços das posições l a r da fila original. No tipo 2, soma as posições l a r da fila ordenada do menor para o maior preço.
+
+**Entrada:** n, até 100 mil. Na segunda linha, os preços, até 1 bilhão. Na terceira, m, até 100 mil. Depois, m linhas com o tipo, l e r.
+
+**Saída:** m linhas com as somas.'''
+modo = "programa"
+solucao = '''
+import sys
+from itertools import accumulate
+
+entrada = sys.stdin.readline
+entrada()
+precos = list(map(int, entrada().split()))
+somas = {
+    1: [0] + list(accumulate(precos)),
+    2: [0] + list(accumulate(sorted(precos))),
+}
+for _ in range(int(entrada())):
+    tipo, l, r = map(int, entrada().split())
+    print(somas[tipo][r] - somas[tipo][l - 1])
+'''
+dicas = [
+  "Se só existisse o tipo 1, como responder cada pergunta sem somar tudo de novo?",
+  "Com somas acumuladas, a soma de l a r é soma[r] - soma[l - 1]. O tipo 2 é igual, com outra lista.",
+  "Prepare as duas listas de somas antes das perguntas: uma da fila original e outra da fila ordenada.",
+]
+testes = [
+  {entra = "4\n3 1 4 2\n3\n1 1 2\n2 1 2\n2 4 4", sai = "4\n3\n4"},
+  {entra = "1\n5\n2\n1 1 1\n2 1 1", sai = "5\n5"},
+  {entra = "5\n9 9 1 1 5\n2\n1 2 4\n2 2 4", sai = "11\n15"},
+  {gera = 'entra = "30000\n" + " ".join(str(i * 7919 % 10**6 + 1) for i in range(30000)) + "\n30000\n" + "\n".join(f"{i % 2 + 1} {i % 9000 + 1} {i % 9000 + 20000}" for i in range(30000))'},
+]
+
+[[exercicio]]
+codigo = "cf-1807d"
+conteudo = "Soma de prefixos"
+nivel = 1
+titulo = "Odd Queries"
+contest = 1807
+letra = "D"
+nota = 900
+enunciado = '''
+Você tem uma lista de n números. Cada pergunta dá l, r e k: se todos os números das posições l a r virassem k, a soma da lista inteira seria ímpar?
+
+As perguntas não mudam a lista. Cada uma parte da lista original.
+
+**Entrada:** t testes. Cada teste começa com n e q, depois vem uma linha com a lista e q linhas com l, r e k. A soma dos n e a dos q vão até 200 mil.
+
+**Saída:** para cada pergunta, `YES` se a soma seria ímpar ou `NO` se não.'''
+modo = "programa"
+solucao = '''
+import sys
+from itertools import accumulate
+
+entrada = sys.stdin.readline
+for _ in range(int(entrada())):
+    n, q = map(int, entrada().split())
+    soma = [0] + list(accumulate(map(int, entrada().split())))
+    for _ in range(q):
+        l, r, k = map(int, entrada().split())
+        nova = soma[n] - (soma[r] - soma[l - 1]) + (r - l + 1) * k
+        print("YES" if nova % 2 == 1 else "NO")
+'''
+dicas = [
+  "A soma nova é a soma de tudo, menos o pedaço que sai, mais o que entra no lugar.",
+  "Entram r - l + 1 números iguais a k. O pedaço que sai você descobre com as somas acumuladas.",
+]
+testes = [
+  {entra = "1\n4 3\n1 2 3 4\n1 1 2\n2 3 1\n1 4 5", sai = "YES\nYES\nNO"},
+  {entra = "2\n1 1\n7\n1 1 7\n2 2\n2 2\n1 2 3\n1 1 3", sai = "YES\nNO\nYES"},
+  {gera = 'entra = "1\n30000 20000\n" + " ".join(str(i * 7919 % 1000 + 1) for i in range(30000)) + "\n" + "\n".join(f"{i % 9000 + 1} {i % 9000 + 20000} {i % 7 + 1}" for i in range(20000))'},
+]
+
+[[exercicio]]
+codigo = "cf-1374c"
+conteudo = "Pilha e fila"
+nivel = 1
+titulo = "Move Brackets"
+contest = 1374
+letra = "C"
+nota = 1000
+enunciado = '''
+Um texto tem a mesma quantidade de `(` e de `)`. Em um passo, você tira um parêntese do lugar e põe no começo ou no fim do texto. Quantos passos são necessários, no mínimo, para todos os parênteses ficarem bem casados, como em `(())()`?
+
+**Entrada:** t, até 2000 testes. Cada teste tem uma linha com n, par, até 50, e outra com o texto.
+
+**Saída:** para cada teste, o número de passos.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    input()
+    abertos, sobrando = 0, 0
+    for c in input():
+        if c == "(":
+            abertos += 1
+        elif abertos > 0:
+            abertos -= 1      # este ) fecha alguém
+        else:
+            sobrando += 1     # este ) não tem par antes dele
+    print(sobrando)
+'''
+dicas = [
+  "Percorra o texto contando quantos ( ainda estão abertos. Que ) dá problema?",
+  "O que aparece quando não há nenhum ( aberto. Cada um desses precisa ir para o fim, e um passo resolve cada um.",
+  "Como só existe um tipo de parêntese, a pilha pode ser um contador.",
+]
+testes = [
+  {entra = "3\n4\n(())\n4\n))((\n6\n())(()", sai = "0\n2\n1"},
+  {entra = "1\n2\n)(", sai = "1"},
+  {entra = "1\n8\n)))((()(", sai = "3"},
+]
+
+[[exercicio]]
+codigo = "cf-26b"
+conteudo = "Pilha e fila"
+nivel = 2
+titulo = "Regular Bracket Sequence"
+contest = 26
+letra = "B"
+nota = 1400
+enunciado = '''
+Você recebe um texto só com `(` e `)`. Pode apagar quantos quiser, mas não pode mudar a ordem. Qual é o maior tamanho que sobra com todos os parênteses bem casados?
+
+**Entrada:** o texto, com até 1 milhão de caracteres.
+
+**Saída:** o maior tamanho.'''
+modo = "programa"
+solucao = '''
+abertos, pares = 0, 0
+for c in input():
+    if c == "(":
+        abertos += 1
+    elif abertos > 0:  # fecha um que estava aberto
+        abertos -= 1
+        pares += 1
+print(2 * pares)
+'''
+dicas = [
+  "Cada ) pode fechar qualquer ( anterior que ainda esteja aberto. Vale a pena deixar de fechar?",
+  "Nunca. Conte os abertos. Quando vier um ) e houver algum aberto, forme um par.",
+  "A resposta é duas vezes o número de pares.",
+]
+testes = [
+  {entra = "())(()", sai = "4"},
+  {entra = "))))", sai = "0"},
+  {entra = "(((", sai = "0"},
+  {entra = "()(()", sai = "4"},
+  {entra = ")(", sai = "0"},
+  {gera = 'entra = "(()))(" * 30000'},
+]
+
+[[exercicio]]
+codigo = "cf-236a"
+conteudo = "Conjunto"
+nivel = 1
+titulo = "Boy or Girl"
+contest = 236
+letra = "A"
+nota = 800
+enunciado = '''
+Conte quantas letras diferentes há em um nome de usuário. Se a quantidade for par, mostre `CHAT WITH HER!`. Se for ímpar, mostre `IGNORE HIM!`.
+
+**Entrada:** o nome, com até 100 letras minúsculas.
+
+**Saída:** uma das duas mensagens.'''
+modo = "programa"
+solucao = '''
+nome = input()
+if len(set(nome)) % 2 == 0:
+    print("CHAT WITH HER!")
+else:
+    print("IGNORE HIM!")
+'''
+dicas = [
+  "Um conjunto não guarda repetidos: set(\"banana\") tem 3 letras.",
+  "len() diz o tamanho do conjunto. O resto da divisão por 2 diz se é par.",
+]
+testes = [
+  {entra = "banana", sai = "IGNORE HIM!"},
+  {entra = "ada", sai = "CHAT WITH HER!"},
+  {entra = "aaaa", sai = "IGNORE HIM!"},
+  {entra = "abcdefghij", sai = "CHAT WITH HER!"},
+]
+
+[[exercicio]]
+codigo = "cf-520a"
+conteudo = "Conjunto"
+nivel = 1
+titulo = "Pangram"
+contest = 520
+letra = "A"
+nota = 800
+enunciado = '''
+Um pangrama é um texto em que todas as 26 letras do alfabeto aparecem pelo menos uma vez, em maiúscula ou minúscula. O texto dado é um pangrama?
+
+**Entrada:** n, até 100. Na segunda linha, o texto, com n letras e sem espaços.
+
+**Saída:** `YES` ou `NO`.'''
+modo = "programa"
+solucao = '''
+input()
+letras = set(input().lower())
+print("YES" if len(letras) == 26 else "NO")
+'''
+dicas = [
+  "Maiúscula e minúscula contam como a mesma letra. Passe tudo para minúsculas.",
+  "Ponha as letras em um conjunto e veja se ele tem 26.",
+]
+testes = [
+  {entra = "26\nabcdefghijklmnopqrstuvwxyz", sai = "YES"},
+  {entra = "27\nABCDEFGHIJKLMnopqrstuvwxyya", sai = "NO"},
+  {entra = "5\nAbCdE", sai = "NO"},
+  {entra = "30\nzyxwvutsrqponmlkjihgfedcbaAAAA", sai = "YES"},
+]
+
+[[exercicio]]
+codigo = "cf-1703d"
+conteudo = "Conjunto"
+nivel = 2
+titulo = "Double Strings"
+contest = 1703
+letra = "D"
+nota = 1100
+enunciado = '''
+Você recebe n palavras de até 8 letras. Para cada uma, diga se ela é a junção de duas palavras da lista. As duas podem ser a mesma: `xx` é a junção de `x` com `x`.
+
+**Entrada:** t testes. Cada teste tem uma linha com n e mais n linhas com as palavras. A soma dos n vai até 100 mil.
+
+**Saída:** para cada teste, uma linha com n caracteres: 1 se a palavra é uma junção, 0 se não é.'''
+modo = "programa"
+solucao = '''
+import sys
+
+entrada = sys.stdin.readline
+for _ in range(int(entrada())):
+    n = int(entrada())
+    palavras = [entrada().strip() for _ in range(n)]
+    existe = set(palavras)
+    saida = ""
+    for p in palavras:
+        achou = any(p[:i] in existe and p[i:] in existe for i in range(1, len(p)))
+        saida += "1" if achou else "0"
+    print(saida)
+'''
+dicas = [
+  "Testar todos os pares de palavras é lento. Olhe ao contrário: de quantos jeitos se corta uma palavra de 8 letras em duas?",
+  "Só 7. Para cada corte, veja se as duas partes estão na lista.",
+  "Procurar em uma lista é lento. Em um conjunto (set), é na hora.",
+]
+testes = [
+  {entra = "2\n4\nab\na\nb\nba\n3\nsol\nso\nl", sai = "1001\n100"},
+  {entra = "1\n3\nz\nzz\nzzzz", sai = "011"},
+  {entra = "1\n2\nabc\nab", sai = "00"},
+  {gera = '''nomes = [chr(97 + i // 676 % 26) + chr(97 + i // 26 % 26) + chr(97 + i % 26) for i in range(12000)]
+entra = "1\n24000\n" + "\n".join(nomes) + "\n" + "\n".join(nomes[i] + nomes[i * 7 % 12000] for i in range(12000))'''},
+]
+
+[[exercicio]]
+codigo = "cf-4c"
+conteudo = "Dicionário"
+nivel = 2
+titulo = "Registration System"
+contest = 4
+letra = "C"
+nota = 1300
+enunciado = '''
+Um site cadastra nomes de usuário. Se o nome pedido está livre, ele responde `OK`. Se já existe, ele sugere o nome com um número no fim, começando em 1, que é o primeiro ainda não usado, e cadastra essa sugestão.
+
+**Entrada:** n, até 100 mil. Depois, n nomes, um por linha, só com letras minúsculas.
+
+**Saída:** a resposta para cada pedido.'''
+modo = "programa"
+solucao = '''
+import sys
+
+entrada = sys.stdin.readline
+vezes = {}
+for _ in range(int(entrada())):
+    nome = entrada().strip()
+    if nome in vezes:
+        print(nome + str(vezes[nome]))
+        vezes[nome] += 1
+    else:
+        print("OK")
+        vezes[nome] = 1
+'''
+dicas = [
+  "Os pedidos só têm letras. Então o número da sugestão só depende de quantas vezes aquele nome já foi pedido.",
+  "Um dicionário guarda quantas vezes cada nome apareceu. Na segunda vez, a sugestão é nome1. Na terceira, nome2.",
+]
+testes = [
+  {entra = "5\nana\nana\nbia\nana\nbia", sai = "OK\nana1\nOK\nana2\nbia1"},
+  {entra = "1\nsol", sai = "OK"},
+  {entra = "3\na\nb\nc", sai = "OK\nOK\nOK"},
+  {gera = 'entra = "40000\n" + "\n".join("usuaria" + chr(97 + i % 26) * (i % 7 + 1) for i in range(40000))'},
+]
+
+[[exercicio]]
+codigo = "cf-1520d"
+conteudo = "Dicionário"
+nivel = 2
+titulo = "Same Differences"
+contest = 1520
+letra = "D"
+nota = 1200
+enunciado = '''
+Em uma lista, conte os pares de posições i < j em que a diferença dos valores é igual à diferença das posições: a(j) - a(i) = j - i.
+
+**Entrada:** t testes. Cada teste tem uma linha com n e outra com a lista. A soma dos n vai até 200 mil.
+
+**Saída:** para cada teste, o número de pares.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    n = int(input())
+    lista = list(map(int, input().split()))
+    vistos = {}
+    pares = 0
+    for i, valor in enumerate(lista):
+        chave = valor - i
+        pares += vistos.get(chave, 0)  # cada um igual que já passou forma um par com este
+        vistos[chave] = vistos.get(chave, 0) + 1
+    print(pares)
+'''
+dicas = [
+  "Passe tudo que é de j para um lado e tudo que é de i para o outro: a(j) - j = a(i) - i.",
+  "Então basta contar pares com o mesmo valor de a(i) - i.",
+  "Percorra a lista com um dicionário: quantos com essa mesma conta já passaram? Some isso e anote mais um.",
+]
+testes = [
+  {entra = "2\n4\n1 2 3 4\n3\n5 5 5", sai = "6\n0"},
+  {entra = "1\n6\n4 1 2 7 4 9", sai = "6"},
+  {entra = "1\n1\n1", sai = "0"},
+  {gera = 'entra = "1\n60000\n" + " ".join(str(i * 7919 % 60000 + 1) if i % 3 else str(i + 1) for i in range(60000))'},
+]
+
+[[exercicio]]
+codigo = "cf-1526c1"
+conteudo = "Heap"
+nivel = 3
+titulo = "Potions (Easy Version)"
+contest = 1526
+letra = "C1"
+nota = 1500
+enunciado = '''
+Há n poções em fila. Cada uma soma um valor à sua vida, que pode ser negativo. Você começa com vida 0, anda da esquerda para a direita e escolhe quais beber. A vida nunca pode ficar negativa.
+
+Quantas poções dá para beber, no máximo?
+
+**Entrada:** n, até 2000. Na segunda linha, o valor de cada poção, de -1 bilhão a 1 bilhão.
+
+**Saída:** o maior número de poções.'''
+modo = "programa"
+solucao = '''
+import heapq
+
+input()
+vida = 0
+bebidas = []  # um heap: a pior poção bebida fica sempre no topo
+for valor in map(int, input().split()):
+    vida += valor
+    heapq.heappush(bebidas, valor)
+    if vida < 0:
+        vida -= heapq.heappop(bebidas)  # desiste da pior de todas
+print(len(bebidas))
+'''
+dicas = [
+  "Beber todas é ótimo, até a vida ficar negativa. Quando isso acontece, de qual poção vale mais a pena desistir?",
+  "Da pior de todas as que você já bebeu, e não da última. Tirar uma só já basta.",
+  "Você vai pedir o menor valor muitas vezes, com a lista mudando: é o trabalho de um heap.",
+]
+testes = [
+  {entra = "5\n3 -2 -2 5 -4", sai = "4"},
+  {entra = "3\n-1 -2 -3", sai = "0"},
+  {entra = "4\n1 1 1 1", sai = "4"},
+  {entra = "7\n10 -9 -9 2 -1 -1 -1", sai = "6"},
+  {gera = 'entra = "2000\n" + " ".join(str((i * 7919 % 2001 - 1100) * 10**5) for i in range(2000))'},
+]
+
+[[exercicio]]
+codigo = "cf-122a"
+conteudo = "Força bruta"
+nivel = 1
+titulo = "Lucky Division"
+contest = 122
+letra = "A"
+nota = 1000
+enunciado = '''
+Um número é da sorte quando só tem os algarismos 4 e 7. Um número é quase da sorte quando a divisão dele por algum número da sorte é exata.
+
+O número dado é quase da sorte?
+
+**Entrada:** n, até 1000.
+
+**Saída:** `YES` ou `NO`.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+achou = False
+for d in range(1, n + 1):
+    so_4_e_7 = all(algarismo in "47" for algarismo in str(d))
+    if so_4_e_7 and n % d == 0:
+        achou = True
+print("YES" if achou else "NO")
+'''
+dicas = [
+  "n é pequeno: dá para testar todos os divisores possíveis, de 1 até n.",
+  "Para saber se d é da sorte, transforme em texto e veja se todo algarismo está em \"47\".",
+]
+testes = [
+  {entra = "28", sai = "YES"},
+  {entra = "49", sai = "YES"},
+  {entra = "94", sai = "YES"},
+  {entra = "1000", sai = "YES"},
+  {entra = "777", sai = "YES"},
+  {entra = "5", sai = "NO"},
+]
+
+[[exercicio]]
+codigo = "cf-102b"
+conteudo = "Recursão"
+nivel = 1
+titulo = "Sum of Digits"
+contest = 102
+letra = "B"
+nota = 1000
+enunciado = '''
+Troque um número pela soma dos algarismos dele e repita até sobrar um algarismo só. Quantas trocas foram feitas?
+
+**Entrada:** n, com até 100 mil algarismos.
+
+**Saída:** o número de trocas.'''
+modo = "programa"
+solucao = '''
+def trocas(n):
+    if len(n) == 1:
+        return 0
+    soma = sum(int(algarismo) for algarismo in n)
+    return 1 + trocas(str(soma))
+
+
+print(trocas(input()))
+'''
+dicas = [
+  "Trabalhe com o número como texto. Assim o tamanho dele não importa.",
+  "O caso que para é o número com um algarismo só: 0 trocas. Nos outros, é uma troca mais as trocas da soma.",
+]
+testes = [
+  {entra = "99", sai = "2"},
+  {entra = "7", sai = "0"},
+  {entra = "199", sai = "3"},
+  {entra = "100", sai = "1"},
+  {entra = "123456789", sai = "2"},
+  {gera = 'entra = "9" * 90000'},
+]
+
+[[exercicio]]
+codigo = "cf-1385d"
+conteudo = "Recursão"
+nivel = 3
+titulo = "a-Good String"
+contest = 1385
+letra = "D"
+nota = 1500
+enunciado = '''
+Um texto é bom para a letra c quando uma destas coisas acontece. Se ele tem uma letra só, ela é c. Se é maior, uma das metades tem todas as letras iguais a c, e a outra metade é boa para a letra seguinte do alfabeto.
+
+Por exemplo, `cdbbaaaa` é bom para a: a metade da direita é toda a, e `cdbb` é bom para b.
+
+Quantas letras você precisa trocar, no mínimo, para o texto ficar bom para a letra a?
+
+**Entrada:** t testes. Cada teste tem uma linha com n, que é uma potência de 2, até 131072, e outra com o texto, de letras minúsculas. A soma dos n vai até 200 mil.
+
+**Saída:** para cada teste, o número de trocas.'''
+modo = "programa"
+solucao = '''
+def trocas(texto, letra):
+    if len(texto) == 1:
+        return 0 if texto == letra else 1
+    meio = len(texto) // 2
+    esquerda, direita = texto[:meio], texto[meio:]
+    seguinte = chr(ord(letra) + 1)
+    return min(
+        meio - esquerda.count(letra) + trocas(direita, seguinte),  # a esquerda fica toda igual
+        meio - direita.count(letra) + trocas(esquerda, seguinte),  # a direita fica toda igual
+    )
+
+
+for _ in range(int(input())):
+    input()
+    print(trocas(input(), "a"))
+'''
+dicas = [
+  "A definição já é recursiva: a função recebe um pedaço do texto e a letra que ele precisa seguir.",
+  "Há duas opções: igualar a metade da esquerda e resolver a direita com a letra seguinte, ou o contrário. Fique com a menor.",
+  "Igualar uma metade custa o tamanho dela menos quantas letras certas já tem. O caso que para é o texto de uma letra.",
+]
+testes = [
+  {entra = "3\n4\ncbaa\n4\naabc\n2\nzz", sai = "0\n0\n2"},
+  {entra = "1\n1\na", sai = "0"},
+  {entra = "1\n8\naaaaaaaa", sai = "4"},
+  {entra = "1\n8\ncdbbaaaa", sai = "0"},
+  {gera = 'entra = "1\n65536\n" + "".join(chr(97 + i * 7919 % 17) for i in range(65536))'},
+]
+
+[[exercicio]]
+codigo = "cf-996a"
+conteudo = "Gulosos"
+nivel = 1
+titulo = "Hit the Lottery"
+contest = 996
+letra = "A"
+nota = 800
+enunciado = '''
+Você vai sacar n reais em notas de 1, 5, 10, 20 e 100. Qual é o menor número de notas?
+
+**Entrada:** n, até 1 bilhão.
+
+**Saída:** o número de notas.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+notas = 0
+for valor in (100, 20, 10, 5, 1):
+    notas += n // valor
+    n %= valor
+print(notas)
+'''
+dicas = [
+  "Comece pela nota maior. Quantas de 100 cabem em n?",
+  "n // 100 é a quantidade, e n % 100 é o que falta. Repita com a nota seguinte.",
+  "Pegar sempre a maior funciona aqui porque cada nota divide a maior que ela.",
+]
+testes = [
+  {entra = "186", sai = "7"},
+  {entra = "4", sai = "4"},
+  {entra = "99", sai = "10"},
+  {entra = "100", sai = "1"},
+  {entra = "999999999", sai = "10000009"},
+]
+
+[[exercicio]]
+codigo = "cf-158b"
+conteudo = "Gulosos"
+nivel = 1
+titulo = "Taxi"
+contest = 158
+letra = "B"
+nota = 1100
+enunciado = '''
+Vários grupos de amigos vão de táxi à mesma festa. Cada grupo tem de 1 a 4 pessoas e não pode se separar. Em cada táxi cabem 4 pessoas, e grupos diferentes podem ir juntos. Quantos táxis são necessários, no mínimo?
+
+**Entrada:** n, até 100 mil. Na segunda linha, o tamanho de cada grupo.
+
+**Saída:** o número de táxis.'''
+modo = "programa"
+solucao = '''
+input()
+grupos = input().split()
+um, dois, tres, quatro = (grupos.count(tamanho) for tamanho in "1234")
+taxis = quatro + tres
+um = max(0, um - tres)             # em cada táxi com 3 cabe mais um sozinho
+lugares = dois * 2 + um            # os de 2 e os de 1 que sobraram enchem os táxis
+print(taxis + (lugares + 3) // 4)
+'''
+dicas = [
+  "Só importa quantos grupos há de cada tamanho.",
+  "O grupo de 4 vai sozinho. O de 3 só combina com alguém sozinho, então leve um junto sempre que der.",
+  "Sobram grupos de 2 e de 1, que sempre enchem os táxis direitinho. Falta uma divisão arredondada para cima.",
+]
+testes = [
+  {entra = "6\n1 1 1 1 1 1", sai = "2"},
+  {entra = "4\n3 3 1 2", sai = "3"},
+  {entra = "3\n2 2 2", sai = "2"},
+  {entra = "1\n4", sai = "1"},
+  {entra = "5\n3 1 1 1 1", sai = "2"},
+  {gera = 'entra = "80000\n" + " ".join(str(i * 7919 % 4 + 1) for i in range(80000))'},
+]
+
+[[exercicio]]
+codigo = "cf-230a"
+conteudo = "Gulosos"
+nivel = 1
+titulo = "Dragons"
+contest = 230
+letra = "A"
+nota = 1000
+enunciado = '''
+Você tem força s e precisa vencer n dragões, na ordem que quiser. Só vence um dragão quem tem força maior que a dele, e cada vitória aumenta a sua força. Dá para vencer todos?
+
+**Entrada:** s e n na primeira linha. s vai até 10 mil, e n, até 1000. Depois, n linhas com a força do dragão e o quanto você ganha ao vencer.
+
+**Saída:** `YES` se der, `NO` se não.'''
+modo = "programa"
+solucao = '''
+s, n = map(int, input().split())
+dragoes = sorted(tuple(map(int, input().split())) for _ in range(n))
+vence = True
+for forca, ganho in dragoes:
+    if s <= forca:
+        vence = False
+        break
+    s += ganho
+print("YES" if vence else "NO")
+'''
+dicas = [
+  "Vencer um dragão nunca atrapalha. Então qual enfrentar primeiro?",
+  "O mais fraco. Ordene pela força e enfrente nessa ordem. Se perder de um, perderia de todos os que faltam.",
+]
+testes = [
+  {entra = "5 3\n7 1\n4 3\n3 1", sai = "YES"},
+  {entra = "3 1\n3 10", sai = "NO"},
+  {entra = "1 2\n5 5\n6 6", sai = "NO"},
+  {entra = "10 2\n9 0\n9 0", sai = "YES"},
+]
+
+[[exercicio]]
+codigo = "cf-349a"
+conteudo = "Gulosos"
+nivel = 2
+titulo = "Cinema Line"
+contest = 349
+letra = "A"
+nota = 1100
+enunciado = '''
+O ingresso do cinema custa 25. Cada pessoa da fila paga com uma nota de 25, de 50 ou de 100, e o caixa começa sem nenhuma nota. Dá para atender todos, na ordem, com o troco certo?
+
+**Entrada:** n, até 100 mil. Na segunda linha, a nota de cada pessoa.
+
+**Saída:** `YES` se der, `NO` se não.'''
+modo = "programa"
+solucao = '''
+input()
+de_25, de_50 = 0, 0
+da = True
+for nota in input().split():
+    if nota == "25":
+        de_25 += 1
+    elif nota == "50":
+        de_25 -= 1
+        de_50 += 1
+    elif de_50 > 0:        # troco de 75: melhor gastar a de 50
+        de_50 -= 1
+        de_25 -= 1
+    else:
+        de_25 -= 3
+    if de_25 < 0:
+        da = False
+        break
+print("YES" if da else "NO")
+'''
+dicas = [
+  "Guarde só quantas notas de 25 e de 50 há no caixa. As de 100 nunca servem de troco.",
+  "O troco de 100 é 75. Pode ser 50 + 25 ou 25 + 25 + 25. Qual é melhor gastar?",
+  "A de 50, porque a de 25 serve para qualquer troco. Só use três de 25 se não houver de 50.",
+]
+testes = [
+  {entra = "5\n25 25 25 100 50", sai = "NO"},
+  {entra = "3\n25 50 100", sai = "NO"},
+  {entra = "6\n25 25 50 25 100 25", sai = "YES"},
+  {entra = "1\n50", sai = "NO"},
+  {entra = "4\n25 25 25 100", sai = "YES"},
+  {gera = 'entra = "90000\n" + "25 25 50 100 " * 22500'},
+]
+
+[[exercicio]]
+codigo = "cf-129b"
+conteudo = "Representar"
+nivel = 2
+titulo = "Students and Shoelaces"
+contest = 129
+letra = "B"
+nota = 1200
+enunciado = '''
+Há n alunos, e m cadarços amarram alguns deles, dois a dois. Em cada rodada, todos os que estão amarrados a exatamente uma pessoa são convidados a sair, juntos, e levam os cadarços deles. Isso se repete até ninguém mais sair.
+
+Em quantas rodadas alguém sai?
+
+**Entrada:** n, de 2 a 100, e m. Depois, m linhas com os dois alunos de cada cadarço. Nenhum par se repete.
+
+**Saída:** o número de rodadas.'''
+modo = "programa"
+solucao = '''
+n, m = map(int, input().split())
+amarrado = [set() for _ in range(n + 1)]
+for _ in range(m):
+    a, b = map(int, input().split())
+    amarrado[a].add(b)
+    amarrado[b].add(a)
+
+rodadas = 0
+while True:
+    saem = [a for a in range(1, n + 1) if len(amarrado[a]) == 1]
+    if not saem:
+        break
+    rodadas += 1
+    for a in saem:                    # a lista já está fechada: ninguém entra nela agora
+        for b in amarrado[a]:
+            amarrado[b].discard(a)
+        amarrado[a] = set()
+print(rodadas)
+'''
+dicas = [
+  "Para cada aluno, guarde o conjunto de quem está amarrado a ele.",
+  "Em cada rodada, primeiro anote todos os que vão sair. Só depois mexa nos conjuntos: quem ficou com um cadarço só por causa desta rodada sai na próxima.",
+]
+testes = [
+  {entra = "5 4\n1 2\n2 3\n3 4\n4 5", sai = "2"},
+  {entra = "4 0", sai = "0"},
+  {entra = "4 4\n1 2\n2 3\n3 1\n3 4", sai = "1"},
+  {entra = "2 1\n1 2", sai = "1"},
+]
+
+[[exercicio]]
+codigo = "cf-500a"
+conteudo = "Representar"
+nivel = 1
+titulo = "New Year Transportation"
+contest = 500
+letra = "A"
+nota = 1000
+enunciado = '''
+Há n casas em linha, e cada uma tem um portal que só anda para a frente: o da casa i leva para a casa i + a(i). Você começa na casa 1 e quer chegar à casa t. Dá para chegar usando só os portais?
+
+**Entrada:** n e t na primeira linha, com n até 30 mil. Na segunda, os n - 1 números de a.
+
+**Saída:** `YES` se der, `NO` se não.'''
+modo = "programa"
+solucao = '''
+n, t = map(int, input().split())
+pulo = [0] + list(map(int, input().split()))
+casa = 1
+while casa < t:
+    casa += pulo[casa]
+print("YES" if casa == t else "NO")
+'''
+dicas = [
+  "De cada casa sai um caminho só. Não há escolha: basta seguir.",
+  "Ande enquanto estiver antes de t. No fim, ou você parou em t, ou passou dela.",
+]
+testes = [
+  {entra = "5 5\n2 1 2 1", sai = "YES"},
+  {entra = "4 2\n3 1 1", sai = "NO"},
+  {entra = "3 3\n1 1", sai = "YES"},
+  {entra = "7 6\n1 2 1 1 1 1", sai = "YES"},
+]
+
+[[exercicio]]
+codigo = "cf-520b"
+conteudo = "BFS"
+nivel = 2
+titulo = "Two Buttons"
+contest = 520
+letra = "B"
+nota = 1400
+enunciado = '''
+Um aparelho mostra o número n e tem dois botões. O vermelho dobra o número. O azul tira 1. Se o número deixar de ser positivo, o aparelho quebra.
+
+Quantos toques são necessários, no mínimo, para ele mostrar m?
+
+**Entrada:** n e m na mesma linha, diferentes, de 1 a 10 mil.
+
+**Saída:** o menor número de toques.'''
+modo = "programa"
+solucao = '''
+from collections import deque
+
+n, m = map(int, input().split())
+toques = {n: 0}
+fila = deque([n])
+while m not in toques:
+    x = fila.popleft()
+    for y in (2 * x, x - 1):
+        if 0 < y <= 2 * max(n, m) and y not in toques:  # passar disso não ajuda
+            toques[y] = toques[x] + 1
+            fila.append(y)
+    if not fila:
+        break
+print(toques[m])
+'''
+dicas = [
+  "Cada número é um ponto, e cada botão é um caminho para outro número. Você quer o caminho com menos passos.",
+  "Menos passos é com a busca em largura: uma fila, e cada número visitado uma vez só.",
+  "O número pode crescer sem fim, então ponha um limite. Passar do dobro do maior entre n e m nunca ajuda, porque depois só dá para descer de 1 em 1.",
+]
+testes = [
+  {entra = "3 10", sai = "3"},
+  {entra = "5 1", sai = "4"},
+  {entra = "1 9", sai = "7"},
+  {entra = "100 99", sai = "1"},
+  {entra = "7 8", sai = "4"},
+  {gera = 'entra = "1 9999"'},
+  {gera = 'entra = "10000 1"'},
+  {gera = 'entra = "4999 10000"'},
+]
+
+[[exercicio]]
+codigo = "cf-115a"
+conteudo = "DFS"
+nivel = 1
+titulo = "Party"
+contest = 115
+letra = "A"
+nota = 900
+enunciado = '''
+Uma empresa tem n pessoas. Cada uma tem um chefe direto ou nenhum. Em uma festa, todos vão se dividir em grupos, e ninguém pode ficar no mesmo grupo que um chefe seu, seja o direto, o chefe do chefe ou alguém mais acima.
+
+Quantos grupos são necessários, no mínimo?
+
+**Entrada:** n, até 2000. Depois, n linhas: a linha i tem o número do chefe direto da pessoa i, ou -1 se ela não tem chefe.
+
+**Saída:** o número de grupos.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+chefe = [0] + [int(input()) for _ in range(n)]
+maior = 0
+for pessoa in range(1, n + 1):
+    andar = 0
+    while pessoa != -1:       # sobe de chefe em chefe até o topo
+        pessoa = chefe[pessoa]
+        andar += 1
+    maior = max(maior, andar)
+print(maior)
+'''
+dicas = [
+  "Em uma corrente de chefes com 4 pessoas, todas precisam ficar em grupos diferentes. Então são pelo menos 4 grupos.",
+  "E esse número basta: ponha juntos todos os que estão no mesmo andar. A resposta é o tamanho da maior corrente.",
+  "Para cada pessoa, suba de chefe em chefe até chegar ao -1, contando os passos.",
+]
+testes = [
+  {entra = "4\n-1\n1\n2\n3", sai = "4"},
+  {entra = "3\n-1\n-1\n-1", sai = "1"},
+  {entra = "6\n2\n-1\n2\n3\n4\n-1", sai = "4"},
+  {entra = "1\n-1", sai = "1"},
+  {gera = 'entra = "2000\n-1\n" + "\n".join(str(i) if i < 1000 else "1" for i in range(1, 2000))'},
+]
+
+[[exercicio]]
+codigo = "cf-580c"
+conteudo = "DFS"
+nivel = 3
+titulo = "Kefa and Park"
+contest = 580
+letra = "C"
+nota = 1500
+enunciado = '''
+Um parque tem n lugares ligados por n - 1 caminhos, e há um só jeito de ir de um lugar a outro. A casa de Kefa fica no lugar 1, e os restaurantes ficam nas pontas, os lugares com um caminho só (fora o 1). Em alguns lugares há um gato.
+
+Kefa não vai a um restaurante se, no caminho, passar por mais de m lugares seguidos com gato. O lugar 1 e o do restaurante contam. A quantos restaurantes dá para ir?
+
+**Entrada:** n, até 100 mil, e m. Na segunda linha, 1 para cada lugar com gato e 0 para os outros. Depois, n - 1 linhas com os dois lugares de cada caminho.
+
+**Saída:** o número de restaurantes.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, m = dados[:2]
+gato = [0] + dados[2:2 + n]
+vizinhos = [[] for _ in range(n + 1)]
+for i in range(2 + n, len(dados), 2):
+    a, b = dados[i], dados[i + 1]
+    vizinhos[a].append(b)
+    vizinhos[b].append(a)
+
+restaurantes = 0
+pilha = [(1, 0, 0)]  # lugar, de onde veio, gatos seguidos até o lugar anterior
+while pilha:
+    lugar, veio, seguidos = pilha.pop()
+    seguidos = seguidos + 1 if gato[lugar] else 0
+    if seguidos > m:
+        continue                       # daqui para a frente não dá para passar
+    if lugar != 1 and len(vizinhos[lugar]) == 1:
+        restaurantes += 1
+    for outro in vizinhos[lugar]:
+        if outro != veio:
+            pilha.append((outro, lugar, seguidos))
+print(restaurantes)
+'''
+dicas = [
+  "Ande pelo parque a partir do lugar 1 com uma busca em profundidade. O que você precisa saber ao chegar a um lugar?",
+  "Quantos gatos seguidos há até ali. Se o lugar tem gato, soma 1. Se não tem, volta a 0. Passou de m, não continue por ali.",
+  "Com 100 mil lugares em fila, uma função recursiva estoura o limite do Python. Use uma pilha sua, com o lugar, de onde veio e os gatos seguidos.",
+]
+testes = [
+  {entra = "5 1\n0 1 0 1 0\n1 2\n2 3\n1 4\n4 5", sai = "2"},
+  {entra = "3 1\n1 1 0\n1 2\n1 3", sai = "1"},
+  {entra = "2 1\n1 1\n1 2", sai = "0"},
+  {entra = "6 2\n1 1 1 0 0 1\n1 2\n2 3\n2 4\n4 5\n1 6", sai = "2"},
+  {gera = 'entra = "30000 3\n" + " ".join("0" if i % 4 == 0 else "1" for i in range(30000)) + "\n" + "\n".join(f"{i} {i + 1}" for i in range(1, 30000))'},
+]
+
+[[exercicio]]
+codigo = "cf-217a"
+conteudo = "Componentes"
+nivel = 2
+titulo = "Ice Skating"
+contest = 217
+letra = "A"
+nota = 1200
+enunciado = '''
+Há n montes de neve em um lago gelado. Quem sai de um monte para o norte, sul, leste ou oeste desliza em linha reta e pode parar em qualquer monte que encontrar no caminho.
+
+Quantos montes novos é preciso fazer, no mínimo, para dar para ir de qualquer monte a qualquer outro?
+
+**Entrada:** n, até 100. Depois, n linhas com o x e o y de cada monte, até 1000, sem repetir.
+
+**Saída:** o número de montes novos.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+montes = [tuple(map(int, input().split())) for _ in range(n)]
+visto = [False] * n
+grupos = 0
+for inicio in range(n):
+    if visto[inicio]:
+        continue
+    grupos += 1
+    visto[inicio] = True
+    pilha = [inicio]
+    while pilha:
+        x, y = montes[pilha.pop()]
+        for j in range(n):
+            if not visto[j] and (montes[j][0] == x or montes[j][1] == y):
+                visto[j] = True
+                pilha.append(j)
+print(grupos - 1)
+'''
+dicas = [
+  "Dois montes estão ligados quando têm o mesmo x ou o mesmo y. Um grupo é tudo o que dá para alcançar a partir de um monte.",
+  "Um monte novo pode ligar dois grupos: ponha-o no x de um monte de um grupo e no y de um monte do outro.",
+  "Conte os grupos com uma busca. A resposta é o número de grupos menos 1.",
+]
+testes = [
+  {entra = "3\n1 1\n2 2\n3 3", sai = "2"},
+  {entra = "4\n1 1\n1 5\n5 5\n9 9", sai = "1"},
+  {entra = "1\n7 7", sai = "0"},
+  {entra = "5\n1 2\n3 4\n1 4\n8 9\n9 8", sai = "2"},
+]
+
+[[exercicio]]
+codigo = "cf-893c"
+conteudo = "Componentes"
+nivel = 2
+titulo = "Rumor"
+contest = 893
+letra = "C"
+nota = 1300
+enunciado = '''
+Você quer que uma notícia chegue a n pessoas. Quem fica sabendo conta de graça para todos os amigos, que contam para os amigos deles e assim por diante. Para a pessoa i começar a espalhar, você precisa pagar c(i).
+
+Quanto custa, no mínimo, fazer a notícia chegar a todo mundo?
+
+**Entrada:** n e m, até 100 mil. Na segunda linha, o preço de cada pessoa, até 1 bilhão. Depois, m linhas com os pares de amigos.
+
+**Saída:** o menor custo.'''
+modo = "programa"
+solucao = '''
+import sys
+
+dados = list(map(int, sys.stdin.buffer.read().split()))
+n, m = dados[:2]
+preco = [0] + dados[2:2 + n]
+amigos = [[] for _ in range(n + 1)]
+for i in range(2 + n, len(dados), 2):
+    amigos[dados[i]].append(dados[i + 1])
+    amigos[dados[i + 1]].append(dados[i])
+
+visto = [False] * (n + 1)
+total = 0
+for inicio in range(1, n + 1):
+    if visto[inicio]:
+        continue
+    visto[inicio] = True
+    grupo = [inicio]
+    for pessoa in grupo:               # a lista cresce enquanto é percorrida
+        for amigo in amigos[pessoa]:
+            if not visto[amigo]:
+                visto[amigo] = True
+                grupo.append(amigo)
+    total += min(preco[p] for p in grupo)
+print(total)
+'''
+dicas = [
+  "Pagando uma pessoa, a notícia chega a todos os que estão ligados a ela, mesmo que de longe.",
+  "Então basta pagar uma pessoa em cada grupo ligado. Qual? A mais barata.",
+  "Ache os grupos com uma busca que marca quem já foi visto e some o menor preço de cada um.",
+]
+testes = [
+  {entra = "6 3\n5 1 9 4 4 7\n1 2\n2 3\n5 6", sai = "9"},
+  {entra = "3 3\n3 2 1\n1 2\n2 3\n3 1", sai = "1"},
+  {entra = "1 0\n0", sai = "0"},
+  {entra = "4 0\n1 2 3 4", sai = "10"},
+  {gera = 'entra = "30000 25000\n" + " ".join(str(i * 7919 % 10**9) for i in range(30000)) + "\n" + "\n".join(f"{i} {i + 1}" for i in range(1, 25001))'},
+]
+
+[[exercicio]]
+codigo = "cf-1829e"
+conteudo = "Componentes"
+nivel = 2
+titulo = "The Lakes"
+contest = 1829
+letra = "E"
+nota = 1100
+enunciado = '''
+Um mapa de n linhas e m colunas diz a profundidade da água em cada célula. Um lago é um grupo de células com água (maior que 0) ligadas pelos lados: de uma dá para ir a qualquer outra andando para cima, para baixo, para a esquerda ou para a direita sem pisar em um 0.
+
+O volume de um lago é a soma das profundidades dele. Qual é o maior volume?
+
+**Entrada:** t testes. Cada teste tem uma linha com n e m, até 1000, e n linhas com m números. A soma de n × m vai até 1 milhão. Aqui, vai até 60 mil.
+
+**Saída:** para cada teste, o maior volume, ou 0 se não houver lago.'''
+modo = "programa"
+solucao = '''
+import sys
+
+entrada = sys.stdin.readline
+for _ in range(int(entrada())):
+    n, m = map(int, entrada().split())
+    agua = [list(map(int, entrada().split())) for _ in range(n)]
+    maior = 0
+    for i in range(n):
+        for j in range(m):
+            if agua[i][j] == 0:
+                continue
+            volume = agua[i][j]
+            agua[i][j] = 0                   # zerar marca a célula como visitada
+            pilha = [(i, j)]
+            while pilha:
+                a, b = pilha.pop()
+                for x, y in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                    if 0 <= x < n and 0 <= y < m and agua[x][y]:
+                        volume += agua[x][y]
+                        agua[x][y] = 0
+                        pilha.append((x, y))
+            maior = max(maior, volume)
+    print(maior)
+'''
+dicas = [
+  "Cada célula com água é um ponto do grafo, ligado às quatro vizinhas. Cada lago é um grupo ligado.",
+  "Comece uma busca em cada célula com água ainda não visitada, somando as profundidades no caminho.",
+  "Para marcar como visitada, ponha 0 na célula. Faça isso ao colocar na pilha, para nenhuma entrar duas vezes.",
+]
+testes = [
+  {entra = "2\n2 3\n1 0 5\n1 0 5\n1 1\n0", sai = "10\n0"},
+  {entra = "1\n3 3\n1 2 3\n0 0 4\n7 6 5", sai = "28"},
+  {entra = "1\n2 2\n9 0\n0 8", sai = "9"},
+  {gera = 'entra = "1\n200 200\n" + "\n".join(" ".join(str((i * j) % 7) for j in range(200)) for i in range(200))'},
+]
+
+[[exercicio]]
+codigo = "cf-1195c"
+conteudo = "Primeira DP"
+nivel = 2
+titulo = "Basketball Exercise"
+contest = 1195
+letra = "C"
+nota = 1400
+enunciado = '''
+Duas filas têm n pessoas cada, numeradas da esquerda para a direita. Você monta um time escolhendo pessoas da esquerda para a direita: cada nova escolhida tem um número maior que o da anterior e não pode ser da mesma fila que ela.
+
+Qual é a maior soma de alturas do time? Ele pode ter qualquer tamanho.
+
+**Entrada:** n, até 100 mil. Depois, duas linhas com as alturas de cada fila, até 1 bilhão.
+
+**Saída:** a maior soma.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+fila1 = list(map(int, input().split()))
+fila2 = list(map(int, input().split()))
+um, dois = 0, 0  # melhor soma até aqui, se a última escolhida foi da fila 1 ou da fila 2
+for a, b in zip(fila1, fila2):
+    um, dois = max(um, dois + a), max(dois, um + b)
+print(max(um, dois))
+'''
+dicas = [
+  "Ande pelas posições da esquerda para a direita. O que você precisa lembrar das escolhas anteriores?",
+  "Só a melhor soma e de que fila foi a última. São dois números: o melhor terminando na fila 1 e o melhor terminando na fila 2.",
+  "Em cada posição: ou não escolhe ninguém dela, ou escolhe a da fila 1, vinda da 2, ou o contrário. Atualize os dois ao mesmo tempo.",
+]
+testes = [
+  {entra = "3\n5 1 5\n1 6 1", sai = "16"},
+  {entra = "4\n10 10 10 10\n1 1 1 1", sai = "22"},
+  {entra = "1\n3\n8", sai = "8"},
+  {entra = "2\n4 9\n9 4", sai = "18"},
+  {gera = 'entra = "50000\n" + " ".join(str(i * 7919 % 10**9 + 1) for i in range(50000)) + "\n" + " ".join(str(i * 104729 % 10**9 + 1) for i in range(50000))'},
+]
+
+[[exercicio]]
+codigo = "cf-698a"
+conteudo = "Primeira DP"
+nivel = 2
+titulo = "Vacations"
+contest = 698
+letra = "A"
+nota = 1400
+enunciado = '''
+Você tem n dias de férias. Em cada dia, pode descansar, ir à academia ou fazer uma competição, mas a academia e a competição nem sempre estão disponíveis. Você não quer ir à academia dois dias seguidos nem competir dois dias seguidos.
+
+Qual é o menor número de dias de descanso?
+
+**Entrada:** n, até 100. Na segunda linha, um número para cada dia: 0 se não há nada, 1 se só há competição, 2 se só há academia e 3 se há as duas.
+
+**Saída:** o menor número de dias de descanso.'''
+modo = "programa"
+solucao = '''
+MUITO = 1000
+n = int(input())
+# menor número de descansos até hoje, conforme o que foi feito hoje
+descanso, competicao, academia = 0, MUITO, MUITO
+for dia in map(int, input().split()):
+    novo_descanso = min(descanso, competicao, academia) + 1
+    nova_competicao = min(descanso, academia) if dia in (1, 3) else MUITO
+    nova_academia = min(descanso, competicao) if dia in (2, 3) else MUITO
+    descanso, competicao, academia = novo_descanso, nova_competicao, nova_academia
+print(min(descanso, competicao, academia))
+'''
+dicas = [
+  "O que você pode fazer hoje só depende do que fez ontem.",
+  "Guarde três números: o menor total de descansos se hoje você descansou, se competiu e se foi à academia.",
+  "Para competir hoje, ontem foi descanso ou academia. Para ir à academia, ontem foi descanso ou competição. O que não está disponível vale um número enorme.",
+]
+testes = [
+  {entra = "5\n3 3 3 3 3", sai = "0"},
+  {entra = "3\n1 1 1", sai = "1"},
+  {entra = "4\n2 0 2 3", sai = "1"},
+  {entra = "1\n0", sai = "1"},
+  {entra = "6\n1 3 3 1 2 2", sai = "2"},
+]
+
+[[exercicio]]
+codigo = "cf-1472c"
+conteudo = "Primeira DP"
+nivel = 2
+titulo = "Long Jumps"
+contest = 1472
+letra = "C"
+nota = 1100
+enunciado = '''
+Uma lista tem n números. Você escolhe uma posição i para começar, ganha a(i) pontos e pula a(i) posições para a frente. Repete isso até sair da lista. Qual é a maior pontuação possível?
+
+**Entrada:** t testes. Cada teste tem uma linha com n e outra com a lista, até 1 bilhão. A soma dos n vai até 200 mil.
+
+**Saída:** para cada teste, a maior pontuação.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    n = int(input())
+    pontos = list(map(int, input().split()))
+    for i in range(n - 1, -1, -1):          # de trás para a frente
+        destino = i + pontos[i]
+        if destino < n:
+            pontos[i] += pontos[destino]    # pontos[destino] já é o total a partir de lá
+    print(max(pontos))
+'''
+dicas = [
+  "Simular a partir de cada posição repete os mesmos caminhos muitas vezes.",
+  "total(i) = a(i) + total(i + a(i)). Se o pulo sai da lista, é só a(i).",
+  "Calcule de trás para a frente: quando chegar em i, o total do destino já está pronto.",
+]
+testes = [
+  {entra = "2\n4\n1 1 1 1\n3\n2 9 1", sai = "4\n9"},
+  {entra = "1\n1\n1000000000", sai = "1000000000"},
+  {entra = "1\n6\n2 5 1 2 1 1", sai = "6"},
+  {gera = 'entra = "1\n40000\n" + "1 " * 40000'},
+]
+
+[[exercicio]]
+codigo = "cf-455a"
+conteudo = "Primeira DP"
+nivel = 3
+titulo = "Boredom"
+contest = 455
+letra = "A"
+nota = 1500
+enunciado = '''
+Você tem uma lista de números e joga assim: escolhe um número x da lista, ganha x pontos e apaga esse x. Mas todos os números iguais a x - 1 e a x + 1 também são apagados. Repete até a lista acabar.
+
+Quantos pontos dá para fazer, no máximo?
+
+**Entrada:** n, até 100 mil. Na segunda linha, os números, até 100 mil.
+
+**Saída:** o maior número de pontos.'''
+modo = "programa"
+solucao = '''
+input()
+quantos = [0] * 100002
+for x in map(int, input().split()):
+    quantos[x] += 1
+
+antes, agora = 0, 0  # melhor usando só valores até x - 2 e até x - 1
+for x in range(1, 100001):
+    antes, agora = agora, max(agora, antes + x * quantos[x])
+print(agora)
+'''
+dicas = [
+  "Se você escolhe um x, vale a pena escolher todos os iguais a ele: os vizinhos já foram apagados mesmo.",
+  "Então a pergunta é, para cada valor x: pego todos ou não pego nenhum? Pegar todos dá x vezes a quantidade.",
+  "Vá do menor valor para o maior. melhor(x) é o maior entre melhor(x - 1), sem usar x, e melhor(x - 2) + x × quantidade.",
+]
+testes = [
+  {entra = "5\n2 2 3 3 3", sai = "9"},
+  {entra = "4\n1 1 1 2", sai = "3"},
+  {entra = "1\n100000", sai = "100000"},
+  {entra = "6\n5 1 5 2 4 4", sai = "12"},
+  {gera = 'entra = "60000\n" + " ".join(str(i * 7919 % 50000 + 1) for i in range(60000))'},
+]
+
+[[exercicio]]
+codigo = "cf-189a"
+conteudo = "Moedas"
+nivel = 2
+titulo = "Cut Ribbon"
+contest = 189
+letra = "A"
+nota = 1300
+enunciado = '''
+Uma fita tem comprimento n. Você quer cortá-la em pedaços, e cada pedaço só pode ter comprimento a, b ou c. Não pode sobrar nada. Quantos pedaços dá para fazer, no máximo?
+
+**Entrada:** n, a, b e c na mesma linha, até 4000. Sempre há pelo menos um jeito de cortar.
+
+**Saída:** o maior número de pedaços.'''
+modo = "programa"
+solucao = '''
+n, a, b, c = map(int, input().split())
+IMPOSSIVEL = -1
+pedacos = [0] + [IMPOSSIVEL] * n  # pedacos[i]: o máximo para uma fita de tamanho i
+for i in range(1, n + 1):
+    for corte in (a, b, c):
+        if corte <= i and pedacos[i - corte] != IMPOSSIVEL:
+            pedacos[i] = max(pedacos[i], pedacos[i - corte] + 1)
+print(pedacos[n])
+'''
+dicas = [
+  "Cortar sempre o menor tamanho pode deixar uma sobra. Com n = 5 e pedaços de 5, 3 e 2, tirar 2 e depois 2 deixa 1.",
+  "Pense no último corte: se ele mede a, o resto é uma fita de tamanho n - a, que é a mesma pergunta com um número menor.",
+  "É o problema das moedas, trocando o menor pelo maior. Calcule de 1 até n e marque os tamanhos impossíveis.",
+]
+testes = [
+  {entra = "10 3 4 5", sai = "3"},
+  {entra = "7 7 7 7", sai = "1"},
+  {entra = "11 5 3 9", sai = "3"},
+  {entra = "8 8 3 1", sai = "8"},
+  {entra = "13 6 5 7", sai = "2"},
+  {gera = 'entra = "4000 7 11 13"'},
+  {gera = 'entra = "4000 3999 1 2000"'},
+]
+
+[[exercicio]]
+codigo = "cf-429b"
+conteudo = "Grade"
+nivel = 3
+titulo = "Working out"
+contest = 429
+letra = "B"
+nota = 1600
+enunciado = '''
+Uma academia é uma grade de n linhas e m colunas, e cada célula tem um treino que gasta algumas calorias. A primeira pessoa sai do canto de cima à esquerda e vai até o de baixo à direita, só andando para baixo ou para a direita. A segunda sai do canto de baixo à esquerda e vai até o de cima à direita, só andando para cima ou para a direita.
+
+Os caminhos precisam se cruzar em exatamente uma célula. Nela, ninguém treina. Quantas calorias as duas gastam juntas, no máximo?
+
+**Entrada:** n e m, de 3 a 1000. Depois, n linhas com m números, até 100 mil. Aqui, n e m vão até 150.
+
+**Saída:** o maior total.'''
+modo = "programa"
+solucao = '''
+n, m = map(int, input().split())
+treino = [[0] * (m + 2)]
+for _ in range(n):
+    treino.append([0] + list(map(int, input().split())) + [0])
+treino.append([0] * (m + 2))
+
+
+def grade():
+    return [[0] * (m + 2) for _ in range(n + 2)]
+
+
+# O melhor caminho de cada canto até cada célula, contando a própria célula
+sai1, chega1, sai2, chega2 = grade(), grade(), grade(), grade()
+for i in range(1, n + 1):
+    for j in range(1, m + 1):
+        sai1[i][j] = treino[i][j] + max(sai1[i - 1][j], sai1[i][j - 1])
+    for j in range(m, 0, -1):
+        chega2[i][j] = treino[i][j] + max(chega2[i - 1][j], chega2[i][j + 1])
+for i in range(n, 0, -1):
+    for j in range(m, 0, -1):
+        chega1[i][j] = treino[i][j] + max(chega1[i + 1][j], chega1[i][j + 1])
+    for j in range(1, m + 1):
+        sai2[i][j] = treino[i][j] + max(sai2[i + 1][j], sai2[i][j - 1])
+
+melhor = 0
+for i in range(2, n):
+    for j in range(2, m):
+        # No encontro, uma pessoa segue reto na vertical, e a outra, na horizontal
+        vertical1 = sai1[i - 1][j] + chega1[i + 1][j] + sai2[i][j - 1] + chega2[i][j + 1]
+        horizontal1 = sai1[i][j - 1] + chega1[i][j + 1] + sai2[i + 1][j] + chega2[i - 1][j]
+        melhor = max(melhor, vertical1, horizontal1)
+print(melhor)
+'''
+dicas = [
+  "Escolha a célula do encontro. Cada pessoa tem um pedaço antes e um pedaço depois dela: são quatro caminhos separados.",
+  "Calcule quatro grades: o melhor caminho de cada um dos quatro cantos até cada célula.",
+  "Para se cruzarem em uma célula só, uma passa por ela na vertical e a outra, na horizontal. São duas opções por célula. O encontro não pode ser na borda.",
+]
+testes = [
+  {entra = "3 3\n1 2 3\n4 100 6\n7 8 9", sai = "40"},
+  {entra = "3 4\n5 5 5 5\n5 0 9 5\n5 5 5 5", sai = "54"},
+  {entra = "4 3\n1 1 1\n1 1 1\n1 1 1\n1 1 1", sai = "10"},
+  {gera = 'entra = "150 150\n" + "\n".join(" ".join(str((i * 7919 + j * 104729) % 1000) for j in range(150)) for i in range(150))'},
+]
+
+[[exercicio]]
+codigo = "cf-106c"
+conteudo = "Mochila"
+nivel = 3
+titulo = "Buns"
+contest = 106
+letra = "C"
+nota = 1700
+enunciado = '''
+Uma padaria tem n gramas de massa e m recheios diferentes. Do recheio i, há a gramas, e cada pão com ele gasta b gramas de recheio e c gramas de massa e é vendido por d. Também dá para fazer pães sem recheio, que gastam c0 de massa e são vendidos por d0.
+
+Quanto a padaria ganha, no máximo?
+
+**Entrada:** n, até 1000, m, até 10, c0 e d0 na primeira linha. Depois, m linhas com a, b, c e d. Todos vão até 100.
+
+**Saída:** o maior ganho.'''
+modo = "programa"
+solucao = '''
+n, m, c0, d0 = map(int, input().split())
+ganho = [0] * (n + 1)  # ganho[g]: o máximo com até g gramas de massa
+for g in range(c0, n + 1):
+    ganho[g] = ganho[g - c0] + d0  # só pães sem recheio
+for _ in range(m):
+    a, b, c, d = map(int, input().split())
+    for _ in range(a // b):                      # cada pão com este recheio é um item
+        for g in range(n, c - 1, -1):            # da maior para a menor, para não repetir o mesmo pão
+            ganho[g] = max(ganho[g], ganho[g - c] + d)
+print(ganho[n])
+'''
+dicas = [
+  "A massa é o tamanho da mochila, e cada pão é um item com peso (a massa) e valor (o preço).",
+  "Do recheio i, dá para fazer a // b pães. Trate cada um como um item separado, que entra no máximo uma vez.",
+  "O pão sem recheio pode repetir quantas vezes quiser. Comece a mochila com ele.",
+]
+testes = [
+  {entra = "10 1 3 4\n10 2 5 9", sai = "18"},
+  {entra = "5 1 10 100\n1 2 1 100", sai = "0"},
+  {entra = "20 2 7 10\n6 3 4 9\n4 4 9 30", sai = "49"},
+  {entra = "1 1 1 1\n1 1 1 5", sai = "5"},
+  {gera = 'entra = "1000 10 7 5\n" + "\n".join(f"100 {i + 1} {i * 3 + 2} {i * 5 + 4}" for i in range(10))'},
+]
+
+[[exercicio]]
+codigo = "cf-119a"
+conteudo = "MDC"
+nivel = 1
+titulo = "Epic Game"
+contest = 119
+letra = "A"
+nota = 800
+enunciado = '''
+Duas pessoas jogam com uma pilha de n pedras. Simon tem o número a, e Antisimon, o número b. Na sua vez, cada um tira da pilha uma quantidade igual ao MDC entre o seu número e as pedras que restam. Perde quem não tiver pedras suficientes para tirar.
+
+Simon começa. Quem ganha?
+
+**Entrada:** a, b e n na mesma linha, até 100.
+
+**Saída:** `0` se Simon ganha, `1` se Antisimon ganha.'''
+modo = "programa"
+solucao = '''
+from math import gcd
+
+a, b, n = map(int, input().split())
+numeros = (a, b)
+vez = 0
+while n > 0:
+    n -= gcd(numeros[vez], n)
+    vez = 1 - vez
+print(1 - vez)  # quem está na vez com a pilha vazia perdeu
+'''
+dicas = [
+  "O MDC nunca é maior que n. Então quem joga só perde quando a pilha está vazia.",
+  "Simule: tire gcd(número, n) e passe a vez. vez = 1 - vez troca entre 0 e 1.",
+  "Quando a pilha acaba, quem está na vez perdeu. A resposta é o outro.",
+]
+testes = [
+  {entra = "4 6 10", sai = "0"},
+  {entra = "1 1 1", sai = "0"},
+  {entra = "2 2 8", sai = "1"},
+  {entra = "100 100 100", sai = "0"},
+  {entra = "7 5 23", sai = "0"},
+]
+
+[[exercicio]]
+codigo = "cf-1370a"
+conteudo = "MDC"
+nivel = 1
+titulo = "Maximum GCD"
+contest = 1370
+letra = "A"
+nota = 800
+enunciado = '''
+Entre todos os pares de números diferentes de 1 até n, qual é o maior MDC?
+
+**Entrada:** t, até 100 testes. Cada teste tem uma linha com n, de 2 a 1 milhão.
+
+**Saída:** para cada teste, o maior MDC.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    n = int(input())
+    print(n // 2)
+'''
+dicas = [
+  "Se o MDC de dois números diferentes é g, os dois são múltiplos de g. Quanto vale, no mínimo, o maior deles?",
+  "Pelo menos 2 × g, e ele não pode passar de n. O maior g possível aparece no par g e 2 × g.",
+]
+testes = [
+  {entra = "3\n2\n9\n10", sai = "1\n4\n5"},
+  {entra = "1\n1000000", sai = "500000"},
+  {entra = "2\n4\n7", sai = "2\n3"},
+]
+
+[[exercicio]]
+codigo = "cf-26a"
+conteudo = "Primos"
+nivel = 1
+titulo = "Almost Prime"
+contest = 26
+letra = "A"
+nota = 900
+enunciado = '''
+Um número é quase primo quando tem exatamente dois divisores primos diferentes. O 6 é (2 e 3), e o 18 também (2 e 3), mas o 4 não é (só o 2). Quantos quase primos há de 1 até n?
+
+**Entrada:** n, até 3000.
+
+**Saída:** a quantidade.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+primos = [0] * (n + 1)  # quantos divisores primos cada número tem
+for p in range(2, n + 1):
+    if primos[p] == 0:  # ninguém menor o divide: p é primo
+        for multiplo in range(p, n + 1, p):
+            primos[multiplo] += 1
+print(primos.count(2))
+'''
+dicas = [
+  "Em vez de procurar os divisores de cada número, faça o contrário: para cada primo, some 1 em todos os múltiplos dele.",
+  "É o crivo de Eratóstenes, contando em vez de riscar. Um número que chega com contagem 0 é primo.",
+  "No fim, conte quantos ficaram com 2.",
+]
+testes = [
+  {entra = "12", sai = "3"},
+  {entra = "1", sai = "0"},
+  {entra = "6", sai = "1"},
+  {entra = "100", sai = "56"},
+  {entra = "3000", sai = "1375"},
+]
+
+[[exercicio]]
+codigo = "cf-230b"
+conteudo = "Primos"
+nivel = 2
+titulo = "T-primes"
+contest = 230
+letra = "B"
+nota = 1300
+enunciado = '''
+Um número é T-primo quando tem exatamente três divisores. O 4 é, porque só é divisível por 1, 2 e 4. Para cada número dado, diga se ele é T-primo.
+
+**Entrada:** n, até 100 mil. Na segunda linha, os n números, até 1 trilhão.
+
+**Saída:** para cada número, `YES` ou `NO`.'''
+modo = "programa"
+solucao = '''
+from math import isqrt
+
+input()
+LIMITE = 10 ** 6  # a raiz de 1 trilhão
+primo = bytearray([1]) * (LIMITE + 1)
+primo[0] = primo[1] = 0
+for p in range(2, 1001):
+    if primo[p]:
+        primo[p * p::p] = bytes(len(range(p * p, LIMITE + 1, p)))
+for x in map(int, input().split()):
+    raiz = isqrt(x)
+    print("YES" if raiz * raiz == x and primo[raiz] else "NO")
+'''
+dicas = [
+  "Os divisores vêm em pares: d e x / d. Para dar um número ímpar deles, um precisa formar par com ele mesmo. Que número tem isso?",
+  "Só um quadrado. Com três divisores exatos, x é o quadrado de um número primo.",
+  "A raiz vai até 1 milhão. Faça um crivo dos primos até lá uma vez só. Depois, cada pergunta é na hora: a raiz é inteira e é um número primo?",
+]
+testes = [
+  {entra = "6\n4 5 9 16 25 1", sai = "YES\nNO\nYES\nNO\nYES\nNO"},
+  {entra = "2\n1000000000000 999966000289", sai = "NO\nYES"},
+  {entra = "3\n36 49 121", sai = "NO\nYES\nYES"},
+  {gera = 'entra = "20000\n" + " ".join(str((i * 7919 % 10**6 + 1) ** 2) for i in range(20000))'},
+]
+
+[[exercicio]]
+codigo = "cf-1328a"
+conteudo = "Módulo"
+nivel = 1
+titulo = "Divisibility Problem"
+contest = 1328
+letra = "A"
+nota = 800
+enunciado = '''
+Em um passo, você soma 1 ao número a. Quantos passos faltam, no mínimo, para a divisão de a por b ser exata?
+
+**Entrada:** t, até 10 mil testes. Cada teste tem uma linha com a e b, até 1 bilhão.
+
+**Saída:** para cada teste, o número de passos, que pode ser 0.'''
+modo = "programa"
+solucao = '''
+for _ in range(int(input())):
+    a, b = map(int, input().split())
+    print(-a % b)
+'''
+dicas = [
+  "O resto a % b diz quanto a passou do último múltiplo de b. Quanto falta para o próximo?",
+  "Faltam b - a % b, a não ser que o resto seja 0: aí não falta nada.",
+  "Em Python, -a % b já dá essa resposta nos dois casos.",
+]
+testes = [
+  {entra = "3\n10 3\n12 6\n1 7", sai = "2\n0\n6"},
+  {entra = "2\n1 1000000000\n1000000000 1", sai = "999999999\n0"},
+  {entra = "1\n5 5", sai = "0"},
+  {gera = 'entra = "10000\n" + "\n".join(f"{i * 7919 + 1} {10**9 - i}" for i in range(10000))'},
+]
+
+[[exercicio]]
+codigo = "cf-742a"
+conteudo = "Módulo"
+nivel = 1
+titulo = "Arpa's hard exam and Mehrdad's naive cheat"
+contest = 742
+letra = "A"
+nota = 1000
+enunciado = '''
+Qual é o último algarismo de 1378 elevado a n?
+
+**Entrada:** n, de 0 a 1 bilhão.
+
+**Saída:** o último algarismo.'''
+modo = "programa"
+solucao = '''
+n = int(input())
+print(pow(1378, n, 10))
+'''
+dicas = [
+  "1378 elevado a 1 bilhão tem mais de 3 bilhões de algarismos. Você só precisa do último: é o resto da divisão por 10.",
+  "O último algarismo de um produto só depende do último de cada fator: 8, 4, 2, 6, 8, 4… Ele se repete de 4 em 4.",
+  "Ou use pow(1378, n, 10), que calcula a potência já guardando só o resto. Lembre que qualquer número elevado a 0 é 1.",
+]
+testes = [
+  {entra = "3", sai = "2"},
+  {entra = "4", sai = "6"},
+  {entra = "0", sai = "1"},
+  {entra = "1000000000", sai = "6"},
+  {entra = "999999999", sai = "2"},
+  {entra = "5", sai = "8"},
+]
+
+[[exercicio]]
+codigo = "cf-450b"
+conteudo = "Módulo"
+nivel = 2
+titulo = "Jzzhu and Sequences"
+contest = 450
+letra = "B"
+nota = 1300
+enunciado = '''
+Em uma sequência, cada termo é a soma do anterior com o seguinte: f(i) = f(i - 1) + f(i + 1). Os dois primeiros são x e y. Qual é o n-ésimo termo?
+
+**Entrada:** x e y na primeira linha, de -1 bilhão a 1 bilhão. Na segunda, n, até 2 bilhões.
+
+**Saída:** o resto da divisão do termo por 1000000007, de 0 a 1000000006.'''
+modo = "programa"
+solucao = '''
+x, y = map(int, input().split())
+n = int(input())
+termos = [x, y, y - x, -x, -y, x - y]  # depois deles, tudo se repete
+print(termos[(n - 1) % 6] % 1000000007)
+'''
+dicas = [
+  "Passe o termo para o outro lado: f(i + 1) = f(i) - f(i - 1).",
+  "Calcule à mão os primeiros termos com x e y. Depois de seis, x e y aparecem de novo.",
+  "Então só importa o resto de n - 1 na divisão por 6. Em Python, o % de um número negativo já dá um resto positivo.",
+]
+testes = [
+  {entra = "5 8\n3", sai = "3"},
+  {entra = "5 8\n7", sai = "5"},
+  {entra = "-1 -2\n4", sai = "1"},
+  {entra = "1000000000 -1000000000\n2000000000", sai = "7"},
+  {entra = "0 0\n5", sai = "0"},
+]
+
+[[exercicio]]
+codigo = "cf-478b"
+conteudo = "Combinatória"
+nivel = 2
+titulo = "Random Teams"
+contest = 478
+letra = "B"
+nota = 1300
+enunciado = '''
+Em uma competição, n pessoas se dividem em m times, e cada time tem pelo menos uma pessoa. No fim, todo mundo fica amigo de quem estava no mesmo time. Quantos pares de amigos se formam, no mínimo e no máximo?
+
+**Entrada:** n e m na mesma linha, com m até n e n até 1 bilhão.
+
+**Saída:** o menor e o maior número de pares, na mesma linha.'''
+modo = "programa"
+solucao = '''
+def pares(k):
+    return k * (k - 1) // 2
+
+
+n, m = map(int, input().split())
+tamanho, sobram = divmod(n, m)
+menor = sobram * pares(tamanho + 1) + (m - sobram) * pares(tamanho)
+maior = pares(n - m + 1)
+print(menor, maior)
+'''
+dicas = [
+  "Um time com k pessoas forma k × (k - 1) / 2 pares.",
+  "Os pares crescem muito com o tamanho do time. Para ter muitos, faça um time gigante e deixe uma pessoa em cada um dos outros.",
+  "Para ter poucos, divida por igual: todos os times com n // m pessoas, e n % m deles com uma a mais.",
+]
+testes = [
+  {entra = "7 3", sai = "5 10"},
+  {entra = "1 1", sai = "0 0"},
+  {entra = "10 10", sai = "0 0"},
+  {entra = "1000000000 1", sai = "499999999500000000 499999999500000000"},
+  {entra = "9 2", sai = "16 28"},
+]
+
+[[exercicio]]
+codigo = "cf-1475e"
+conteudo = "Combinatória"
+nivel = 3
+titulo = "Advertising Agency"
+contest = 1475
+letra = "E"
+nota = 1600
+enunciado = '''
+Uma marca vai contratar exatamente k de n influenciadoras. Você sabe quantos seguidores cada uma tem, e a marca quer o maior total de seguidores possível. De quantos jeitos dá para escolher?
+
+**Entrada:** t testes. Cada teste tem uma linha com n e k, até 1000, e outra com os seguidores de cada uma. A soma dos n vai até 1000.
+
+**Saída:** para cada teste, o número de jeitos, no resto da divisão por 1000000007.'''
+modo = "programa"
+solucao = '''
+from math import comb
+
+for _ in range(int(input())):
+    n, k = map(int, input().split())
+    seguidores = sorted(map(int, input().split()), reverse=True)
+    corte = seguidores[k - 1]                 # a menor entre as escolhidas
+    iguais = seguidores.count(corte)          # quantas têm esse mesmo número
+    vagas = seguidores[:k].count(corte)       # quantas delas entram
+    print(comb(iguais, vagas) % 1000000007)
+'''
+dicas = [
+  "Para o maior total, escolha as k com mais seguidores. Quando há mais de um jeito?",
+  "Só no empate da última vaga. Quem tem mais que esse número entra sempre, e quem tem menos nunca entra.",
+  "Se x influenciadoras têm o número do corte e só v delas cabem, a conta é a combinação de x, v a v. Em Python, comb(x, v).",
+]
+testes = [
+  {entra = "2\n5 3\n9 7 7 7 1\n3 3\n1 2 3", sai = "3\n1"},
+  {entra = "1\n6 2\n4 4 4 4 4 4", sai = "15"},
+  {entra = "1\n1 1\n1", sai = "1"},
+  {gera = 'entra = "1\n1000 500\n" + "7 " * 1000'},
+]

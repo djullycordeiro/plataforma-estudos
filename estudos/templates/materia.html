@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, referencia, linha %}
+{% block nome %}{{ d.nome }}{% endblock %}
+{% block corpo %}
+{% macro linha_conteudo(c, caiu='') %}
+{% set n = contagem.get(c.id) %}
+<li class="linha sem-hora {{ {'dominado': 'feita', 'estudando': 'agora'}.get(c.situacao, 'depois') }}"><a href="{{ url_for('trilhas.conteudo', numero=c.id) }}">
+  <span class="vidrinho"></span><span class="o-que"><b>{{ c.titulo }}</b> <span>{{ [caiu, 'com aula' if c.aula, n.certas ~ ' de ' ~ n.total ~ ' questões certas' if n]|select|join(', ') }}</span></span><span class="estado">{{ situacoes[c.situacao] }}</span></a></li>
+{% endmacro %}
+<main id="conteudo" class="ficha">
+  <div class="principal">
+    <h1 class="nome">{{ d.nome }}</h1>
+    <p class="quando">
+      {%- if proxima %}{{ proxima.titulo }} {{ datas.distancia(datas.ler_dia(proxima.dia), hoje) }}{% if not proxima.confirmado %}, data prevista{% endif %}{% else %}Nenhuma prova na agenda{% endif -%}
+    </p>
+    <div class="acoes">
+      {% if conteudos and d.situacao != 'arquivada' %}<a class="botao" href="{{ url_for('biblioteca.lista', de='d%d'|format(d.id)) }}">{{ 'Estudar' if conteudos|selectattr('aula')|list else 'Ver por unidade' }}</a>{% endif %}
+
+      <a class="botao{% if conteudos and d.situacao != 'arquivada' %} vazado{% endif %}" href="{{ url_for('tarefas.nova', de='d%d'|format(d.id)) }}">Nova tarefa</a>
+      {% if questoes %}<a class="botao vazado" href="{{ url_for('exercicios.lista', de='d%d'|format(d.id)) }}">{{ questoes }} {{ 'questão' if questoes == 1 else 'questões' }}</a>{% endif %}
+
+      <a class="botao vazado" href="{{ url_for('agenda.novo', de='d%d'|format(d.id)) }}">Marcar prova</a>
+    </div>
+
+    {% if pendentes %}<section><h2>No plano</h2><ul class="linhas">{% for t in pendentes %}{{ linha(t) }}{% endfor %}</ul></section>{% endif %}
+
+    <section id="conteudos">
+      <h2>Conteúdos{% if conteudos %}, {{ dominados }} de {{ conteudos|length }} dominados{% endif %}</h2>
+      {% for avaliacao, parte in mapa.items() %}
+      <h3>{{ avaliacao }}ª prova, do que mais cai para o que menos cai</h3>
+      <ul class="linhas">{% for c in parte.conteudos %}{{ linha_conteudo(c, c.sinal ~ ' caiu em ' ~ c.caiu ~ ' de ' ~ c.provas) }}{% endfor %}</ul>
+      {% endfor %}
+      {% if sem_prova %}
+      {% if mapa %}<h3>Nunca caíram nas provas antigas</h3>{% endif %}
+
+      <ul class="linhas">{% for c in sem_prova %}{{ linha_conteudo(c) }}{% endfor %}</ul>
+      {% endif %}
+      <details class="dobra"{% if not conteudos %} open{% endif %}><summary>Acrescentar conteúdos</summary>
+      <form method="post" action="{{ url_for('materias.conteudos', numero=d.id) }}" class="mini">
+        {{ codigo() }}
+        <label for="titulos">Um por linha</label>
+        <textarea id="titulos" name="titulos" rows="3" required></textarea>
+        <button class="botao vazado menor">Acrescentar</button>
+      </form></details>
+    </section>
+
+    <section id="aulas">
+      <h2>Horário das aulas</h2>
+      {% if aulas %}
+      <ul class="itens">
+        {% for a in aulas %}
+        <li>{{ datas.DIAS[a.dia_semana]|capitalize }}, das {{ a.inicio }} às {{ a.fim }}{% if a.local %}, {{ a.local }}{% endif %}
+          <form method="post" action="{{ url_for('materias.remover_aula', numero=d.id, aula=a.id) }}">{{ codigo() }}<button class="texto" aria-label="Tirar a aula de {{ datas.DIAS[a.dia_semana] }}">Tirar</button></form></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <details class="dobra"{% if not aulas %} open{% endif %}><summary>Acrescentar horário</summary>
+      <form method="post" action="{{ url_for('materias.nova_aula', numero=d.id) }}" class="mini em-linha">
+        {{ codigo() }}
+        <div><label for="dia_semana">Dia</label><select id="dia_semana" name="dia_semana">{% for nome in datas.DIAS %}<option value="{{ loop.index0 }}">{{ nome|capitalize }}</option>{% endfor %}</select></div>
+        <div><label for="inicio">Começo</label><input id="inicio" name="inicio" type="time" required></div>
+        <div><label for="fim">Fim</label><input id="fim" name="fim" type="time" required></div>
+        <div><label for="local">Sala</label><input id="local" name="local" maxlength="60"></div>
+        <button class="botao vazado menor">Acrescentar</button>
+      </form></details>
+    </section>
+
+    {% if materiais %}<section><h2>Materiais</h2><ul class="itens">{% for r in materiais %}<li>{{ referencia(r.titulo, r.link) }}</li>{% endfor %}</ul></section>{% endif %}
+    {% if feitas %}<section><h2>Últimas tarefas feitas</h2><ul class="linhas">{% for t in feitas %}{{ linha(t) }}{% endfor %}</ul>
+      <p class="menores"><a href="{{ url_for('tarefas.lista', ver='todas', de='d%d'|format(d.id)) }}">Ver todas</a></p></section>{% endif %}
+
+  </div>
+  <aside class="dados">
+    <dl>
+      <div><dt>Situação</dt><dd>{{ {'prevista': 'prevista', 'cursando': 'em curso', 'arquivada': 'arquivada'}[d.situacao] }}</dd></div>
+      <div><dt>Estudado</dt><dd>{{ datas.horas(estudado.minutos) if estudado else 'nada ainda' }}</dd></div>
+      {% if d.periodo %}<div><dt>Período</dt><dd>{{ d.periodo }}</dd></div>{% endif %}
+      {% if d.carga_horaria %}<div><dt>Carga horária</dt><dd>{{ d.carga_horaria }} h</dd></div>{% endif %}
+      {% if d.professor %}<div><dt>Professor(a)</dt><dd>{{ d.professor }}</dd></div>{% endif %}
+      <div><dt>Serve para</dt><dd>{{ datas.juntar([('faculdade', d.faculdade), ('estágio', d.estagio), ('maratona', d.mfp)]|selectattr(1)|map(attribute=0)) or 'não informado' }}</dd></div>
+      {% for p in provas %}<div><dt>{{ p.titulo }}</dt><dd><a href="{{ url_for('agenda.editar', numero=p.id) }}">{{ datas.curta(datas.ler_dia(p.dia)) }}{% if not p.confirmado %}, prevista{% endif %}</a></dd></div>{% endfor %}
+
+    </dl>
+    <p class="menores"><a href="{{ url_for('materias.editar', numero=d.id) }}">Editar</a> <a href="{{ url_for('materias.remover', numero=d.id) }}">Remover</a></p>
+    <form method="post" action="{{ url_for('materias.situacao', numero=d.id) }}">
+      {{ codigo() }}
+      {% if d.situacao == 'arquivada' %}<button class="texto" name="situacao" value="cursando">Tirar do arquivo</button>
+      {% else %}<button class="texto" name="situacao" value="arquivada">Arquivar</button>{% endif %}
+
+    </form>
+  </aside>
+</main>
+{% endblock %}

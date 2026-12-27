@@ -1,0 +1,686 @@
+# Os exercícios da trilha de SQL. Todos foram criados para este site e rodam no banco de treino.sql.
+#
+# conteudo  o conteúdo da trilha a que o exercício pertence
+# inicio    o que já vem escrito no editor
+# ordem     true = a ordem das linhas também conta
+# usar      o recurso que o exercício quer treinar (só avisa, não reprova)
+# mostra    nos que mudam o banco: a consulta que mostra como ficou
+# confere   nos que mudam o banco: perguntas feitas ao seu banco e ao da solução
+
+trilha = "SQL"
+tipo = "sql"
+
+# ---------- Consultar ----------
+
+[[exercicio]]
+codigo = "sql-select-1"
+conteudo = "SELECT"
+nivel = 1
+titulo = "Nome e preço de tudo"
+enunciado = "Mostre o nome e o preço de todos os produtos."
+solucao = "SELECT nome, preco FROM produtos;"
+dicas = ["Depois de SELECT vêm as colunas, separadas por vírgula. Depois de FROM vem a tabela.", "A tabela é produtos, e a coluna do preço é preco, sem cedilha."]
+
+[[exercicio]]
+codigo = "sql-select-2"
+conteudo = "SELECT"
+nivel = 1
+titulo = "Cidade antes do nome"
+enunciado = "Mostre a cidade e o nome de cada cliente, nessa ordem: primeiro a cidade, depois o nome."
+solucao = "SELECT cidade, nome FROM clientes;"
+dicas = ["As colunas saem na ordem em que você escreve depois do SELECT."]
+
+[[exercicio]]
+codigo = "sql-where-1"
+conteudo = "WHERE"
+nivel = 1
+titulo = "Produtos acima de 30 reais"
+enunciado = "Mostre o nome e o preço dos produtos que custam mais de 30 reais."
+solucao = "SELECT nome, preco FROM produtos WHERE preco > 30;"
+dicas = ["O filtro vem depois da tabela: FROM produtos WHERE ...", "Número não leva aspas."]
+
+[[exercicio]]
+codigo = "sql-where-2"
+conteudo = "WHERE"
+nivel = 1
+titulo = "Clientes de duas cidades"
+enunciado = "Mostre o nome e a cidade dos clientes de Natal ou de Maceió."
+usar = "IN"
+solucao = "SELECT nome, cidade FROM clientes WHERE cidade IN ('Natal', 'Maceió');"
+dicas = ["Texto vai entre aspas simples: 'Natal'.", "Dá para escrever cidade = 'Natal' OR cidade = 'Maceió'. O IN é a versão curta disso."]
+
+[[exercicio]]
+codigo = "sql-where-3"
+conteudo = "WHERE"
+nivel = 2
+titulo = "Preço no meio e outra categoria"
+enunciado = "Mostre o nome, a categoria e o preço dos produtos que custam de 5 a 50 reais e que não são da categoria escrita. Quem custa exatamente 5 ou 50 também entra."
+usar = "BETWEEN"
+solucao = "SELECT nome, categoria, preco FROM produtos WHERE preco BETWEEN 5 AND 50 AND categoria <> 'escrita';"
+dicas = ["BETWEEN 5 AND 50 já inclui as duas pontas.", "Diferente, em SQL, é <> ou !=. Junte as duas condições com AND."]
+
+[[exercicio]]
+codigo = "sql-where-4"
+conteudo = "WHERE"
+nivel = 2
+titulo = "Nomes que começam com Caneta"
+enunciado = "Mostre o nome dos produtos cujo nome começa com “Caneta”."
+usar = "LIKE"
+solucao = "SELECT nome FROM produtos WHERE nome LIKE 'Caneta%';"
+dicas = ["LIKE compara com um modelo. O sinal % vale por qualquer pedaço de texto."]
+
+[[exercicio]]
+codigo = "sql-order-1"
+conteudo = "ORDER BY"
+nivel = 1
+titulo = "Os três mais caros"
+enunciado = "Mostre o nome e o preço dos três produtos mais caros, do mais caro para o mais barato."
+ordem = true
+solucao = "SELECT nome, preco FROM produtos ORDER BY preco DESC LIMIT 3;"
+dicas = ["ORDER BY preco vai do menor para o maior. Com DESC, inverte.", "LIMIT fica no fim de tudo."]
+
+[[exercicio]]
+codigo = "sql-order-2"
+conteudo = "ORDER BY"
+nivel = 2
+titulo = "Cada cidade uma vez"
+enunciado = "Mostre as cidades dos clientes sem repetir nenhuma, em ordem alfabética. Deixe de fora quem não tem cidade."
+ordem = true
+usar = "DISTINCT"
+solucao = "SELECT DISTINCT cidade FROM clientes WHERE cidade IS NOT NULL ORDER BY cidade;"
+dicas = ["DISTINCT vem logo depois do SELECT e tira as linhas repetidas.", "Para tirar os vazios, use WHERE cidade IS NOT NULL."]
+
+[[exercicio]]
+codigo = "sql-revisao-1"
+conteudo = "Revisão"
+nivel = 2
+titulo = "Entregas de março"
+enunciado = "Mostre o id e o dia dos pedidos entregues em março de 2026, do mais novo para o mais antigo."
+ordem = true
+solucao = "SELECT id, dia FROM pedidos WHERE situacao = 'entregue' AND dia BETWEEN '2026-03-01' AND '2026-03-31' ORDER BY dia DESC;"
+dicas = ["O dia é um texto no formato ano-mês-dia. Nesse formato, comparar texto dá o mesmo resultado que comparar data.", "Também funciona: dia LIKE '2026-03-%'."]
+
+[[exercicio]]
+codigo = "sql-revisao-2"
+conteudo = "Revisão"
+nivel = 2
+titulo = "O que precisa de atenção no estoque"
+enunciado = "Mostre o nome, a categoria e o estoque dos produtos com menos de 10 unidades. Ordene pela categoria e, dentro dela, pelo nome."
+ordem = true
+solucao = "SELECT nome, categoria, estoque FROM produtos WHERE estoque < 10 ORDER BY categoria, nome;"
+dicas = ["ORDER BY aceita mais de uma coluna, separadas por vírgula. A segunda desempata a primeira."]
+
+# ---------- Juntar ----------
+
+[[exercicio]]
+codigo = "sql-inner-1"
+conteudo = "INNER JOIN"
+nivel = 1
+titulo = "Quem fez cada pedido"
+enunciado = "Mostre o id do pedido, o dia e o nome do cliente que fez o pedido."
+solucao = "SELECT pedidos.id, pedidos.dia, clientes.nome FROM pedidos JOIN clientes ON clientes.id = pedidos.cliente_id;"
+dicas = ["O pedido guarda o número do cliente em cliente_id. É essa coluna que liga as duas tabelas.", "FROM pedidos JOIN clientes ON clientes.id = pedidos.cliente_id", "As duas tabelas têm a coluna id: escreva pedidos.id para dizer qual você quer."]
+
+[[exercicio]]
+codigo = "sql-inner-2"
+conteudo = "INNER JOIN"
+nivel = 2
+titulo = "Os produtos de cada pedido"
+enunciado = "Mostre o id do pedido, o nome do produto e a quantidade de cada item dos pedidos em aberto."
+solucao = """
+SELECT itens.pedido_id, produtos.nome, itens.quantidade
+  FROM itens
+  JOIN produtos ON produtos.id = itens.produto_id
+  JOIN pedidos ON pedidos.id = itens.pedido_id
+ WHERE pedidos.situacao = 'aberto';"""
+dicas = ["A tabela itens liga pedidos e produtos: comece por ela.", "Dá para pôr um JOIN depois do outro, cada um com o seu ON.", "A situação está em pedidos, e o valor é 'aberto'."]
+
+[[exercicio]]
+codigo = "sql-left-1"
+conteudo = "LEFT JOIN"
+nivel = 1
+titulo = "Todos os clientes, com ou sem pedido"
+enunciado = "Mostre o nome de todos os clientes e o id de cada pedido que eles fizeram. Quem nunca fez pedido também aparece, com o id vazio."
+usar = "LEFT JOIN"
+solucao = "SELECT clientes.nome, pedidos.id FROM clientes LEFT JOIN pedidos ON pedidos.cliente_id = clientes.id;"
+dicas = ["LEFT JOIN mantém todas as linhas da tabela da esquerda, mesmo sem par na outra.", "A tabela da esquerda é a que vem depois do FROM: clientes."]
+
+[[exercicio]]
+codigo = "sql-left-2"
+conteudo = "LEFT JOIN"
+nivel = 2
+titulo = "Quem nunca comprou"
+enunciado = "Mostre o nome dos clientes que nunca fizeram nenhum pedido."
+usar = "LEFT JOIN"
+solucao = "SELECT clientes.nome FROM clientes LEFT JOIN pedidos ON pedidos.cliente_id = clientes.id WHERE pedidos.id IS NULL;"
+dicas = ["Faça o LEFT JOIN e olhe as linhas de quem não tem pedido: as colunas de pedidos ficam vazias.", "Filtre com WHERE pedidos.id IS NULL."]
+
+[[exercicio]]
+codigo = "sql-null-1"
+conteudo = "NULL"
+nivel = 1
+titulo = "Clientes sem cidade"
+enunciado = "Mostre o nome dos clientes que não têm cidade cadastrada."
+usar = "IS NULL"
+solucao = "SELECT nome FROM clientes WHERE cidade IS NULL;"
+dicas = ["NULL quer dizer “não sei”. Por isso cidade = NULL nunca é verdadeiro.", "Use IS NULL."]
+
+[[exercicio]]
+codigo = "sql-null-2"
+conteudo = "NULL"
+nivel = 2
+titulo = "Trocar o vazio por um texto"
+enunciado = "Mostre o nome e a cidade de todos os clientes. Quando a cidade estiver vazia, escreva “sem cidade” no lugar."
+usar = "COALESCE"
+solucao = "SELECT nome, COALESCE(cidade, 'sem cidade') FROM clientes;"
+dicas = ["COALESCE(a, b) devolve a. Se a estiver vazia, devolve b."]
+
+[[exercicio]]
+codigo = "sql-null-3"
+conteudo = "NULL"
+nivel = 2
+titulo = "Quem não é de Natal"
+enunciado = "Mostre o nome dos clientes que não são de Natal. Quem não tem cidade cadastrada também entra na lista."
+solucao = "SELECT nome FROM clientes WHERE cidade <> 'Natal' OR cidade IS NULL;"
+dicas = ["Rode só com cidade <> 'Natal' e veja quem sumiu.", "Comparar NULL com qualquer coisa não dá verdadeiro nem falso, então a linha some. Inclua os vazios com OR."]
+
+# ---------- Resumir ----------
+
+[[exercicio]]
+codigo = "sql-expressao-1"
+conteudo = "Expressões"
+nivel = 1
+titulo = "Valor de cada item"
+enunciado = "Mostre o pedido_id, o produto_id e o valor total de cada item, que é a quantidade vezes o preço. Chame essa coluna de total."
+usar = "AS"
+solucao = "SELECT pedido_id, produto_id, quantidade * preco AS total FROM itens;"
+dicas = ["Dá para fazer conta dentro do SELECT.", "AS dá nome à coluna calculada."]
+
+[[exercicio]]
+codigo = "sql-expressao-2"
+conteudo = "Expressões"
+nivel = 2
+titulo = "Dez por cento de desconto"
+enunciado = "Mostre o nome, o preço e o preço com 10% de desconto de cada produto, arredondado para 2 casas. Chame a nova coluna de com_desconto."
+usar = "ROUND"
+solucao = "SELECT nome, preco, ROUND(preco * 0.9, 2) AS com_desconto FROM produtos;"
+dicas = ["Tirar 10% é o mesmo que multiplicar por 0.9.", "ROUND(valor, 2) arredonda para 2 casas."]
+
+[[exercicio]]
+codigo = "sql-expressao-3"
+conteudo = "Expressões"
+nivel = 2
+titulo = "Barato, médio ou caro"
+enunciado = """
+Mostre o nome de cada produto e a faixa de preço dele:
+
+barato: menos de 10 reais
+médio: de 10 até 50 reais
+caro: mais de 50 reais"""
+usar = "CASE"
+solucao = """
+SELECT nome,
+       CASE WHEN preco < 10 THEN 'barato'
+            WHEN preco <= 50 THEN 'médio'
+            ELSE 'caro' END AS faixa
+  FROM produtos;"""
+dicas = ["CASE funciona como if e else dentro do SELECT.", "CASE WHEN condição THEN valor WHEN ... ELSE valor END", "O CASE para na primeira condição verdadeira, então a segunda só precisa testar preco <= 50."]
+
+[[exercicio]]
+codigo = "sql-group-1"
+conteudo = "GROUP BY"
+nivel = 1
+titulo = "Clientes por cidade"
+enunciado = "Mostre cada cidade e quantos clientes ela tem. Deixe de fora quem não tem cidade."
+usar = "GROUP BY"
+solucao = "SELECT cidade, COUNT(*) FROM clientes WHERE cidade IS NOT NULL GROUP BY cidade;"
+dicas = ["GROUP BY cidade junta as linhas da mesma cidade em uma só.", "COUNT(*) conta as linhas de cada grupo."]
+
+[[exercicio]]
+codigo = "sql-group-2"
+conteudo = "GROUP BY"
+nivel = 2
+titulo = "Quanto custou cada pedido"
+enunciado = "Mostre o pedido_id e o valor total de cada pedido, somando quantidade vezes preço de todos os itens dele."
+usar = "GROUP BY"
+solucao = "SELECT pedido_id, SUM(quantidade * preco) FROM itens GROUP BY pedido_id;"
+dicas = ["A conta pode ficar dentro do SUM: SUM(quantidade * preco).", "Você quer uma linha por pedido, então agrupe por pedido_id."]
+
+[[exercicio]]
+codigo = "sql-group-3"
+conteudo = "GROUP BY"
+nivel = 2
+titulo = "Resumo de cada categoria"
+enunciado = "Para cada categoria, mostre: o nome dela, quantos produtos tem, o preço médio arredondado para 2 casas, o menor preço e o maior preço."
+usar = "GROUP BY"
+solucao = "SELECT categoria, COUNT(*), ROUND(AVG(preco), 2), MIN(preco), MAX(preco) FROM produtos GROUP BY categoria;"
+dicas = ["São cinco colunas: categoria, COUNT, AVG, MIN e MAX.", "Arredonde a média com ROUND(AVG(preco), 2)."]
+
+[[exercicio]]
+codigo = "sql-having-1"
+conteudo = "HAVING"
+nivel = 1
+titulo = "Cidades com mais de um cliente"
+enunciado = "Mostre as cidades que têm 2 clientes ou mais e quantos clientes cada uma tem. Deixe de fora quem não tem cidade."
+usar = "HAVING"
+solucao = "SELECT cidade, COUNT(*) FROM clientes WHERE cidade IS NOT NULL GROUP BY cidade HAVING COUNT(*) >= 2;"
+dicas = ["WHERE filtra linhas antes de agrupar. HAVING filtra os grupos depois.", "HAVING COUNT(*) >= 2 vem depois do GROUP BY."]
+
+[[exercicio]]
+codigo = "sql-having-2"
+conteudo = "HAVING"
+nivel = 3
+titulo = "Clientes que gastaram mais de 150"
+enunciado = "Mostre o nome e o total gasto dos clientes que gastaram mais de 150 reais em pedidos entregues."
+usar = "HAVING"
+solucao = """
+SELECT clientes.nome, SUM(itens.quantidade * itens.preco) AS total
+  FROM clientes
+  JOIN pedidos ON pedidos.cliente_id = clientes.id
+  JOIN itens ON itens.pedido_id = pedidos.id
+ WHERE pedidos.situacao = 'entregue'
+ GROUP BY clientes.id, clientes.nome
+HAVING SUM(itens.quantidade * itens.preco) > 150;"""
+dicas = ["Você precisa de três tabelas: clientes, pedidos e itens.", "A situação filtra linhas, então vai no WHERE. O total filtra grupos, então vai no HAVING.", "Agrupe por clientes.id: dois clientes podem ter o mesmo nome."]
+
+[[exercicio]]
+codigo = "sql-execucao-1"
+conteudo = "Ordem de execução"
+nivel = 2
+titulo = "Conserte a consulta"
+enunciado = "Esta consulta deveria mostrar as categorias com mais de 3 produtos e quantos produtos cada uma tem. Ela dá erro. Rode, leia a mensagem e conserte."
+inicio = """
+SELECT categoria, COUNT(*) AS quantos
+  FROM produtos
+ WHERE quantos > 3
+ GROUP BY categoria;"""
+solucao = "SELECT categoria, COUNT(*) AS quantos FROM produtos GROUP BY categoria HAVING COUNT(*) > 3;"
+dicas = ["O banco executa nesta ordem: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.", "Quando o WHERE roda, os grupos ainda não existem. Leve a condição para depois do GROUP BY."]
+
+[[exercicio]]
+codigo = "sql-execucao-2"
+conteudo = "Ordem de execução"
+nivel = 2
+titulo = "WHERE e HAVING na mesma consulta"
+enunciado = "Olhando só para os produtos com estoque maior que zero, mostre as categorias com preço médio acima de 20 reais e essa média, arredondada para 2 casas. Ordene da maior média para a menor."
+ordem = true
+solucao = "SELECT categoria, ROUND(AVG(preco), 2) AS media FROM produtos WHERE estoque > 0 GROUP BY categoria HAVING AVG(preco) > 20 ORDER BY media DESC;"
+dicas = ["“Olhando só para os produtos com estoque” é um filtro de linhas: WHERE.", "“Categorias com média acima de 20” é um filtro de grupos: HAVING.", "O ORDER BY roda depois do SELECT, então pode usar o apelido da coluna."]
+
+# ---------- Aninhar ----------
+
+[[exercicio]]
+codigo = "sql-sub-1"
+conteudo = "Subconsulta"
+nivel = 2
+titulo = "Mais caros que a média"
+enunciado = "Mostre o nome e o preço dos produtos que custam mais do que a média de todos os produtos."
+solucao = "SELECT nome, preco FROM produtos WHERE preco > (SELECT AVG(preco) FROM produtos);"
+dicas = ["Primeiro escreva só a consulta da média e rode.", "Depois ponha essa consulta entre parênteses, no lugar do número: WHERE preco > (...)."]
+
+[[exercicio]]
+codigo = "sql-sub-2"
+conteudo = "Subconsulta"
+nivel = 2
+titulo = "Quem já comprou mochila"
+enunciado = "Mostre o nome dos clientes que têm pelo menos um pedido com o produto “Mochila”. Cada nome aparece uma vez só."
+solucao = """
+SELECT nome FROM clientes
+ WHERE id IN (SELECT pedidos.cliente_id
+                FROM pedidos
+                JOIN itens ON itens.pedido_id = pedidos.id
+                JOIN produtos ON produtos.id = itens.produto_id
+               WHERE produtos.nome = 'Mochila');"""
+dicas = ["Escreva antes a consulta que acha o cliente_id dos pedidos com mochila.", "Depois use WHERE id IN (essa consulta)."]
+
+[[exercicio]]
+codigo = "sql-sub-3"
+conteudo = "Subconsulta"
+nivel = 3
+titulo = "O mais caro de cada categoria"
+enunciado = "Mostre a categoria, o nome e o preço do produto mais caro de cada categoria."
+solucao = """
+SELECT categoria, nome, preco FROM produtos AS p
+ WHERE preco = (SELECT MAX(preco) FROM produtos AS outro WHERE outro.categoria = p.categoria);"""
+dicas = ["A subconsulta pode olhar para a linha de fora: assim ela calcula o maior preço da categoria daquela linha.", "Dê um apelido para cada uso da tabela: FROM produtos AS p, e dentro FROM produtos AS outro."]
+
+[[exercicio]]
+codigo = "sql-union-1"
+conteudo = "UNION"
+nivel = 2
+titulo = "Uma lista só de pessoas"
+enunciado = "Mostre uma lista única com o nome dos clientes e dos funcionários. Na segunda coluna, escreva “cliente” ou “funcionário”."
+usar = "UNION"
+solucao = "SELECT nome, 'cliente' FROM clientes UNION ALL SELECT nome, 'funcionário' FROM funcionarios;"
+dicas = ["Dá para escrever um texto fixo como coluna: SELECT nome, 'cliente' FROM ...", "UNION junta as linhas de duas consultas. As duas precisam ter o mesmo número de colunas."]
+
+[[exercicio]]
+codigo = "sql-union-2"
+conteudo = "UNION"
+nivel = 2
+titulo = "Produtos que nunca venderam"
+enunciado = "Mostre o id dos produtos que não aparecem em nenhum item de pedido. Use EXCEPT."
+usar = "EXCEPT"
+solucao = "SELECT id FROM produtos EXCEPT SELECT produto_id FROM itens;"
+dicas = ["A EXCEPT B devolve o que está em A e não está em B.", "A é a lista de ids de produtos. B é a lista de produto_id dos itens."]
+
+# ---------- Modelar ----------
+
+[[exercicio]]
+codigo = "sql-criar-1"
+conteudo = "Criar tabelas"
+nivel = 2
+titulo = "Tabela de avaliações"
+enunciado = """
+Crie a tabela avaliacoes com estas colunas:
+
+id: inteiro, chave primária
+produto_id: inteiro, obrigatório, aponta para produtos
+nota: inteiro, obrigatório, só aceita de 1 a 5
+comentario: texto, pode ficar vazio"""
+solucao = """
+CREATE TABLE avaliacoes (
+  id         INTEGER PRIMARY KEY,
+  produto_id INTEGER NOT NULL REFERENCES produtos(id),
+  nota       INTEGER NOT NULL CHECK (nota BETWEEN 1 AND 5),
+  comentario TEXT
+);"""
+confere = [
+  {sql = "INSERT INTO avaliacoes (id, produto_id, nota, comentario) VALUES (1, 1, 5, 'boa')", frase = "Uma avaliação normal não entrou. Confira o nome da tabela e das quatro colunas."},
+  {sql = "INSERT INTO avaliacoes (id, produto_id, nota) VALUES (1, 1, 5)", frase = "O comentário precisa poder ficar vazio."},
+  {sql = "INSERT INTO avaliacoes (id, produto_id, nota) VALUES (1, 1, 6)", frase = "A tabela aceitou nota 6. Use CHECK para limitar de 1 a 5."},
+  {sql = "INSERT INTO avaliacoes (id, produto_id, nota) VALUES (1, 1, 0)", frase = "A tabela aceitou nota 0. Use CHECK para limitar de 1 a 5."},
+  {sql = "INSERT INTO avaliacoes (id, produto_id) VALUES (1, 1)", frase = "A tabela aceitou uma avaliação sem nota. Falta NOT NULL."},
+  {sql = "INSERT INTO avaliacoes (id, nota) VALUES (1, 3)", frase = "A tabela aceitou uma avaliação sem produto. Falta NOT NULL."},
+  {sql = "INSERT INTO avaliacoes (id, produto_id, nota) VALUES (1, 999, 3)", frase = "A tabela aceitou um produto que não existe. Falta REFERENCES produtos(id)."},
+  {sql = "INSERT INTO avaliacoes (id, produto_id, nota) VALUES (1, 1, 3), (1, 2, 3)", frase = "A tabela aceitou dois ids iguais. Falta PRIMARY KEY."},
+]
+dicas = ["CREATE TABLE nome (coluna tipo regras, coluna tipo regras);", "Obrigatório é NOT NULL. Apontar para outra tabela é REFERENCES produtos(id).", "Para limitar a nota: CHECK (nota BETWEEN 1 AND 5)."]
+
+[[exercicio]]
+codigo = "sql-criar-2"
+conteudo = "Criar tabelas"
+nivel = 2
+titulo = "Tabela de cupons"
+enunciado = """
+Crie a tabela cupons com estas colunas:
+
+codigo: texto, chave primária
+desconto: inteiro, obrigatório, maior que zero e no máximo 100
+ativo: inteiro, obrigatório, que vale 1 quando ninguém informa"""
+solucao = """
+CREATE TABLE cupons (
+  codigo   TEXT PRIMARY KEY,
+  desconto INTEGER NOT NULL CHECK (desconto > 0 AND desconto <= 100),
+  ativo    INTEGER NOT NULL DEFAULT 1
+);"""
+confere = [
+  {sql = "INSERT INTO cupons (codigo, desconto, ativo) VALUES ('A', 10, 0)", frase = "Um cupom normal não entrou. Confira o nome da tabela e das três colunas."},
+  {sql = "INSERT INTO cupons (codigo, desconto) VALUES ('A', 10) RETURNING ativo", frase = "Sem informar ativo, ele deveria valer 1. Use DEFAULT 1."},
+  {sql = "INSERT INTO cupons (codigo, desconto) VALUES ('A', 0)", frase = "A tabela aceitou desconto zero."},
+  {sql = "INSERT INTO cupons (codigo, desconto) VALUES ('A', 101)", frase = "A tabela aceitou desconto acima de 100."},
+  {sql = "INSERT INTO cupons (codigo) VALUES ('A')", frase = "A tabela aceitou um cupom sem desconto."},
+  {sql = "INSERT INTO cupons (codigo, desconto) VALUES ('A', 5), ('A', 6)", frase = "A tabela aceitou dois cupons com o mesmo código."},
+  {sql = "INSERT INTO cupons (codigo, desconto, ativo) VALUES ('A', 5, NULL)", frase = "A coluna ativo aceitou ficar vazia. Falta NOT NULL."},
+]
+dicas = ["DEFAULT 1 dá um valor quando a coluna não é informada.", "CHECK aceita duas condições com AND."]
+
+[[exercicio]]
+codigo = "sql-linhas-1"
+conteudo = "Mudar linhas"
+nivel = 1
+titulo = "Cadastrar uma cliente"
+enunciado = "Cadastre a cliente Olga, da cidade de Natal, com a data 2026-06-01 na coluna desde. Deixe o banco escolher o id."
+usar = "INSERT"
+solucao = "INSERT INTO clientes (nome, cidade, desde) VALUES ('Olga', 'Natal', '2026-06-01');"
+mostra = "SELECT * FROM clientes ORDER BY id DESC;"
+confere = [
+  {sql = "SELECT nome, cidade, desde FROM clientes WHERE nome = 'Olga'", frase = "Olga não está lá com esses dados. Confira o nome, a cidade e a data."},
+  {sql = "SELECT COUNT(*) FROM clientes", frase = "O número de clientes não bate. Era para entrar só uma linha."},
+]
+dicas = ["INSERT INTO tabela (colunas) VALUES (valores);", "Se você não listar a coluna id, o SQLite usa o próximo número livre."]
+
+[[exercicio]]
+codigo = "sql-linhas-2"
+conteudo = "Mudar linhas"
+nivel = 2
+titulo = "Reajuste só do papel"
+enunciado = "Aumente em 10% o preço dos produtos da categoria papel. Os outros não podem mudar."
+usar = "UPDATE"
+solucao = "UPDATE produtos SET preco = preco * 1.1 WHERE categoria = 'papel';"
+mostra = "SELECT * FROM produtos;"
+confere = [
+  {sql = "SELECT id, ROUND(preco, 2) FROM produtos WHERE categoria <> 'papel' ORDER BY id", frase = "Produtos de outra categoria também mudaram. Falta o WHERE?"},
+  {sql = "SELECT id, ROUND(preco, 2) FROM produtos ORDER BY id", frase = "O preço novo dos produtos de papel não é o de antes mais 10%."},
+]
+dicas = ["UPDATE tabela SET coluna = valor WHERE condição;", "Mais 10% é vezes 1.1. Sem WHERE, a tabela inteira muda."]
+
+[[exercicio]]
+codigo = "sql-linhas-3"
+conteudo = "Mudar linhas"
+nivel = 2
+titulo = "Apagar os cancelados"
+enunciado = "Apague os pedidos cancelados. Os itens deles apontam para o pedido, então precisam sair antes. São dois comandos."
+usar = "DELETE"
+solucao = """
+DELETE FROM itens WHERE pedido_id IN (SELECT id FROM pedidos WHERE situacao = 'cancelado');
+DELETE FROM pedidos WHERE situacao = 'cancelado';"""
+mostra = "SELECT * FROM pedidos;"
+confere = [
+  {sql = "SELECT COUNT(*) FROM pedidos WHERE situacao = 'cancelado'", frase = "Ainda há pedidos cancelados."},
+  {sql = "SELECT id FROM pedidos ORDER BY id", frase = "Pedidos que não estavam cancelados também sumiram."},
+  {sql = "SELECT * FROM itens ORDER BY pedido_id, produto_id", frase = "Os itens que sobraram não são os certos."},
+]
+dicas = ["Tente apagar só os pedidos e leia o erro: a chave estrangeira protege os itens.", "Para achar os itens, use WHERE pedido_id IN (SELECT id FROM pedidos WHERE ...).", "Separe os dois comandos com ponto e vírgula."]
+
+[[exercicio]]
+codigo = "sql-tabela-1"
+conteudo = "Mudar tabelas"
+nivel = 1
+titulo = "Uma coluna nova"
+enunciado = "Acrescente à tabela clientes uma coluna de texto chamada telefone."
+usar = "ALTER TABLE"
+solucao = "ALTER TABLE clientes ADD COLUMN telefone TEXT;"
+mostra = "SELECT * FROM clientes;"
+confere = [
+  {sql = "SELECT id, nome, cidade, desde, telefone FROM clientes ORDER BY id", frase = "A tabela clientes não ficou com a coluna telefone, ou alguma linha mudou."},
+]
+dicas = ["ALTER TABLE tabela ADD COLUMN nome tipo;"]
+
+[[exercicio]]
+codigo = "sql-tabela-2"
+conteudo = "Mudar tabelas"
+nivel = 2
+titulo = "Coluna obrigatória em tabela cheia"
+enunciado = "Acrescente à tabela produtos a coluna ativo, inteira e obrigatória. Os produtos que já existem devem ficar com 1."
+usar = "ALTER TABLE"
+solucao = "ALTER TABLE produtos ADD COLUMN ativo INTEGER NOT NULL DEFAULT 1;"
+mostra = "SELECT * FROM produtos;"
+confere = [
+  {sql = "SELECT id, ativo FROM produtos ORDER BY id", frase = "Os produtos que já existem não ficaram com ativo igual a 1."},
+  {sql = "UPDATE produtos SET ativo = NULL WHERE id = 1", frase = "A coluna aceitou ficar vazia. Falta NOT NULL."},
+]
+dicas = ["A tabela já tem linhas, e uma coluna obrigatória não pode nascer vazia. Por isso ela precisa de um valor padrão.", "NOT NULL DEFAULT 1"]
+
+[[exercicio]]
+codigo = "sql-chaves-1"
+conteudo = "Chaves"
+nivel = 3
+titulo = "Muitos para muitos"
+enunciado = """
+Um cliente pode ter vários produtos favoritos, e um produto pode ser favorito de vários clientes. Crie a tabela favoritos para guardar isso:
+
+cliente_id: inteiro, obrigatório, aponta para clientes
+produto_id: inteiro, obrigatório, aponta para produtos
+
+O mesmo cliente não pode ter o mesmo produto duas vezes."""
+usar = "PRIMARY KEY"
+solucao = """
+CREATE TABLE favoritos (
+  cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  produto_id INTEGER NOT NULL REFERENCES produtos(id),
+  PRIMARY KEY (cliente_id, produto_id)
+);"""
+confere = [
+  {sql = "INSERT INTO favoritos (cliente_id, produto_id) VALUES (1, 1), (1, 2), (2, 1)", frase = "Um cliente com dois favoritos, ou um produto com dois clientes, não entrou. A chave precisa ser o par, e não uma coluna só."},
+  {sql = "INSERT INTO favoritos (cliente_id, produto_id) VALUES (1, 1), (1, 1)", frase = "A tabela aceitou o mesmo par duas vezes. Falta PRIMARY KEY (cliente_id, produto_id)."},
+  {sql = "INSERT INTO favoritos (cliente_id, produto_id) VALUES (999, 1)", frase = "A tabela aceitou um cliente que não existe."},
+  {sql = "INSERT INTO favoritos (cliente_id, produto_id) VALUES (1, 999)", frase = "A tabela aceitou um produto que não existe."},
+  {sql = "INSERT INTO favoritos (cliente_id) VALUES (1)", frase = "A tabela aceitou um favorito sem produto."},
+]
+dicas = ["A tabela itens do treino é igual a isso: ela liga pedidos e produtos.", "Uma chave primária de duas colunas é escrita em uma linha separada: PRIMARY KEY (a, b)."]
+
+[[exercicio]]
+codigo = "sql-chaves-2"
+conteudo = "Chaves"
+nivel = 2
+titulo = "Cada pessoa e a chefia dela"
+enunciado = "Na tabela funcionarios, chefe_id aponta para outra linha da mesma tabela. Mostre o nome de cada funcionário e o nome de quem chefia. Quem não tem chefia também aparece, com vazio."
+usar = "LEFT JOIN"
+solucao = "SELECT f.nome, c.nome FROM funcionarios AS f LEFT JOIN funcionarios AS c ON c.id = f.chefe_id;"
+dicas = ["Dá para juntar uma tabela com ela mesma. Cada uso precisa de um apelido.", "FROM funcionarios AS f LEFT JOIN funcionarios AS c ON c.id = f.chefe_id"]
+
+# ---------- Sem olhar ----------
+
+[[exercicio]]
+codigo = "sql-real-1"
+conteudo = "Banco real"
+nivel = 3
+titulo = "Faturamento por mês"
+enunciado = "Mostre o mês, no formato 2026-01, e quanto foi vendido nele, somando só os pedidos entregues. Ordene do mês mais antigo para o mais novo."
+ordem = true
+solucao = """
+SELECT substr(pedidos.dia, 1, 7) AS mes, SUM(itens.quantidade * itens.preco) AS total
+  FROM pedidos JOIN itens ON itens.pedido_id = pedidos.id
+ WHERE pedidos.situacao = 'entregue'
+ GROUP BY mes ORDER BY mes;"""
+dicas = ["substr(dia, 1, 7) pega as 7 primeiras letras: de 2026-01-12 fica 2026-01.", "Agrupe por esse pedaço do dia."]
+
+[[exercicio]]
+codigo = "sql-real-2"
+conteudo = "Banco real"
+nivel = 3
+titulo = "Gente e salário em cada setor"
+enunciado = "Mostre o nome de cada setor, quantas pessoas trabalham nele e o salário médio, arredondado para 2 casas. Setor sem ninguém aparece com 0 pessoas e média vazia."
+solucao = """
+SELECT setores.nome, COUNT(funcionarios.id), ROUND(AVG(funcionarios.salario), 2)
+  FROM setores LEFT JOIN funcionarios ON funcionarios.setor_id = setores.id
+ GROUP BY setores.id, setores.nome;"""
+dicas = ["Para o setor vazio aparecer, a tabela setores fica à esquerda de um LEFT JOIN.", "COUNT(*) contaria 1 no setor vazio, porque a linha existe. COUNT(funcionarios.id) só conta quem tem id."]
+
+[[exercicio]]
+codigo = "sql-real-3"
+conteudo = "Banco real"
+nivel = 3
+titulo = "O produto que mais vendeu"
+enunciado = "Mostre o nome e o total de unidades vendidas do produto que mais vendeu em quantidade, sem contar pedidos cancelados."
+solucao = """
+SELECT produtos.nome, SUM(itens.quantidade) AS unidades
+  FROM itens
+  JOIN produtos ON produtos.id = itens.produto_id
+  JOIN pedidos ON pedidos.id = itens.pedido_id
+ WHERE pedidos.situacao <> 'cancelado'
+ GROUP BY produtos.id, produtos.nome
+ ORDER BY unidades DESC LIMIT 1;"""
+dicas = ["Some a quantidade por produto, ordene do maior para o menor e fique com a primeira linha."]
+
+[[exercicio]]
+codigo = "sql-janela-1"
+conteudo = "Avançado"
+nivel = 3
+titulo = "Posição dentro da categoria"
+enunciado = "Mostre a categoria, o nome, o preço e a posição de cada produto dentro da categoria dele. O mais caro é o 1."
+usar = "OVER"
+solucao = """
+SELECT categoria, nome, preco,
+       ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY preco DESC) AS posicao
+  FROM produtos;"""
+dicas = ["Função de janela calcula olhando as linhas vizinhas, sem juntar tudo em uma linha como o GROUP BY.", "ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...). PARTITION BY diz onde a contagem recomeça."]
+
+[[exercicio]]
+codigo = "sql-janela-2"
+conteudo = "Avançado"
+nivel = 3
+titulo = "Total acumulado"
+enunciado = "Para cada pedido entregue, mostre o dia, o valor do pedido e o total acumulado até aquele dia. Ordene pelo dia."
+ordem = true
+usar = "OVER"
+solucao = """
+SELECT dia, valor, SUM(valor) OVER (ORDER BY dia) AS acumulado
+  FROM (SELECT pedidos.dia AS dia, SUM(itens.quantidade * itens.preco) AS valor
+          FROM pedidos JOIN itens ON itens.pedido_id = pedidos.id
+         WHERE pedidos.situacao = 'entregue'
+         GROUP BY pedidos.id, pedidos.dia)
+ ORDER BY dia;"""
+dicas = ["Comece pela consulta que dá o dia e o valor de cada pedido entregue.", "Ponha essa consulta no FROM, entre parênteses, e por fora use SUM(valor) OVER (ORDER BY dia)."]
+
+[[exercicio]]
+codigo = "sql-treino-1"
+conteudo = "Treino de 45 min"
+nivel = 2
+titulo = "Treino 1: total de cada cliente"
+enunciado = "Mostre o nome de todos os clientes e quanto cada um gastou em pedidos entregues. Quem não gastou nada aparece com 0. Ordene do maior gasto para o menor e, no empate, pelo nome."
+ordem = true
+solucao = """
+SELECT clientes.nome, COALESCE(SUM(itens.quantidade * itens.preco), 0) AS total
+  FROM clientes
+  LEFT JOIN pedidos ON pedidos.cliente_id = clientes.id AND pedidos.situacao = 'entregue'
+  LEFT JOIN itens ON itens.pedido_id = pedidos.id
+ GROUP BY clientes.id, clientes.nome
+ ORDER BY total DESC, clientes.nome;"""
+dicas = ["São dois LEFT JOIN, para ninguém sumir.", "Se a situação for para o WHERE, quem não tem pedido some. Ponha essa condição no ON."]
+
+[[exercicio]]
+codigo = "sql-treino-2"
+conteudo = "Treino de 45 min"
+nivel = 3
+titulo = "Treino 2: acima da média do setor"
+enunciado = "Mostre o nome e o salário dos funcionários que ganham mais do que a média do próprio setor."
+solucao = """
+SELECT nome, salario FROM funcionarios AS f
+ WHERE salario > (SELECT AVG(salario) FROM funcionarios AS outro WHERE outro.setor_id = f.setor_id);"""
+dicas = ["É o mesmo desenho de “O mais caro de cada categoria”: a subconsulta olha para a linha de fora."]
+
+[[exercicio]]
+codigo = "sql-treino-3"
+conteudo = "Treino de 45 min"
+nivel = 2
+titulo = "Treino 3: categoria que mais fatura"
+enunciado = "Mostre a categoria e o total vendido dela, contando todos os pedidos que não foram cancelados. Traga só a categoria com o maior total."
+solucao = """
+SELECT produtos.categoria, SUM(itens.quantidade * itens.preco) AS total
+  FROM itens
+  JOIN produtos ON produtos.id = itens.produto_id
+  JOIN pedidos ON pedidos.id = itens.pedido_id
+ WHERE pedidos.situacao <> 'cancelado'
+ GROUP BY produtos.categoria ORDER BY total DESC LIMIT 1;"""
+dicas = ["Cuidado: itens e produtos têm uma coluna preco. A do item é a que foi paga."]
+
+[[exercicio]]
+codigo = "sql-treino-4"
+conteudo = "Treino de 45 min"
+nivel = 2
+titulo = "Treino 4: pedidos com mais de um produto"
+enunciado = "Mostre o id do pedido, o nome do cliente e quantos produtos diferentes o pedido tem, só para pedidos com 2 produtos ou mais. Ordene pelo id do pedido."
+ordem = true
+solucao = """
+SELECT pedidos.id, clientes.nome, COUNT(*) AS produtos
+  FROM pedidos
+  JOIN clientes ON clientes.id = pedidos.cliente_id
+  JOIN itens ON itens.pedido_id = pedidos.id
+ GROUP BY pedidos.id, clientes.nome
+HAVING COUNT(*) >= 2
+ ORDER BY pedidos.id;"""
+dicas = ["Cada linha de itens é um produto diferente daquele pedido, então basta contar as linhas."]
+
+[[exercicio]]
+codigo = "sql-treino-5"
+conteudo = "Treino de 45 min"
+nivel = 3
+titulo = "Treino 5: último pedido de cada cliente"
+enunciado = "Mostre o nome do cliente, o dia e a situação do pedido mais recente dele. Quem nunca pediu fica de fora."
+solucao = """
+SELECT clientes.nome, pedidos.dia, pedidos.situacao
+  FROM pedidos JOIN clientes ON clientes.id = pedidos.cliente_id
+ WHERE pedidos.dia = (SELECT MAX(dia) FROM pedidos AS outro WHERE outro.cliente_id = pedidos.cliente_id);"""
+dicas = ["O mais recente é o de maior dia: MAX(dia) entre os pedidos daquele cliente.", "Também dá para numerar com ROW_NUMBER() e ficar com a posição 1."]

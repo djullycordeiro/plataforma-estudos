@@ -1,0 +1,663 @@
+{
+  "conferido_em": "2026-12-26",
+  "comece_por": [
+    {"codigo": "kaggle-pandas", "motivo": "prioridade alta, curto e ainda sem trilha aqui"},
+    {"codigo": "git-branching", "motivo": "prioridade média, em português e em níveis curtos"},
+    {"codigo": "linux-unhatched", "motivo": "prioridade média, em português e base para o que vem depois"}
+  ],
+  "areas": [
+    {
+      "nome": "Banco de Dados",
+      "cursos": [
+        {
+          "codigo": "ms-sql",
+          "nome": "Consultar e modificar dados com Transact-SQL",
+          "plataforma": "Microsoft Learn",
+          "link": "https://learn.microsoft.com/pt-br/training/paths/get-started-querying-with-transact-sql/",
+          "resumo": "Seis módulos de leitura, com perguntas no fim de cada um. Transact-SQL é o SQL dos bancos da Microsoft: a base é a mesma dos outros bancos, e algumas palavras mudam.",
+          "aprende": ["Escrever um SELECT, ordenar e filtrar", "Juntar tabelas com vários tipos de JOIN", "Usar uma consulta dentro de outra", "Usar funções e GROUP BY", "Inserir, atualizar e apagar dados"],
+          "antes": "Saber ler uma tabela, como a de uma planilha.",
+          "nivel": "iniciante",
+          "minutos": [345, 345],
+          "duracao": "5 h 45, em 6 módulos.",
+          "idioma": "português",
+          "preco": "Grátis.",
+          "selo": "sem certificado",
+          "certificado": "Não dá certificado. Quem termina ganha um troféu no perfil do Microsoft Learn.",
+          "prioridade": 1,
+          "por_causa_de": "SQL",
+          "por_que": "SQL é prioridade alta. O roteiro passa pelos mesmos assuntos da trilha de SQL daqui, com outras explicações e em outro banco. Serve de reforço e mostra o que muda de um banco para outro."
+        },
+        {
+          "codigo": "cs50-sql",
+          "nome": "CS50’s Introduction to Databases with SQL",
+          "plataforma": "Harvard",
+          "link": "https://cs50.harvard.edu/sql/",
+          "resumo": "Curso de banco de dados com aulas em vídeo, listas corrigidas pela internet e um projeto final. Começa no SQLite e termina com uma introdução a PostgreSQL e MySQL.",
+          "aprende": ["Consultar e relacionar tabelas", "Desenhar um banco do zero", "Gravar dados e criar visões", "Deixar consultas mais rápidas", "Entregar um projeto seu"],
+          "antes": "Nenhum curso anterior é exigido.",
+          "depois_de": ["ms-sql"],
+          "nivel": "iniciante",
+          "minutos": [2520, 8400],
+          "duracao": "7 semanas. O catálogo de Harvard calcula de 6 a 12 h por semana. A página de dúvidas do curso calcula de 10 a 20 h por semana, só de exercícios.",
+          "idioma": "inglês",
+          "preco": "Grátis no site do curso. Só o certificado verificado, do edX, é pago.",
+          "selo": "com certificado",
+          "certificado": "O certificado do CS50 é grátis para quem tira 70% ou mais em cada problema e no projeto final. O prazo desta edição é 30 de junho de 2027.",
+          "prioridade": 1,
+          "por_causa_de": "SQL",
+          "por_que": "É o passo depois da trilha de SQL daqui: além de consultar, você desenha um banco e termina com um projeto para mostrar. É longo, então combina com o semestre, um pouco por semana."
+        }
+      ]
+    },
+    {
+      "nome": "Dados",
+      "cursos": [
+        {
+          "codigo": "kaggle-pandas",
+          "nome": "Pandas",
+          "plataforma": "Kaggle Learn",
+          "link": "https://www.kaggle.com/learn/pandas",
+          "resumo": "Seis lições curtas sobre a biblioteca de tabelas do Python. Cada uma tem um exercício de código que roda no navegador.",
+          "aprende": ["Criar, ler e gravar tabelas", "Escolher linhas e colunas", "Resumir, agrupar e ordenar", "Tratar tipos e valores que faltam", "Renomear e juntar tabelas"],
+          "antes": "Python básico.",
+          "nivel": "iniciante",
+          "minutos": [240, 240],
+          "duracao": "4 h, na estimativa da Kaggle.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "com certificado",
+          "certificado": "Certificado grátis da Kaggle para quem conclui o curso.",
+          "prioridade": 1,
+          "por_causa_de": "Python para dados",
+          "por_que": "Pandas é prioridade alta e ainda não tem trilha aqui. O curso é curto, prático e usa ideias que você vê em SQL: filtrar, agrupar e juntar tabelas."
+        },
+        {
+          "codigo": "khan-estatistica",
+          "nome": "Estatística e probabilidade",
+          "plataforma": "Khan Academy",
+          "link": "https://pt.khanacademy.org/math/statistics-probability",
+          "resumo": "Estatística do começo até testes de hipótese e regressão, com exercícios e um teste no fim de cada unidade.",
+          "aprende": ["Resumir dados com média, mediana e dispersão", "Contar casos e calcular probabilidades", "Entender distribuições e amostras", "Ler um intervalo de confiança e um teste de hipótese", "Relacionar duas medidas com regressão"],
+          "antes": "A página não pede nada. Matemática do ensino médio basta para começar.",
+          "nivel": "iniciante",
+          "minutos": null,
+          "tamanho": "16 unidades",
+          "duracao": "A página não diz as horas. São 16 unidades e 152 habilidades.",
+          "idioma": "português",
+          "preco": "Grátis.",
+          "selo": "sem certificado",
+          "certificado": "A Khan Academy não dá certificado de curso.",
+          "prioridade": 2,
+          "por_causa_de": "Estatística",
+          "por_que": "Estatística é prioridade média e é a base para ler dados e entender como um modelo aprende. Não precisa ser inteiro: comece pelas unidades 3, 7 e 9, que são resumir dados, probabilidade e variáveis aleatórias."
+        },
+        {
+          "codigo": "ms-power-bi",
+          "nome": "Preparar e visualizar dados com o Microsoft Power BI",
+          "plataforma": "Microsoft Learn",
+          "link": "https://learn.microsoft.com/pt-br/training/paths/prepare-visualize-data-power-bi/",
+          "resumo": "Sete módulos que vão da conexão com uma planilha ou um banco até um relatório em que dá para clicar e filtrar.",
+          "aprende": ["Trazer dados do Excel e de bancos", "Limpar e transformar dados com o Power Query", "Montar o modelo que liga as tabelas", "Desenhar relatórios fáceis de ler"],
+          "antes": "Noções de análise de dados. Saber usar uma planilha ajuda.",
+          "nivel": "iniciante",
+          "minutos": [491, 491],
+          "duracao": "8 h 11, em 7 módulos.",
+          "idioma": "português",
+          "preco": "Grátis.",
+          "selo": "sem certificado",
+          "certificado": "Não dá certificado. Quem termina ganha um troféu no perfil do Microsoft Learn.",
+          "prioridade": 3,
+          "por_causa_de": "Excel e Power BI",
+          "por_que": "Excel e Power BI têm prioridade baixa. Deixe para depois de SQL e de Pandas: com os dois, fica claro o que o Power BI faz por trás de cada botão."
+        },
+        {
+          "codigo": "aws-dados",
+          "nome": "AWS SimuLearn: Data Analytics",
+          "plataforma": "AWS Skill Builder",
+          "link": "https://skillbuilder.aws/learning-plan/SPAH27CQ2M/aws-simulearn-data-analytics-portugus/Y1FRDZT9BX",
+          "resumo": "São 23 atividades de 1 hora. Em cada uma, um cliente simulado conta um problema, você propõe a solução e depois monta tudo em um ambiente de verdade da AWS. O texto está em português; a conversa com o cliente, por enquanto, é só em inglês.",
+          "aprende": ["Guardar dados brutos em um data lake, um depósito de arquivos feito para análise", "Consultar esses arquivos com SQL", "Automatizar a limpeza e a carga dos dados (ETL)", "Receber dados que chegam o tempo todo", "Montar um painel com os resultados"],
+          "antes": "A página não pede nada, e as primeiras atividades são de base. Saber SQL ajuda nas consultas.",
+          "depois_de": ["aws-practitioner"],
+          "nivel": "iniciante",
+          "minutos": [1380, 1380],
+          "duracao": "23 h, em 23 atividades.",
+          "idioma": "português",
+          "acesso": "na assinatura",
+          "preco": "Na assinatura do Skill Builder: US$ 29 por mês ou US$ 449 por ano. Sete das 23 atividades são grátis.",
+          "selo": "com selo digital",
+          "certificado": "Selo digital da AWS, pela Credly, para quem termina as 23 atividades.",
+          "prioridade": null,
+          "por_causa_de": "dados",
+          "por_que": "Mostra o caminho inteiro de um dado em uma empresa: chegar, ser limpo, guardado, consultado e virar painel. Usa o SQL da trilha daqui, e cada atividade cabe em uma hora."
+        }
+      ]
+    },
+    {
+      "nome": "Inteligência Artificial",
+      "cursos": [
+        {
+          "codigo": "kaggle-ml",
+          "nome": "Intro to Machine Learning",
+          "plataforma": "Kaggle Learn",
+          "link": "https://www.kaggle.com/learn/intro-to-machine-learning",
+          "resumo": "Sete lições para montar os primeiros modelos que aprendem com dados, em Python, com a biblioteca scikit-learn.",
+          "aprende": ["Como um modelo aprende com exemplos", "Olhar os dados antes de começar", "Medir o erro de um modelo", "Evitar que ele só decore os exemplos", "Melhorar o resultado com florestas aleatórias"],
+          "antes": "Python básico.",
+          "depois_de": ["kaggle-pandas"],
+          "nivel": "iniciante",
+          "minutos": [180, 180],
+          "duracao": "3 h, na estimativa da Kaggle.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "com certificado",
+          "certificado": "Certificado grátis da Kaggle para quem conclui o curso.",
+          "prioridade": 1,
+          "por_causa_de": "Python para dados",
+          "por_que": "É o jeito mais curto de usar a scikit-learn, que está na prioridade alta. Serve também de teste: em 3 horas você descobre se quer ir mais fundo em inteligência artificial."
+        },
+        {
+          "codigo": "google-mlcc",
+          "nome": "Machine Learning Crash Course",
+          "plataforma": "Google",
+          "link": "https://developers.google.com/machine-learning/crash-course?hl=pt-br",
+          "resumo": "Doze módulos do Google sobre como os modelos funcionam, com textos curtos, gráficos em que dá para mexer e exercícios de programação.",
+          "aprende": ["Regressão linear e logística", "Classificar e medir os acertos", "Preparar números e categorias para um modelo", "O que é uma rede neural", "O que são os grandes modelos de linguagem"],
+          "antes": "Álgebra, estatística básica, Python, NumPy e Pandas.",
+          "depois_de": ["kaggle-ml"],
+          "nivel": "intermediário",
+          "minutos": [800, 800],
+          "duracao": "13 h 20, somando a estimativa de cada módulo.",
+          "idioma": "português",
+          "preco": "Grátis.",
+          "selo": "com selo digital",
+          "certificado": "Cada módulo dá um selo no perfil de desenvolvedor do Google. A página não fala em certificado do curso inteiro.",
+          "prioridade": null,
+          "por_causa_de": "Inteligência Artificial",
+          "por_que": "É o passo depois do curso da Kaggle. Lá você usa os modelos; aqui entende por que eles funcionam. Como pede estatística e Pandas, venha depois deles."
+        },
+        {
+          "codigo": "aws-ia",
+          "nome": "AWS SimuLearn: AI Practitioner",
+          "plataforma": "AWS Skill Builder",
+          "link": "https://skillbuilder.aws/learning-plan/3HCD821CNZ/aws-simulearn-ai-practitioner-portugus/V48Y6KYC31",
+          "resumo": "Dez atividades de 1 hora sobre IA generativa, a que escreve textos e código. Um cliente simulado conta um problema e você monta a solução em um ambiente de verdade da AWS. O texto está em português; a conversa com o cliente, por enquanto, é só em inglês.",
+          "aprende": ["Experimentar vários modelos de linguagem no Amazon Bedrock", "Montar um assistente que responde a partir de documentos", "Pôr limites no que um assistente pode responder", "Gerar e entender código com ajuda de IA"],
+          "antes": "A página não pede nada. As duas primeiras atividades são a base de nuvem.",
+          "nivel": "iniciante",
+          "minutos": [600, 600],
+          "duracao": "10 h, em 10 atividades.",
+          "idioma": "português",
+          "preco": "Grátis com a conta comum do Skill Builder.",
+          "selo": "com selo digital",
+          "certificado": "Selo digital da AWS, pela Credly, para quem termina as 10 atividades. A certificação AWS Certified AI Practitioner é outra coisa: uma prova de US$ 100, com versão em português. O simulado completo dela fica na assinatura do Skill Builder.",
+          "prioridade": null,
+          "por_causa_de": "Inteligência Artificial",
+          "por_que": "Os cursos da Kaggle e do Google ensinam como um modelo aprende. Este mostra o outro lado: usar um modelo pronto para montar um assistente. É curto, prático e em português."
+        }
+      ]
+    },
+    {
+      "nome": "Desenvolvimento",
+      "cursos": [
+        {
+          "codigo": "fcc-algoritmos",
+          "nome": "Data Structures and Algorithms with Python",
+          "plataforma": "freeCodeCamp",
+          "link": "https://www.freecodecamp.org/learn/algorithms-and-data-structures/",
+          "resumo": "Etapas curtas de código no navegador, corrigidas na hora, com perguntas e projetos no meio do caminho.",
+          "aprende": ["Comparar soluções com a notação Big O", "Escrever buscas e ordenações", "Usar estruturas lineares e não lineares", "Resolver problemas com recursão", "Começar em programação dinâmica"],
+          "antes": "Python básico.",
+          "nivel": "intermediário",
+          "minutos": null,
+          "tamanho": "284 etapas",
+          "duracao": "A página não diz as horas. São 284 etapas curtas.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "com certificado",
+          "certificado": "Certificação grátis, com um exame no fim.",
+          "prioridade": 1,
+          "por_causa_de": "Algoritmos",
+          "por_que": "Algoritmos é prioridade alta, e aqui você escreve código desde a primeira etapa. Combina com a trilha daqui: leia a aula neste site e use as etapas do mesmo assunto como treino a mais."
+        },
+        {
+          "codigo": "git-branching",
+          "nome": "Learn Git Branching",
+          "plataforma": "projeto aberto",
+          "link": "https://learngitbranching.js.org/?locale=pt_BR",
+          "resumo": "Um jogo em níveis: você digita comandos de Git e vê o desenho do projeto mudar.",
+          "aprende": ["O que é um commit e uma ramificação (branch)", "Juntar trabalhos com merge e com rebase", "Desfazer mudanças", "Enviar e receber mudanças de um repositório remoto"],
+          "antes": "Nada. Quem já sabe o básico pode ir direto aos níveis avançados.",
+          "nivel": "iniciante",
+          "minutos": null,
+          "tamanho": "em níveis",
+          "duracao": "A página não diz as horas. São níveis curtos, para fazer aos poucos.",
+          "idioma": "português",
+          "preco": "Grátis, sem criar conta.",
+          "selo": "sem certificado",
+          "certificado": "Não dá certificado.",
+          "prioridade": 2,
+          "por_causa_de": "Git",
+          "por_que": "Git é prioridade média, e ver o desenho ajuda a entender o que cada comando faz. Faça antes de pôr um projeto seu no GitHub."
+        },
+        {
+          "codigo": "github-intro",
+          "nome": "Introduction to GitHub",
+          "plataforma": "GitHub Skills",
+          "link": "https://github.com/skills/introduction-to-github",
+          "resumo": "Um exercício guiado dentro do próprio GitHub, do primeiro commit ao primeiro pull request, que é o pedido para juntar o seu trabalho ao projeto.",
+          "aprende": ["Criar uma ramificação e gravar um commit", "Abrir e juntar um pull request", "Escrever a apresentação do seu perfil"],
+          "antes": "Só uma conta no GitHub.",
+          "depois_de": ["git-branching"],
+          "nivel": "iniciante",
+          "minutos": [60, 60],
+          "tamanho": "até 1 h",
+          "duracao": "Menos de 1 hora, segundo a página.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "sem certificado",
+          "certificado": "Não dá certificado. O que fica é o texto de apresentação no seu perfil.",
+          "prioridade": 2,
+          "por_causa_de": "Git",
+          "por_que": "Mostra como se trabalha em equipe em um projeto de código. Vem logo depois do Learn Git Branching, e com ele o seu perfil do GitHub já fica apresentado."
+        },
+        {
+          "codigo": "missing-semester",
+          "nome": "The Missing Semester of Your CS Education",
+          "plataforma": "MIT",
+          "link": "https://missing.csail.mit.edu/",
+          "resumo": "Nove aulas sobre as ferramentas que todo curso de computação usa e quase nenhum ensina: terminal, editor, depuração, Git e entrega de código.",
+          "aprende": ["Trabalhar bem no terminal", "Achar a causa de um erro e o que deixa um programa lento", "Controlar versões com Git", "Empacotar e entregar código", "Escrever código fácil de manter"],
+          "antes": "A página não pede nada. Já saber programar em alguma linguagem ajuda.",
+          "nivel": "intermediário",
+          "minutos": null,
+          "tamanho": "9 aulas",
+          "duracao": "A página não diz as horas. São 9 aulas em vídeo, com texto e exercícios.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "sem certificado",
+          "certificado": "A página não fala em certificado.",
+          "prioridade": 2,
+          "por_causa_de": "Linux e redes",
+          "por_que": "Vai além do Linux Unhatched e do Learn Git Branching: mostra como depurar, medir e entregar código, que é o dia a dia de quem desenvolve. Dá para ver só as aulas que interessam."
+        },
+        {
+          "codigo": "fcc-web",
+          "nome": "Web Design with HTML, CSS, and JavaScript",
+          "plataforma": "freeCodeCamp",
+          "link": "https://www.freecodecamp.org/learn/html-css-javascript/",
+          "resumo": "HTML, CSS e JavaScript em etapas curtas, com laboratórios em que você monta páginas inteiras.",
+          "aprende": ["Estruturar uma página com HTML", "Fazer páginas que todos conseguem usar", "Cuidar do estilo e do layout com CSS", "Fazer a página reagir com JavaScript"],
+          "antes": "A página não pede nada.",
+          "nivel": "iniciante",
+          "minutos": [18000, 18000],
+          "tamanho": "umas 300 h",
+          "duracao": "O freeCodeCamp calcula umas 300 horas por certificação. Só o bloco de HTML tem 318 etapas curtas.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "com certificado",
+          "certificado": "Certificação grátis, com um exame no fim.",
+          "prioridade": 3,
+          "por_causa_de": "Web",
+          "por_que": "Web tem prioridade baixa, e não precisa terminar o curso: o bloco de HTML já ajuda a entender as páginas deste site, que você pode abrir e mudar."
+        },
+        {
+          "codigo": "aws-dev",
+          "nome": "Digital Classroom: Developing on AWS",
+          "plataforma": "AWS Skill Builder",
+          "link": "https://skillbuilder.aws/learn/WZKNRH56WF/digital-classroom--developing-on-aws-portugus/A79ZYY27PR",
+          "resumo": "Vídeos de instrutores da AWS, laboratórios e perguntas, no seu ritmo. Ao longo do curso, você constrói um aplicativo de exemplo na nuvem, do código até a publicação.",
+          "aprende": ["Dar a um programa só as permissões de que ele precisa", "Guardar arquivos e dados na nuvem com código em Python", "Criar funções que rodam sem você cuidar de um servidor", "Publicar uma API e controlar quem entra", "Acompanhar o aplicativo depois de publicado"],
+          "antes": "Programar em Python, Java ou .NET e conhecer os serviços principais da AWS.",
+          "depois_de": ["aws-practitioner"],
+          "nivel": "intermediário",
+          "minutos": [1440, 1440],
+          "duracao": "24 h, em 12 módulos e 7 laboratórios.",
+          "idioma": "português",
+          "acesso": "só no plano anual",
+          "preco": "Só no plano anual do Skill Builder, de US$ 449. O plano mensal não inclui.",
+          "selo": "sem certificado",
+          "certificado": "A página não fala em certificado.",
+          "prioridade": null,
+          "por_causa_de": "desenvolvimento",
+          "por_que": "Quase todos os laboratórios têm versão em Python, e no fim você montou um aplicativo inteiro e sabe explicar cada parte. É longo e de nível intermediário: venha depois da trilha de Algoritmos daqui e da base de nuvem."
+        }
+      ]
+    },
+    {
+      "nome": "Redes e Linux",
+      "cursos": [
+        {
+          "codigo": "linux-unhatched",
+          "nome": "Linux Unhatched",
+          "plataforma": "Cisco Networking Academy",
+          "link": "https://www.netacad.com/courses/linux-unhatched",
+          "resumo": "Uma introdução ao Linux pela linha de comando, passo a passo, com atividades em uma máquina virtual.",
+          "aprende": ["Andar pelas pastas e mexer em arquivos pelo terminal", "Procurar um texto dentro de arquivos", "Juntar comandos repetidos em um script", "Ver a configuração de rede", "Entender usuários e permissões"],
+          "antes": "A página não pede nada.",
+          "nivel": "iniciante",
+          "minutos": [480, 480],
+          "duracao": "8 h.",
+          "idioma": "português",
+          "preco": "Grátis.",
+          "selo": "com selo digital",
+          "certificado": "Selo digital grátis. Na maioria dos cursos da Cisco, ele sai para quem passa na avaliação final.",
+          "prioridade": 2,
+          "por_causa_de": "Linux e redes",
+          "por_que": "Linux tem prioridade média e aparece em quase tudo que vem depois: Docker, nuvem e segurança. O curso é curto, prático e em português."
+        },
+        {
+          "codigo": "redes-cisco",
+          "nome": "Networking Basics",
+          "plataforma": "Cisco Networking Academy",
+          "link": "https://www.netacad.com/courses/networking-basics",
+          "resumo": "Como os computadores conversam: do cabo e do wi-fi ao endereço IP, ao roteador e aos protocolos. São 17 módulos e 13 laboratórios.",
+          "aprende": ["Montar uma rede pequena", "Endereços IPv4 e IPv6, e como eles são distribuídos", "O caminho de uma mensagem de uma rede a outra", "A diferença entre TCP e UDP", "Testar uma rede que não funciona"],
+          "antes": "A página não pede nada.",
+          "nivel": "iniciante",
+          "minutos": [1320, 1320],
+          "duracao": "22 h.",
+          "idioma": "português",
+          "preco": "Grátis.",
+          "selo": "com selo digital",
+          "certificado": "Selo digital grátis. Na maioria dos cursos da Cisco, ele sai para quem passa na avaliação final.",
+          "prioridade": 2,
+          "por_causa_de": "Linux e redes",
+          "por_que": "Completa o assunto Linux e redes, de prioridade média, e é a base de nuvem, DevOps e cibersegurança. Também conta para a trilha grátis de analista júnior de cibersegurança da Cisco."
+        }
+      ]
+    },
+    {
+      "nome": "QA",
+      "cursos": [
+        {
+          "codigo": "tau-pytest",
+          "nome": "Introduction to pytest",
+          "plataforma": "Test Automation University",
+          "link": "https://testautomationu.applitools.com/pytest-tutorial/",
+          "resumo": "Doze capítulos curtos em vídeo sobre testes automáticos em Python, do primeiro teste até testar uma API e uma página.",
+          "aprende": ["Escrever e rodar testes com o pytest", "Testar vários casos com o mesmo código", "Preparar o cenário de um teste com fixtures", "Testar uma API e uma página da internet"],
+          "antes": "Python básico.",
+          "nivel": "iniciante",
+          "minutos": [90, 90],
+          "duracao": "1 h 30, em 12 capítulos. O curso é de 2020, então algum detalhe pode ter mudado.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "com selo digital",
+          "certificado": "Com uma conta grátis, responder às perguntas dá créditos e um selo no perfil. Certificado de conclusão, a página do curso não confirma.",
+          "prioridade": 2,
+          "por_causa_de": "Testes de software",
+          "por_que": "Testes com pytest são prioridade média, e este curso cabe em uma tarde. Os testes deste site usam o pytest: depois do curso, abra a pasta “testes” do projeto e leia um arquivo."
+        }
+      ]
+    },
+    {
+      "nome": "AWS e Cloud",
+      "cursos": [
+        {
+          "codigo": "aws-educate",
+          "nome": "AWS Educate",
+          "plataforma": "AWS",
+          "link": "https://aws.amazon.com/education/awseducate/",
+          "resumo": "Cursos curtos e laboratórios em que você usa a nuvem da AWS de verdade.",
+          "aprende": ["Guardar arquivos e publicar uma página no S3", "Criar um computador na nuvem com o EC2", "Montar uma rede segura com a VPC", "Abrir um banco de dados no RDS e ligar um site a ele"],
+          "antes": "Nada. Basta ter 13 anos e um e-mail.",
+          "nivel": "iniciante",
+          "minutos": null,
+          "tamanho": "laboratórios",
+          "duracao": "A página não diz as horas. São laboratórios separados, para fazer um de cada vez.",
+          "idioma": "inglês",
+          "preco": "Grátis, sem cartão de crédito.",
+          "selo": "com selo digital",
+          "certificado": "Selos digitais, que dá para compartilhar.",
+          "prioridade": null,
+          "por_causa_de": "nuvem",
+          "por_que": "É o começo mais seguro na nuvem: como não pede cartão, não há susto com cobrança. Faça primeiro os laboratórios Storage e Compute."
+        },
+        {
+          "codigo": "aws-practitioner",
+          "nome": "AWS Cloud Practitioner Essentials",
+          "plataforma": "AWS Skill Builder",
+          "link": "https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials-portugus/V1ZR7QAGKS",
+          "resumo": "O curso oficial de base da AWS: o que é a nuvem, os serviços principais, segurança, preço e arquitetura.",
+          "aprende": ["O que é nuvem e como a AWS se organiza pelo mundo", "Para que serve cada serviço principal", "O que é papel da AWS e o que é seu na segurança", "Como a cobrança funciona"],
+          "antes": "Noções gerais de informática. É o nível mais básico do catálogo.",
+          "depois_de": ["aws-educate"],
+          "nivel": "iniciante",
+          "minutos": [765, 765],
+          "duracao": "12 h 45, em 13 módulos.",
+          "idioma": "português",
+          "preco": "Grátis com a conta comum do Skill Builder. A prova de certificação é paga: US$ 100.",
+          "selo": "prova paga à parte",
+          "certificado": "O curso prepara para a prova AWS Certified Cloud Practitioner, que custa US$ 100, tem versão em português e vale 3 anos. As páginas da AWS não dizem se o curso em si dá certificado.",
+          "prioridade": null,
+          "por_causa_de": "nuvem",
+          "por_que": "Dá o vocabulário para entender qualquer assunto de nuvem e é o caminho para a primeira certificação da AWS. Fica mais fácil depois de alguns laboratórios do AWS Educate."
+        },
+        {
+          "codigo": "aws-prova",
+          "nome": "Exam Prep Plan: AWS Certified Cloud Practitioner",
+          "plataforma": "AWS Skill Builder",
+          "link": "https://skillbuilder.aws/learning-plan/8UUCEZGNX4/exam-prep-plan-aws-certified-cloud-practitioner-clfc02--portugus/1FKNHGZFR3",
+          "resumo": "O plano oficial para a prova: um teste inicial, a revisão de cada parte em vídeo, questões comentadas e um simulado completo no fim. Está em português, menos os três laboratórios, que são em inglês.",
+          "aprende": ["Descobrir, com o teste inicial, o que ainda falta estudar", "Revisar as quatro partes da prova", "Treinar com mais de 225 questões no estilo dela", "Medir o resultado em um simulado com o mesmo tempo da prova"],
+          "antes": "O curso AWS Cloud Practitioner Essentials, que já vem dentro do plano.",
+          "depois_de": ["aws-practitioner"],
+          "nivel": "iniciante",
+          "minutos": [1175, 1940],
+          "duracao": "32 h 20 com o curso Essentials dentro, ou 19 h 35 para quem já fez o curso.",
+          "idioma": "português",
+          "acesso": "na assinatura",
+          "preco": "Os vídeos e um conjunto de 20 questões são grátis. O teste inicial, as questões de cada parte e o simulado pedem a assinatura do Skill Builder: US$ 29 por mês ou US$ 449 por ano. A prova custa US$ 100, fora da assinatura.",
+          "selo": "prova paga à parte",
+          "certificado": "O certificado vem da prova, não do plano. São 65 perguntas em 90 minutos, com versão em português, e ele vale 3 anos. Quem passa ganha 50% de desconto na prova seguinte.",
+          "prioridade": null,
+          "por_causa_de": "nuvem",
+          "por_que": "É o treino mais parecido com a prova, porque as questões são feitas pela própria AWS. Comece pelo teste inicial: o que você já acertar não precisa rever."
+        }
+      ]
+    },
+    {
+      "nome": "DevOps",
+      "cursos": [
+        {
+          "codigo": "docker-inicio",
+          "nome": "Get started with Docker containers",
+          "plataforma": "Docker",
+          "link": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/",
+          "resumo": "Quatro guias oficiais: o que é um contêiner, rodar o primeiro, guardar os dados dele e ligar dois com o Compose.",
+          "aprende": ["O que é um contêiner e para que serve", "Rodar um programa e abrir no navegador", "Guardar dados fora do contêiner", "Ligar um programa a um banco de dados com o Compose"],
+          "antes": "Usar o terminal. A página é para quem nunca usou Docker.",
+          "depois_de": ["linux-unhatched"],
+          "nivel": "iniciante",
+          "minutos": [77, 77],
+          "duracao": "1 h 17, somando os quatro guias.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "sem certificado",
+          "certificado": "A página não fala em certificado.",
+          "prioridade": 3,
+          "por_causa_de": "Docker e CI/CD",
+          "por_que": "Docker tem prioridade baixa, e o guia oficial cobre o básico em pouco mais de uma hora."
+        },
+        {
+          "codigo": "github-actions",
+          "nome": "Hello GitHub Actions",
+          "plataforma": "GitHub Skills",
+          "link": "https://github.com/skills/hello-github-actions",
+          "resumo": "Um exercício guiado para criar a primeira automação no GitHub: um programa que roda sozinho quando alguém abre um pull request.",
+          "aprende": ["O que é um fluxo de trabalho (workflow)", "Escrever o arquivo que diz o que ele faz", "Acompanhar a execução e ler o resultado"],
+          "antes": "Uma conta no GitHub e saber o que é um pull request.",
+          "depois_de": ["github-intro"],
+          "nivel": "iniciante",
+          "minutos": [30, 30],
+          "tamanho": "até 30 min",
+          "duracao": "Menos de 30 minutos, segundo a página.",
+          "idioma": "inglês",
+          "preco": "Grátis.",
+          "selo": "sem certificado",
+          "certificado": "Não dá certificado. O que fica é a automação no seu GitHub.",
+          "prioridade": 3,
+          "por_causa_de": "Docker e CI/CD",
+          "por_que": "É a primeira peça de CI/CD, o costume de testar e entregar código de forma automática. Com isso, o GitHub pode rodar os testes de um projeto seu a cada mudança."
+        },
+        {
+          "codigo": "aws-devops",
+          "nome": "DevOps Engineer Learning Plan",
+          "plataforma": "AWS Skill Builder",
+          "link": "https://skillbuilder.aws/learning-plan/FMP175FCDT/devops-engineer-learning-plan-includes-labs-portugus/ZBE2Q3YM7U",
+          "resumo": "Um curso de 1 hora sobre o que é DevOps e três laboratórios em um ambiente de verdade da AWS. No curso, a narração é em inglês, com legendas em português.",
+          "aprende": ["O que é DevOps e que costumes ele pede de uma equipe", "Guardar código em um repositório Git na AWS", "Criar uma rede a partir de um arquivo de texto, com o CloudFormation", "Publicar um site e mudar os servidores dele pelo mesmo arquivo"],
+          "antes": "A página não pede nada, mas os laboratórios usam Git, Linux e redes.",
+          "depois_de": ["git-branching", "aws-practitioner"],
+          "nivel": "iniciante",
+          "minutos": [300, 300],
+          "duracao": "5 h: 1 h de curso e 4 h de laboratórios.",
+          "idioma": "português",
+          "acesso": "na assinatura",
+          "preco": "O curso é grátis. Os três laboratórios pedem a assinatura do Skill Builder: US$ 29 por mês ou US$ 449 por ano.",
+          "selo": "sem certificado",
+          "certificado": "A página não fala em certificado.",
+          "prioridade": 3,
+          "por_causa_de": "Docker e CI/CD",
+          "por_que": "Mostra uma ideia que os outros dois cursos não mostram: descrever redes e servidores em um arquivo, e deixar que a AWS monte tudo a partir dele. A prioridade é baixa, mas são só 5 horas."
+        }
+      ]
+    },
+    {
+      "nome": "Cibersegurança",
+      "cursos": [
+        {
+          "codigo": "cisco-ciber",
+          "nome": "Introduction to Cybersecurity",
+          "plataforma": "Cisco Networking Academy",
+          "link": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+          "resumo": "O que a área protege, como os ataques acontecem e como pessoas e organizações se defendem. São 5 módulos e 7 laboratórios.",
+          "aprende": ["As ameaças e as falhas mais comuns", "Proteger os seus próprios dados", "Como uma organização se defende", "Que carreiras existem na área"],
+          "antes": "A página não pede nada.",
+          "nivel": "iniciante",
+          "minutos": [360, 360],
+          "duracao": "6 h.",
+          "idioma": "português",
+          "preco": "Grátis.",
+          "selo": "com selo digital",
+          "certificado": "Selo digital grátis. Na maioria dos cursos da Cisco, ele sai para quem passa na avaliação final.",
+          "prioridade": 3,
+          "por_causa_de": "Segurança",
+          "por_que": "Segurança tem prioridade baixa. Em 6 horas você descobre se quer seguir na área, e o curso já conta para a trilha grátis de analista júnior da Cisco."
+        },
+        {
+          "codigo": "aws-seguranca",
+          "nome": "AWS SimuLearn: Security",
+          "plataforma": "AWS Skill Builder",
+          "link": "https://skillbuilder.aws/learning-plan/AR28UGZCBH/aws-simulearn-security-portugus/MFP7HNE14J",
+          "resumo": "São 25 atividades de 1 hora. Em cada uma, um cliente simulado conta um problema de segurança, você propõe a solução e depois monta tudo em um ambiente de verdade da AWS. O texto está em português; a conversa com o cliente, por enquanto, é só em inglês.",
+          "aprende": ["Dar a cada pessoa e a cada programa só o acesso de que precisa", "Proteger dados com criptografia e guardar senhas fora do código", "Juntar e ler os registros (logs) de uma aplicação", "Responder a um incidente", "Proteger um site e uma API"],
+          "antes": "A página não pede nada, e as seis primeiras atividades são de base.",
+          "depois_de": ["cisco-ciber", "aws-practitioner"],
+          "nivel": "iniciante",
+          "minutos": [1500, 1500],
+          "duracao": "25 h, em 25 atividades.",
+          "idioma": "português",
+          "acesso": "na assinatura",
+          "preco": "Na assinatura do Skill Builder: US$ 29 por mês ou US$ 449 por ano. Seis das 25 atividades são grátis.",
+          "selo": "com selo digital",
+          "certificado": "Selo digital da AWS, pela Credly, para quem termina as 25 atividades.",
+          "prioridade": 3,
+          "por_causa_de": "Segurança",
+          "por_que": "Segurança tem prioridade baixa, então comece pelo curso da Cisco. Se a área interessar, este é o lado prático: acesso, registros e resposta a incidentes, que são assuntos de um centro de operações de segurança (SOC). Seis atividades são as mesmas da trilha Data Analytics."
+        }
+      ]
+    }
+  ],
+  "aws": [
+    {
+      "nome": "Conta grátis do Skill Builder",
+      "link": "https://skillbuilder.aws/subscriptions",
+      "texto": "Mais de 900 cursos, os laboratórios de base e duas trilhas do SimuLearn com selo: Cloud Practitioner e AI Practitioner."
+    },
+    {
+      "nome": "Assinatura do Skill Builder",
+      "link": "https://aws.amazon.com/training/faqs/",
+      "texto": "US$ 29 por mês ou US$ 449 por ano. Abre todos os laboratórios, o SimuLearn inteiro e os simulados das provas. Só o plano anual abre as Digital Classrooms. As provas ficam de fora. Ela renova sozinha, e dá para cancelar a renovação quando quiser."
+    },
+    {
+      "nome": "AWS Educate",
+      "link": "https://aws.amazon.com/education/awseducate/",
+      "texto": "Aberto a qualquer pessoa, sem provar matrícula. Cursos curtos, laboratórios e selos, tudo grátis e sem cartão."
+    },
+    {
+      "nome": "Student Rewards",
+      "link": "https://builder.aws.com/student-rewards",
+      "texto": "Para quem comprova matrícula no ensino superior e completa o perfil: 1 ano de Skill Builder sem pagar. Selos do Builder Center viram créditos e, com 21 deles, um voucher de US$ 100 para certificação, que é o preço da prova Cloud Practitioner."
+    },
+    {
+      "nome": "AWS Academy",
+      "link": "https://aws.amazon.com/training/awsacademy/",
+      "texto": "Só entra quem estuda em uma instituição participante, em turma aberta por ela. O estudante ganha 12 meses da assinatura do Skill Builder."
+    },
+    {
+      "nome": "A prova Cloud Practitioner",
+      "link": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+      "texto": "Custa US$ 100, com ou sem assinatura. São 65 perguntas em 90 minutos, com versão em português, e o certificado vale 3 anos."
+    }
+  ],
+  "fora": [
+    {
+      "nome": "As outras Digital Classrooms da AWS",
+      "link": "https://skillbuilder.aws/search?searchText=digital%20classroom&page=1&pageSize=50&languageCode=pt-BR",
+      "texto": "São 16 em português, nenhuma de nível iniciante, e dez delas têm 24 horas. Entrou só a de desenvolvimento, que tem laboratórios em Python."
+    },
+    {
+      "nome": "AWS Cloud Quest",
+      "link": "https://skillbuilder.aws/learn/ZZHVPSPF2S/aws-cloud-quest-data-analytics/X3JTPZE1FP",
+      "texto": "As mesmas áreas do SimuLearn, em forma de jogo e também com selo. Data Analytics tem 23 horas nos dois. Fazer os dois é repetir: se preferir jogo, troque um pelo outro."
+    },
+    {
+      "nome": "SimuLearn: Cloud Practitioner",
+      "link": "https://skillbuilder.aws/learning-plan/EKHCUEWUUC/aws-simulearn-cloud-practitioner-portugus/PBE49S31TS",
+      "texto": "Grátis, em português, com selo e 12 horas. Ficou de fora porque 7 das 12 atividades são as mesmas da trilha Data Analytics, que vai mais longe."
+    },
+    {
+      "nome": "A prova AWS Certified Data Engineer",
+      "link": "https://aws.amazon.com/certification/certified-data-engineer-associate/",
+      "texto": "É a certificação da AWS mais ligada a dados, mas foi pensada para quem tem de 2 a 3 anos de experiência na área, e custa US$ 150. Comece pela Cloud Practitioner."
+    },
+    {
+      "nome": "Os cursos de SQL da Kaggle",
+      "link": "https://www.kaggle.com/learn",
+      "texto": "A própria Kaggle avisa que não cuida mais deles e que podem ter problemas. Para SQL, use a trilha daqui."
+    },
+    {
+      "nome": "CS50 de Inteligência Artificial, de Harvard",
+      "link": "https://cs50.harvard.edu/ai/",
+      "texto": "Grátis e muito completo, mas pede de 70 a 210 horas. Vale voltar a ele depois dos dois cursos de IA da lista."
+    },
+    {
+      "nome": "Introdução a DevOps, da Linux Foundation",
+      "link": "https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/",
+      "texto": "Grátis, com selo digital e até 12 horas, mas pede Linux intermediário e noções de rede. Volte a ele depois dos cursos de Linux e de redes."
+    },
+    {
+      "nome": "Trilha Junior Cybersecurity Analyst, da Cisco",
+      "link": "https://www.netacad.com/career-paths/cybersecurity",
+      "texto": "Grátis e em português, mas tem 120 horas. Dois cursos dela já estão na lista. Os outros valem se você escolher essa área."
+    },
+    {
+      "nome": "Certified in Cybersecurity, da ISC2",
+      "link": "https://www.isc2.org/landing/1mcc",
+      "texto": "A inscrição grátis no curso e na prova acabou em maio de 2026. Hoje a prova custa US$ 199."
+    },
+    {
+      "nome": "Coursera",
+      "link": "https://blog.coursera.org/introducing-courseras-new-course-preview-experience/",
+      "texto": "Desde agosto de 2025, sem pagar, quase todo curso mostra só o primeiro módulo. Existe ajuda financeira, pedida em cada curso."
+    },
+    {
+      "nome": "Google Skills, antes Cloud Skills Boost",
+      "link": "https://www.skills.google/subscriptions",
+      "texto": "O plano grátis dá 35 créditos por mês para os laboratórios. Ficou de fora porque o foco em nuvem, aqui, é a AWS."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{# A moldura de todas as páginas: fontes, menu e avisos. Cada tela preenche o bloco "corpo". #}
+{% from "partes/pecas.html" import codigo %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B090E">
+  <title>{% block nome %}Estudos{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icone.svg') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icone-celular.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Truculenta:opsz,wdth,wght@72,90,900&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+{% block topo %}
+<header class="topo">
+  {% set secao = secao or {'tarefas': 'semana', 'montar': 'semana', 'erros': 'exercicios', 'iphone': 'ajustes'}.get(request.blueprint, request.blueprint) %}
+  {% set telas = [('Hoje', 'hoje.inicio', 'hoje'), ('Semana', 'semana.ver', 'semana'), ('Biblioteca', 'biblioteca.lista', 'biblioteca'),
+                  ('Exercícios', 'exercicios.lista', 'exercicios'), ('Trilhas', 'trilhas.lista', 'trilhas'),
+                  ('Matérias', 'materias.lista', 'materias'), ('Cursos', 'cursos.lista', 'cursos'),
+                  ('Agenda', 'agenda.mes', 'agenda')] %}
+  {# No celular cabem quatro telas. As outras ficam em "Mais", que é um <details> e abre sem JavaScript. #}
+  <nav aria-label="Principal">
+    {% for nome, destino, tela in telas %}
+    <a href="{{ url_for(destino) }}"{% if loop.index > 4 %} class="resto"{% endif %}{% if secao == tela %} aria-current="page"{% endif %}>{{ nome }}</a>
+    {% endfor %}
+    <details class="mais-telas{% if secao == 'ajustes' or secao in telas[4:]|map(attribute=2) %} atual{% endif %}"><summary>Mais</summary>
+      <div>{% for nome, destino, tela in telas[4:] + [('Ajustes', 'ajustes.ver', 'ajustes')] %}<a href="{{ url_for(destino) }}"{% if secao == tela %} aria-current="page"{% endif %}>{{ nome }}</a>{% endfor %}</div>
+    </details>
+  </nav>
+  {% if config.EXEMPLO %}<span class="exemplo">dados de exemplo</span>{% endif %}
+  {% if sessao_aberta() and not em_foco %}<a class="botao menor ao-foco" href="{{ url_for('foco.ver') }}">Voltar ao foco</a>{% endif %}
+  <a class="botao vazado menor nova" href="{{ url_for('tarefas.nova') }}">Nova tarefa</a>
+  <a class="engrenagem" href="{{ url_for('ajustes.ver') }}" aria-label="Ajustes" title="Ajustes"{% if secao == 'ajustes' %} aria-current="page"{% endif %}>
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></a>
+</header>
+{% if endereco_novo() and not config.ENDERECO %}
+<div class="avisos"><div class="aviso"><p>O site agora fica em <a href="https://{{ endereco_novo() }}">{{ endereco_novo() }}</a>. O que você marcar aqui não vai para lá.</p></div></div>
+{% endif %}
+{% endblock %}
+{% with avisos = get_flashed_messages() %}
+{% if avisos %}
+<div class="avisos" role="status">
+  {% for aviso in avisos %}
+  <div class="aviso">
+    <p>{{ aviso.texto }}</p>
+    {% if aviso.desfazer %}
+    <form method="post" action="{{ url_for('semana.desfazer', numero=aviso.desfazer) }}">{{ codigo() }}<button class="texto">Desfazer</button></form>
+    {% elif aviso.lote %}
+    <form method="post" action="{{ url_for('montar.desfazer', lote=aviso.lote) }}">{{ codigo() }}<button class="texto">Desfazer</button></form>
+    {% endif %}
+    {% if aviso.acao %}<form method="post" action="{{ aviso.acao }}">{{ codigo() }}<button class="texto">{{ aviso.acao_nome }}</button></form>{% endif %}
+    {% if aviso.link %}<a href="{{ aviso.link }}">{{ aviso.link_nome }}</a>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+{% block corpo %}{% endblock %}
+</body>
+</html>

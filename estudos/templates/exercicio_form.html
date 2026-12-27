@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, titulo as titulo_grande %}
+{% from "partes/campos.html" import campo, texto, lista, aviso_de_erros %}
+{% block nome %}{{ 'Editar' if q else 'Nova' }} questão{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="folha">
+  {{ titulo_grande('Editar' if q else 'Nova', 'questão') }}
+  {% if escolher %}
+  <form class="filtro" method="get">
+    <label for="de">De qual matéria ou trilha?</label>
+    <select id="de" name="de" required>{% for valor, nome in origens %}<option value="{{ valor }}">{{ nome }}</option>{% endfor %}</select>
+    <button class="botao">Continuar</button>
+  </form>
+  {% else %}
+  {{ aviso_de_erros(erros) }}
+  <form method="post" class="formulario">
+    {{ codigo() }}
+    <input type="hidden" name="de" value="{{ de }}">
+    {{ campo('titulo', 'Título', campos, erros, classe='inteiro', maxlength=120, required=true, autofocus=not q, dica='Só ele é obrigatório. O resto dá para completar depois.') }}
+    <div class="inteiro">{{ texto('enunciado', 'Enunciado', campos, erros, linhas=6, dica='**negrito**, `código` e linha em branco para separar parágrafos.') }}</div>
+    <div class="inteiro">{{ texto('resposta', 'Resposta', campos, erros, linhas=2) }}</div>
+    <div class="inteiro">{{ texto('resolucao', 'Passo a passo', campos, erros, linhas=6) }}</div>
+    {% if conteudos %}
+    <fieldset class="inteiro marcar">
+      <legend>Assuntos</legend>
+      {% for c in conteudos %}
+      <div class="caixa"><input type="checkbox" id="c{{ c.id }}" name="conteudo" value="{{ c.id }}"{% if c.id in marcados %} checked{% endif %}><label for="c{{ c.id }}">{{ c.titulo }}</label></div>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+    <details class="inteiro"{% if q or erros %} open{% endif %}>
+      <summary>Mais detalhes</summary>
+      <div class="formulario">
+        {{ campo('origem', 'De onde veio', campos, erros, maxlength=120, dica='Livro, lista ou “criada”. Se for de prova, use os campos abaixo.') }}
+        {{ lista('nivel', 'Dificuldade', niveis.items(), campos, erros, vazio='Não sei ainda') }}
+        {% if disciplina %}
+        <div class="campo">
+          <label for="prova">Prova</label>
+          <select id="prova" name="prova"><option value="">Não é de prova</option>{% for p in provas %}<option value="{{ p.id }}"{% if campos.get('prova')|string == p.id|string %} selected{% endif %}>{{ p.avaliacao }}ª prova, {{ p.nome }}</option>{% endfor %}</select>
+          {% if erros.prova %}<span class="erro">{{ erros.prova }}</span>{% endif %}
+        </div>
+        {{ campo('numero', 'Número na prova', campos, erros, maxlength=10) }}
+        {{ campo('nova_prova', 'Ou cadastre outra prova', campos, erros, maxlength=40, dica='O semestre dela, como 2026.2.') }}
+        {{ lista('nova_avaliacao', 'Ela é a', [('1', '1ª prova'), ('2', '2ª prova')], campos, erros) }}
+        {% endif %}
+        <div class="inteiro">{{ texto('dicas', 'Dicas', campos, erros, dica='Uma por linha, da mais leve para a mais forte.') }}</div>
+        <div class="inteiro">{{ texto('aviso', 'Erro no gabarito ou no enunciado', campos, erros, linhas=2) }}</div>
+      </div>
+    </details>
+    <div class="acoes inteiro">
+      <button class="botao">Salvar</button>
+      <a class="botao vazado" href="{{ url_for('exercicios.ver', numero=q.id) if q else url_for('exercicios.lista', de=de) }}">Voltar</a>
+    </div>
+  </form>
+  {% endif %}
+</main>
+{% endblock %}

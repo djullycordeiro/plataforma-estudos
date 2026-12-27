@@ -1,0 +1,52 @@
+{# Campos de formulário. Todos mostram o recado de erro logo abaixo e guardam o que já foi digitado.
+   Atributos extras (min, max, required...) passam direto para a etiqueta. #}
+
+{% macro recado(nome, dica, erros) %}
+{% if erros.get(nome) %}<span class="erro" id="recado-{{ nome }}">{{ erros[nome] }}</span>
+{% elif dica %}<span class="dica" id="recado-{{ nome }}">{{ dica }}</span>{% endif %}
+{% endmacro %}
+
+{% macro _avisos(nome, dica, erros) %}{% if erros.get(nome) %} aria-invalid="true"{% endif %}{% if dica or erros.get(nome) %} aria-describedby="recado-{{ nome }}"{% endif %}{% endmacro %}
+
+{% macro campo(nome, rotulo, campos, erros, tipo='text', dica='', classe='') %}
+{% set valor = campos.get(nome) %}
+<div class="campo {{ classe }}">
+  <label for="{{ nome }}">{{ rotulo }}</label>
+  <input id="{{ nome }}" name="{{ nome }}" type="{{ tipo }}" value="{{ '' if valor is none else valor }}"{{ kwargs|xmlattr }}{{ _avisos(nome, dica, erros) }}>
+  {{ recado(nome, dica, erros) }}
+</div>
+{% endmacro %}
+
+{% macro texto(nome, rotulo, campos, erros, dica='', linhas=3) %}
+<div class="campo">
+  <label for="{{ nome }}">{{ rotulo }}</label>
+  <textarea id="{{ nome }}" name="{{ nome }}" rows="{{ linhas }}"{{ kwargs|xmlattr }}{{ _avisos(nome, dica, erros) }}>{{ campos.get(nome) or '' }}</textarea>
+  {{ recado(nome, dica, erros) }}
+</div>
+{% endmacro %}
+
+{# "opcoes" é uma lista de (valor, nome). #}
+{% macro lista(nome, rotulo, opcoes, campos, erros, vazio=None, dica='') %}
+{% set atual = '' if campos.get(nome) is none else campos.get(nome)|string %}
+<div class="campo">
+  <label for="{{ nome }}">{{ rotulo }}</label>
+  <select id="{{ nome }}" name="{{ nome }}"{{ _avisos(nome, dica, erros) }}>
+    {% if vazio is not none %}<option value="">{{ vazio }}</option>{% endif %}
+    {% for valor, texto in opcoes %}<option value="{{ valor }}"{% if valor|string == atual %} selected{% endif %}>{{ texto }}</option>{% endfor %}
+
+  </select>
+  {{ recado(nome, dica, erros) }}
+</div>
+{% endmacro %}
+
+{% macro caixa(nome, rotulo, campos, dica='') %}
+<div class="caixa">
+  <input id="{{ nome }}" name="{{ nome }}" type="checkbox" value="1"{% if campos.get(nome)|string == '1' %} checked{% endif %}{% if dica %} aria-describedby="recado-{{ nome }}"{% endif %}>
+  <label for="{{ nome }}">{{ rotulo }}</label>
+  {% if dica %}<span class="dica" id="recado-{{ nome }}">{{ dica }}</span>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro aviso_de_erros(erros) %}
+{% if erros %}<p class="erro resumo" role="alert">{{ 'Um campo precisa' if erros|length == 1 else erros|length ~ ' campos precisam' }} de ajuste. Nada foi salvo ainda.</p>{% endif %}
+{% endmacro %}

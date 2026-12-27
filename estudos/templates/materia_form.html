@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, titulo as titulo_grande %}
+{% from "partes/campos.html" import campo, texto, lista, caixa, aviso_de_erros %}
+{% block nome %}{{ 'Nova matéria' if nova else 'Editar matéria' }}{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="folha">
+  {{ titulo_grande('Nova' if nova else 'Editar', 'matéria') }}
+  {{ aviso_de_erros(erros) }}
+  <form method="post" class="formulario">
+    {{ codigo() }}
+    {{ campo('nome', 'Nome', campos, erros, maxlength=120, required=true, autofocus=nova) }}
+    {{ campo('apelido', 'Nome curto', campos, erros, maxlength=24, dica='O que aparece nos títulos. Exemplo: EDO.') }}
+    {{ campo('periodo', 'Período', campos, erros, maxlength=20, placeholder='2027.1') }}
+    {{ campo('carga_horaria', 'Carga horária', campos, erros, 'number', min=1, max=1000, inputmode='numeric') }}
+    {{ campo('professor', 'Professor(a)', campos, erros, maxlength=120) }}
+    {{ lista('situacao', 'Situação', [('prevista', 'Prevista'), ('cursando', 'Em curso')], campos, erros) }}
+    <fieldset class="inteiro">
+      <legend>Serve para</legend>
+      {{ caixa('faculdade', 'Faculdade', campos) }}
+      {{ caixa('estagio', 'Estágio', campos) }}
+      {{ caixa('mfp', 'Maratona', campos) }}
+      <p class="dica">Se faltar tempo, o que serve a mais objetivos é cortado por último.</p>
+    </fieldset>
+    <div class="inteiro">{{ texto('materiais', 'Materiais', campos, erros, dica='Um por linha. Para pôr link: nome | https://...') }}</div>
+    <div class="acoes inteiro">
+      <button class="botao">{{ 'Cadastrar' if nova else 'Salvar' }}</button>
+      <a class="botao vazado" href="{{ url_for('materias.lista') if nova else url_for('materias.ver', numero=d.id) }}">Voltar</a>
+    </div>
+  </form>
+</main>
+{% endblock %}

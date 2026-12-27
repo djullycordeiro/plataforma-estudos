@@ -1,0 +1,35 @@
+{
+  "Eletromag": [
+    {"nome": "Carga, campo e lei de Gauss", "assuntos": ["Campo elétrico", "Lei de Gauss"]},
+    {"nome": "Potencial e capacitância", "assuntos": ["Potencial e trabalho", "Capacitores"]},
+    {"nome": "Corrente e circuitos", "assuntos": ["Corrente e resistência", "Circuitos e Kirchhoff"]},
+    {"nome": "Campo magnético", "assuntos": ["Força magnética e torque", "Campo de fios e espiras", "Magnetismo na matéria"]},
+    {"nome": "Indução e corrente alternada", "assuntos": ["Indução de Faraday", "Circuitos RC e RL", "Oscilações em circuito LC", "Corrente alternada e ressonância"]},
+    {"nome": "Equações de Maxwell", "assuntos": ["Equações de Maxwell"]}
+  ],
+  "EDO": [
+    {"nome": "Equações de 1ª ordem", "assuntos": ["Equações separáveis", "Linear de 1ª ordem", "Exatas e fator integrante", "Bernoulli e substituição", "Existência e unicidade", "Aproximação numérica"]},
+    {"nome": "Equações lineares de 2ª ordem", "assuntos": ["2ª ordem homogênea", "Redução de ordem e wronskiano", "Coeficientes a determinar", "Variação de parâmetros", "Cauchy-Euler"]},
+    {"nome": "Soluções em série", "assuntos": ["Séries de potências", "Pontos singulares e Frobenius"]},
+    {"nome": "Sistemas de equações", "assuntos": ["Sistemas de EDOs"]}
+  ],
+  "Discreta": [
+    {"nome": "Lógica e demonstração", "assuntos": ["Tabela-verdade", "Traduzir para lógica", "Demonstração formal", "Indução"]},
+    {"nome": "Conjuntos, relações e funções", "assuntos": ["Conjuntos", "Relações", "Equivalência e ordem", "Funções"]},
+    {"nome": "Números inteiros", "assuntos": ["Divisibilidade e MDC", "Equações diofantinas", "Aritmética modular"]},
+    {"nome": "Recorrência, matrizes e álgebra", "assuntos": ["Relações de recorrência", "Matrizes", "Estruturas algébricas"]}
+  ],
+  "AED": [
+    {"nome": "Abstração e recursão", "assuntos": ["TAD", "Recursão"]},
+    {"nome": "Estruturas lineares", "assuntos": ["Listas encadeadas", "Pilha, fila e deque"]},
+    {"nome": "Complexidade, ordenação e busca", "assuntos": ["Complexidade", "Ordenação", "Dicionário e busca"]},
+    {"nome": "Árvores e grafos", "assuntos": ["Árvores", "Grafos"]}
+  ],
+  "Informática": [
+    {"nome": "Sociedade da informação", "assuntos": ["Sociedade da informação"]},
+    {"nome": "Ética e profissão", "assuntos": ["Ética profissional"]},
+    {"nome": "Economia criativa", "assuntos": ["Economia criativa"]},
+    {"nome": "Propriedade intelectual", "assuntos": ["Propriedade intelectual e software"]},
+    {"nome": "Desafios da computação", "assuntos": ["Moedas digitais e desafios da computação"]}
+  ]
+}

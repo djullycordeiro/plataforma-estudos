@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, placar, gato, vitral, linha %}
+{% block nome %}{% if vez %}Faltam {{ datas.placar(falta) }}{% else %}Hoje{% endif %}{% endblock %}
+{% block corpo %}
+{% set humor = 'pausa' if vez else 'ciclo' if tarefas else 'descanso' %}
+<main id="conteudo" class="hoje">
+  <div class="dia">
+    {% if vez %}
+    {{ placar('Falta' if 60 <= falta < 120 or falta == 1 else 'Faltam', datas.placar(falta)) }}
+    <h2>{{ vez.titulo }}, {% if vez.falta < vez.minutos %}faltam {% endif %}{{ vez.falta }} min</h2>
+    {% if vez.no_fim or vez.descricao %}<p class="no-fim">{{ vez.no_fim or vez.descricao }}</p>{% endif %}
+    {% if depois %}<p class="depois-curto">Depois: {{ depois[0] }}</p>{% endif %}
+    <div class="acao">
+      {% if em_foco %}
+      <a class="botao grande" href="{{ url_for('foco.ver') }}">Voltar ao foco</a>
+      {% else %}
+      <form method="post" action="{{ url_for('foco.comecar', numero=vez.id) }}">{{ codigo() }}<button class="botao grande">Começar</button></form>
+      {% endif %}
+      {{ gato(humor) }}
+    </div>
+    {% elif tarefas %}
+    {{ placar('Feitas', datas.placar(feito)) }}
+    <h2>Tudo feito por hoje.</h2>
+    {% if amanha %}<p class="no-fim">Amanhã: {{ datas.juntar(amanha) }}.</p>{% endif %}
+    <div class="acao"><a class="botao vazado grande" href="{{ url_for('semana.ver') }}">Ver a semana</a>{{ gato(humor) }}</div>
+    {% else %}
+    {{ placar('Dia', 'livre', palavra=true) }}
+    {% if bloqueio %}
+    <h2>{{ bloqueio.titulo }}</h2>
+    <p class="no-fim">Este dia está marcado na agenda como sem estudo.</p>
+    {% else %}
+    <h2>Nada planejado para hoje.</h2>
+    {% if sugestao %}
+    <p class="no-fim">O que vale mais agora é {{ sugestao.titulo }}, de {{ sugestao.origem.nome }}: {{ sugestao.motivo }}.</p>
+    <div class="acao">
+      <a class="botao grande" href="{{ url_for('montar.ver') }}">Montar a semana</a>
+      <a class="botao grande vazado" href="{{ url_for('tarefas.nova', conteudo=sugestao.id, dia=hoje) }}">Só isto hoje</a>
+    </div>
+    {% endif %}
+    {% endif %}
+    {% endif %}
+  </div>
+
+  {% if rosacea %}{% include "partes/rosacea.html" %}{% else %}{{ vitral('descanso') }}{% endif %}
+
+  {% if tarefas %}
+  <section class="lista-do-dia" aria-labelledby="o-dia">
+    <h2 id="o-dia">O dia</h2>
+    <ul class="linhas">{% for t in tarefas %}{{ linha(t, vez) }}{% endfor %}</ul>
+    <a class="botao vazado" href="{{ url_for('tarefas.nova', dia=hoje) }}">Nova tarefa</a>
+  </section>
+  {% endif %}
+
+  <footer class="parapeito">
+    {% if tarefas %}{{ gato(humor) }}{% endif %}
+    <p class="fila">{% if depois %}Depois: {{ datas.juntar(depois) }}.{% elif vez %}É a última de hoje.{% elif amanha and not tarefas %}Amanhã: {{ datas.juntar(amanha) }}.{% elif not tarefas and na_semana %}{{ datas.horas(na_semana) }} de estudo nesta semana.{% elif not tarefas %}As horas que você estudar aparecem aqui, um vidro por sessão.{% endif %}</p>
+    {% if atrasadas %}
+    <a class="pede" href="{{ url_for('semana.ver') }}">{% if atrasadas|length > 1 %}{{ atrasadas|length }} sessões não feitas. Decidir{% else %}{{ atrasadas[0].titulo }} não foi feito {{ datas.no_dia(atrasadas[0].data) if (hoje - atrasadas[0].data).days < 7 else 'em ' ~ datas.curta(atrasadas[0].data) }}. Decidir{% endif %}</a>
+    {% elif prova %}
+    <a href="{{ url_for('agenda.mes', dia=prova.dia) }}">{{ prova.titulo }} {{ datas.distancia(datas.ler_dia(prova.dia), hoje) }}{% if not prova.confirmado %}, data prevista{% endif %}</a>
+    {% endif %}
+  </footer>
+</main>
+{% endblock %}

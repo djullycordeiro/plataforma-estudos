@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "partes/pecas.html" import codigo, titulo as titulo_grande %}
+{% from "partes/questoes.html" import enunciado, gabarito %}
+{% block nome %}{{ p.apelido }} {{ p.nome }}{% endblock %}
+{% block corpo %}
+<main id="conteudo" class="folha prova">
+  {{ titulo_grande(p.apelido, p.nome) }}
+  <p>{{ p.materia }}, {{ p.avaliacao }}ª prova, {{ questoes|length }} {{ 'questão' if questoes|length == 1 else 'questões' }}.{% if not p.conta %} Não entra na conta do que mais cai.{% endif %}</p>
+  {% if a_conferir %}
+  <form method="post" action="{{ url_for('exercicios.conferir_prova', numero=p.id) }}" class="acoes">
+    {{ codigo() }}
+    <button class="botao">Aprovar esta prova</button>
+    <span class="dica">{{ a_conferir }} a conferir. Compare os recortes, os assuntos e as respostas com a prova original.</span>
+  </form>
+  {% endif %}
+  {% for q in questoes %}
+  <section class="grupo" id="q{{ q.id }}">
+    <h2>{% if q.numero %}{{ q.numero }}. {% endif %}{{ q.titulo }}</h2>
+    <p class="dica">{{ q.conteudos|map(attribute='titulo')|join(', ') or 'sem assunto marcado' }}{% if q.estado == 'certa' %}, <span class="luz">certa</span>{% elif q.estado == 'refazer' %}, <span class="pede">para refazer</span>{% endif %}</p>
+    {{ enunciado(q, q.imagens) }}
+    <details class="dobra"><summary>Ver a resposta</summary>{{ gabarito(q, q.imagens) }}</details>
+    <p class="menores"><a href="{{ url_for('exercicios.ver', numero=q.id) }}">Resolver esta</a> <a href="{{ url_for('exercicios.editar', numero=q.id) }}">Corrigir</a></p>
+  </section>
+  {% endfor %}
+</main>
+{% endblock %}
