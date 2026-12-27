@@ -95,6 +95,9 @@ def criar_app(configuracao=None):
     return app
 
 
+create_app = criar_app  # o comando flask só encontra o site por este nome (veja comandos.py)
+
+
 def _endereco_novo():
     """Para onde o site mudou, se esta é a cópia que ficou para trás (veja comandos.py)."""
     linha = banco.banco().execute("SELECT valor FROM ajustes WHERE chave = 'mudou_para'").fetchone()

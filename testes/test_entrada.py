@@ -1,9 +1,13 @@
 """O site na internet: nada abre sem a senha, e quem fica chutando é barrado."""
 import io
+import os
 import shutil
 import sqlite3
+import subprocess
+import sys
 import zipfile
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
 
@@ -163,3 +167,14 @@ def test_o_python_certo_quando_quem_abre_o_site_e_outro_programa(monkeypatch):
     monkeypatch.setattr("sys.executable", "/usr/local/bin/uwsgi")
     monkeypatch.setattr("sys.prefix", "/home/alguem/.virtualenvs/estudos")
     assert pratica._programa_do_python().replace("\\", "/") == "/home/alguem/.virtualenvs/estudos/bin/python"
+
+
+def test_o_comando_flask_encontra_o_site(tmp_path):
+    """Do jeito que se digita no console, com "flask --app estudos", em uma pasta de dados só deste teste."""
+    saiu = subprocess.run([sys.executable, "-m", "flask", "--app", "estudos", "mudou-para", CASA],
+                          cwd=Path(__file__).parent.parent, env={**os.environ, "ESTUDOS_DADOS": str(tmp_path), "PYTHONUTF8": "1"},
+                          capture_output=True, text=True, encoding="utf-8")
+    assert saiu.stdout.strip() == f"Aviso ligado: {CASA}", saiu.stderr
+    con = sqlite3.connect(tmp_path / "estudos.db")
+    assert con.execute("SELECT valor FROM ajustes WHERE chave = 'mudou_para'").fetchone() == (CASA,)
+    con.close()
