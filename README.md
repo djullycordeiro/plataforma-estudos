@@ -107,9 +107,9 @@ Para escrever uma aula nova, copie uma que já existe. O que dá para usar no te
 
 ## Os cursos complementares
 
-A lista está em `estudos/conteudo/cursos/cursos.json`, dividida por área. Cada curso traz o que ensina, o que pede antes, nível, duração, idioma, preço, certificado, link e o motivo de estar ali. Entram cursos grátis e alguns que pedem a assinatura do AWS Skill Builder. Nesses, o campo `acesso` diz “na assinatura” ou “só no plano anual”, e a lista mostra isso na linha do curso. O que foi conferido e ficou de fora aparece no fim da página, com o motivo.
+A lista está em `estudos/conteudo/cursos/cursos.json`, dividida por área. Cada curso traz o que ensina, o que pede antes, nível, duração, idioma, preço, certificado, link e o motivo de estar ali. Entram cursos grátis e alguns que pedem a assinatura do AWS Skill Builder. Nesses, o campo `acesso` diz “na assinatura” ou “só no plano anual”, e a lista mostra isso na linha do curso. O idioma é só uma informação: não conta a favor nem contra. O que foi conferido e ficou de fora aparece no fim da página, com o motivo.
 
-- **De onde vêm os dados.** Da página oficial de cada curso, lida no dia que está no alto do arquivo. Quando a página não diz alguma coisa, como as horas ou o certificado, o site conta isso em vez de calcular por conta própria.
+- **De onde vêm os dados.** Da página oficial de cada curso, lida no dia que está no alto do arquivo ou, se ele entrou depois, no próprio curso. Quando a página não diz alguma coisa, como as horas ou o certificado, o site conta isso em vez de calcular por conta própria.
 - **O que fica no banco.** Só o que é seu: o que você salvou, está fazendo ou concluiu, e os cursos que você acrescentou.
 - **“No seu ritmo”** divide a duração do curso pelas horas por semana que você informou na Agenda.
 

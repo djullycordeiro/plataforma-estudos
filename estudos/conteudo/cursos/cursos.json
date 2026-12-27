@@ -2,8 +2,8 @@
   "conferido_em": "2026-12-26",
   "comece_por": [
     {"codigo": "kaggle-pandas", "motivo": "prioridade alta, curto e ainda sem trilha aqui"},
-    {"codigo": "git-branching", "motivo": "prioridade média, em português e em níveis curtos"},
-    {"codigo": "linux-unhatched", "motivo": "prioridade média, em português e base para o que vem depois"}
+    {"codigo": "git-branching", "motivo": "prioridade média, roda no navegador e em níveis curtos"},
+    {"codigo": "linux-unhatched", "motivo": "prioridade média, curto e base para o que vem depois"}
   ],
   "areas": [
     {
@@ -112,6 +112,27 @@
           "por_que": "Excel e Power BI têm prioridade baixa. Deixe para depois de SQL e de Pandas: com os dois, fica claro o que o Power BI faz por trás de cada botão."
         },
         {
+          "codigo": "aws-analise",
+          "nome": "Fundamentals of Analytics on AWS",
+          "plataforma": "AWS Skill Builder",
+          "link": "https://skillbuilder.aws/learn/UBHK3M9YGK/fundamentals-of-analytics-on-aws--part-1/6W9DN7W5JG",
+          "resumo": "Dois cursos curtos, parte 1 e parte 2, com vídeos, casos e perguntas. Mostram por onde um dado passa em uma empresa e que serviço da AWS cuida de cada etapa.",
+          "aprende": ["Os tipos de análise de dados e as dificuldades de cada um", "Como guardar, mover e processar dados", "O que é ETL: extrair, transformar e carregar", "A diferença entre data lake e data warehouse", "Onde entram os painéis no fim do caminho"],
+          "antes": "O Cloud Practitioner Essentials, ou saber o mesmo que ele ensina.",
+          "depois_de": ["aws-practitioner"],
+          "nivel": "iniciante",
+          "minutos": [210, 210],
+          "duracao": "3 h 30: 2 h na parte 1 e 1 h 30 na parte 2.",
+          "idioma": "inglês",
+          "preco": "Grátis com a conta comum do Skill Builder.",
+          "selo": "sem certificado",
+          "certificado": "A página não fala em certificado.",
+          "prioridade": null,
+          "por_causa_de": "dados",
+          "por_que": "Dá os nomes e o mapa antes da prática. Em 3 horas e meia você entende para que serve cada peça que o SimuLearn: Data Analytics manda montar.",
+          "conferido_em": "2026-12-27"
+        },
+        {
           "codigo": "aws-dados",
           "nome": "AWS SimuLearn: Data Analytics",
           "plataforma": "AWS Skill Builder",
@@ -194,7 +215,7 @@
           "certificado": "Selo digital da AWS, pela Credly, para quem termina as 10 atividades. A certificação AWS Certified AI Practitioner é outra coisa: uma prova de US$ 100, com versão em português. O simulado completo dela fica na assinatura do Skill Builder.",
           "prioridade": null,
           "por_causa_de": "Inteligência Artificial",
-          "por_que": "Os cursos da Kaggle e do Google ensinam como um modelo aprende. Este mostra o outro lado: usar um modelo pronto para montar um assistente. É curto, prático e em português."
+          "por_que": "Os cursos da Kaggle e do Google ensinam como um modelo aprende. Este mostra o outro lado: usar um modelo pronto para montar um assistente. É curto e prático."
         }
       ]
     },
@@ -345,7 +366,7 @@
           "certificado": "Selo digital grátis. Na maioria dos cursos da Cisco, ele sai para quem passa na avaliação final.",
           "prioridade": 2,
           "por_causa_de": "Linux e redes",
-          "por_que": "Linux tem prioridade média e aparece em quase tudo que vem depois: Docker, nuvem e segurança. O curso é curto, prático e em português."
+          "por_que": "Linux tem prioridade média e aparece em quase tudo que vem depois: Docker, nuvem e segurança. O curso é curto e prático."
         },
         {
           "codigo": "redes-cisco",
@@ -606,8 +627,13 @@
   "fora": [
     {
       "nome": "As outras Digital Classrooms da AWS",
-      "link": "https://skillbuilder.aws/search?searchText=digital%20classroom&page=1&pageSize=50&languageCode=pt-BR",
-      "texto": "São 16 em português, nenhuma de nível iniciante, e dez delas têm 24 horas. Entrou só a de desenvolvimento, que tem laboratórios em Python."
+      "link": "https://skillbuilder.aws/search?searchText=digital%20classroom&page=1&pageSize=50&languageCode=en-US",
+      "texto": "São 29 em inglês e 16 em português, só no plano anual, e a maioria tem 24 horas. Três são de nível inicial, mas uma é para executivos, outra é sobre levar sistemas antigos para a nuvem, e a Cloud Technical Essentials passa pelos mesmos assuntos do Cloud Practitioner Essentials, que é grátis. Entrou só a de desenvolvimento, que tem laboratórios em Python. Para depois da trilha de SQL, a mais ligada a banco de dados é a Planning and Designing Databases on AWS, de nível intermediário."
+    },
+    {
+      "nome": "Data Engineering on AWS - Foundations",
+      "link": "https://skillbuilder.aws/learn/6BP61KB1FJ/data-engineering-on-aws--foundations/KXCN4PJD9Y",
+      "texto": "Grátis, em inglês e com 4 horas. A página diz que é de nível inicial, mas recomenda de 2 a 3 anos de experiência em engenharia de dados. Vale voltar a ele depois dos dois cursos de análise da AWS que estão na lista."
     },
     {
       "nome": "AWS Cloud Quest",

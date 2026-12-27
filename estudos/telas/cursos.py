@@ -64,7 +64,7 @@ def ver(codigo):
     return render_template(
         "curso.html", c=curso, situacoes=catalogo.SITUACOES, ritmo=catalogo.no_seu_ritmo(con, curso),
         antes=[a for a in antes if a["situacao"] != "concluido"],
-        conferido=None if curso.get("seu") else datas.ler_dia(catalogo.ler()["conferido_em"]))
+        conferido=None if curso.get("seu") else datas.ler_dia(curso.get("conferido_em") or catalogo.ler()["conferido_em"]))
 
 
 @tela.post("/<codigo>/situacao")

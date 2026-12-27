@@ -78,6 +78,12 @@ def test_os_links_sao_seguros_e_nada_esta_na_lista_e_fora_dela():
     assert len(dentro) == len(set(dentro)) and not set(dentro) & set(fora)
 
 
+def test_o_idioma_nao_e_motivo_para_indicar_um_curso():
+    """Inglês e português valem o mesmo: o idioma aparece como informação, e o motivo fala do curso."""
+    motivos = [c["por_que"] for c in TODOS] + [s["motivo"] for s in catalogo.ler()["comece_por"]]
+    assert not [m for m in motivos if re.search(r"em (português|inglês)", m)]
+
+
 def test_o_arquivo_nao_fala_de_assunto_particular():
     """Ele é público, como as aulas: nada de dia marcado, nota, candidatura, assinatura sua ou o que você não sabe."""
     cru = catalogo.ARQUIVO.read_text("utf-8").lower()
